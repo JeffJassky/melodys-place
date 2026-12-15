@@ -155,9 +155,31 @@ actions.claim = (id) => {
   )
   if (!owned) reveal(pic, 'From ' + name, 8)
 }
+// Open the backpack at Pip's counter, pick a trinket, then take or turn down his offer.
 function sell() {
   if (room !== 'whimsy') shop()
-  actions.shelf(-2)
+  const loose = [...new Set(s.bag)].filter((id) => collectibles.includes(id))
+  modal(
+    'Your backpack',
+    '<div class="introduction">' +
+      face(0) +
+      '<p>' +
+      (loose.length
+        ? 'Ooh, what have you got? Show me one and I’ll make you an offer.'
+        : 'Nothing to sell today! Come back when your backpack has a trinket or two.') +
+      '</p></div><div class="grid">' +
+      loose
+        .map((id) =>
+          btn(
+            itemIcon(id) + '<b>' + itemName(id) + ' ×' + s.bag.filter((v) => v === id).length + '</b>' + badge(id),
+            'offer:' + id,
+            'item'
+          )
+        )
+        .join('') +
+      '</div>' +
+      pile(btn(loose.length ? 'Never mind' : 'Back to the shop', 'close'))
+  )
 }
 actions.sell = sell
 // Pip's shop favor: buying or selling anything counts.
@@ -169,14 +191,26 @@ const dealt = () => (s.done.deal = true)
 actions.offer = (id) =>
   modal(
     'Pip’s offer',
-    itemIcon(+id) +
+    '<div class="lookAt" style="font-size:0.6em">' +
+      itemIcon(+id) +
+      '</div>' +
       badge(+id) +
       '<h3>' +
       itemName(+id) +
-      '</h3><p>Sell one for ' +
+      '</h3><div class="introduction">' +
+      face(0) +
+      '<p>' +
+      [
+        'Oh, that’s a good one! I can give you ',
+        'Hmm, let me get my magnifying glass… I’ll give you ',
+        'I know just the shelf for it. How about ',
+      ][+id % 3] +
+      '<b>' +
       price(+id) +
-      ' Good Girl Points?</p>' +
-      pile(go('Sell one', 'sold:' + id), btn('Keep it', 'close'))
+      ' Good Girl Points</b>' +
+      (+id % 3 === 2 ? '?' : '.') +
+      '</p></div>' +
+      pile(go('Accept', 'sold:' + id), btn('Decline', 'sell'))
   )
 actions.sold = (id) => {
   let i = +id,

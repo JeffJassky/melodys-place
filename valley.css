@@ -1463,3 +1463,51 @@ dialog:has(.reveal):backdrop {
 .msg.local > span {
   flex: 1;
 }
+.rollGame {
+  text-align: center;
+}
+.rollGame #rollStage {
+  display: grid;
+  gap: 0.7rem;
+  justify-items: center;
+  margin: 0.6rem 0;
+}
+.rollGame .track {
+  width: 100%;
+}
+.rollGame #rollInfo b {
+  opacity: 0.5;
+}
+.rollGame #rollInfo b.now {
+  opacity: 1;
+  color: #ea6a84;
+}
+.grinder {
+  width: 6.5em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #dfe7ee 0 22%, transparent 23%),
+    repeating-conic-gradient(#b7c4cf 0 15deg, #8e9daa 15deg 30deg);
+  border: 4px solid #5c6975;
+  box-shadow: 0 4px #44505b;
+  transition: rotate 0.15s;
+}
+.coneWrap {
+  filter: drop-shadow(0 2px 0 #914d3d) drop-shadow(0 0 1px #914d3d);
+}
+.cone {
+  position: relative;
+  width: 3.4em;
+  height: 8.5em;
+  background: linear-gradient(#fffaf0 0 88%, #e6c999 88%);
+  clip-path: polygon(0 0, 100% 0, 64% 100%, 36% 100%);
+}
+.cone i {
+  position: absolute;
+  inset: auto 0 12%;
+  background: repeating-linear-gradient(35deg, #7f9c50 0 5px, #6c8a43 5px 9px);
+  transition: height 0.3s;
+}
+.cone.full {
+  clip-path: polygon(38% 0, 62% 0, 100% 9%, 64% 100%, 36% 100%, 0 9%);
+}

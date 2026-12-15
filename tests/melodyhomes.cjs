@@ -3,7 +3,7 @@ const assert = require('node:assert/strict')
 require('./melodytest.cjs')(async (p) => {
   await p.waitForTimeout(500)
   const result = await p.evaluate(() => {
-    const keys = [...new Set([...games, 'fountain', 'farm', 'swap', 'water', 'brush', 'tuck', 'click', 'tidy'])]
+    const keys = [...new Set([...games, 'fountain', 'farm', 'swap', 'roll', 'water', 'brush', 'tuck', 'click', 'tidy'])]
     const leave = () => {
       if (currentRound) run('leaveGame')
       if (panel.open) closePanel()
@@ -53,5 +53,35 @@ require('./melodytest.cjs')(async (p) => {
   assert.deepEqual(result.leaks, [], 'games offered outside their place')
   assert.equal(result.host, 'Maple')
   assert.equal(result.jeffToo, 1)
+  // Roll one up: grind, three pinches released in the band, then a centered twist.
+  const rolled = await p.evaluate(async () => {
+    document.querySelector('.reveal .keep')?.click()
+    run('home')
+    run('roll')
+    const st = actions.roll.state
+    while (st().stage === 0) run('rollGrind')
+    const until = (ok, act) =>
+      new Promise((done) => {
+        const iv = setInterval(() => {
+          if (!ok(st())) return
+          clearInterval(iv)
+          act()
+          done()
+        }, 5)
+      })
+    for (let i = 0; i < 3; i++) {
+      document.querySelector('#rollHold').onpointerdown(new Event('pointerdown'))
+      await until(
+        (q) => q.fill >= q.lo + 3,
+        () => document.querySelector('#rollHold').onpointerup()
+      )
+    }
+    await until(
+      (q) => q.stage === 2 && Math.abs(q.pos - 50) < 4,
+      () => run('rollTwist')
+    )
+    return { room, wins: s.wins.roll, who: panel.querySelector('.msg b')?.textContent }
+  })
+  assert.deepEqual(rolled, { room: 'studio', wins: 1, who: 'Jeff' })
   console.log('homes ok')
 })

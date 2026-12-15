@@ -128,7 +128,7 @@ function pet(i) {
 function bag() {
   let unique = [...new Set(s.bag)]
   modal(
-    'Trinket box',
+    'Backpack',
     jeff('Leave something good for the next person. We respect the whimsy around here.') +
       pile(
         btn('Decorate', 'decorate'),
@@ -468,7 +468,7 @@ Object.assign(actions, {
     if (s.clicks.length === 4)
       return modal(
         'All four clickies!',
-        jeff('You got every last one. Good girl. More appear tomorrow.') + go('Visit the trinket box', 'bag')
+        jeff('You got every last one. Good girl. More appear tomorrow.') + go('Open my backpack', 'bag')
       )
     home()
     $('#note').innerHTML = ''

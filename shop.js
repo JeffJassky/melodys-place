@@ -52,12 +52,8 @@ function shop() {
 function refreshShelf() {
   if (room !== 'whimsy') return
   const daily = shuffle(collectibles, seeded(s.date + 80))
-  const selling = shelf === -2
-  const list = selling
-    ? [...new Set(s.bag)]
-        .filter((id) => collectibles.includes(id))
-        .sort((a, b) => s.bag.filter((x) => x === b).length - s.bag.filter((x) => x === a).length)
-    : shelf < 0
+  const list =
+    shelf < 0
     ? [0, 1, 2, 3, 0, 1, 2, 4].map((tier, i) => daily.filter((id) => tierOf(id) === tier)[+(i >= 4 && i < 7)])
     : collectibles.filter((id) => tierOf(id) === shelf)
   const count = Math.ceil(list.length / 8)
@@ -70,13 +66,9 @@ function refreshShelf() {
       return btn(
         icon(id) +
           `<span>${itemName(id)}<small>${
-            selling
-              ? '×' + s.bag.filter((x) => x === id).length + ' · +' + price(id) + ' pts'
-              : ownsItem(id)
-              ? '✓ Owned'
-              : cost(id) + ' pts'
+            ownsItem(id) ? '✓ Owned' : cost(id) + ' pts'
           }</small></span>`,
-        (selling ? 'offer:' : 'inspect:') + id,
+        'inspect:' + id,
         'shelved',
         `style="left:${(((i % 4) + 0.5) * 100) / cols}%;top:${row ? 100 : 0}%"`
       )
@@ -84,9 +76,7 @@ function refreshShelf() {
     .join('')
   $$('.drawers button').forEach((b, i) => b.setAttribute('aria-pressed', i === shelf))
   $('.stockNav').innerHTML =
-    (selling
-      ? btn('Shop', 'shop') + '<b>' + (list.length ? 'Pick one to sell' : 'No loose trinkets') + '</b>'
-      : shelf < 0
+    (shelf < 0
       ? '<b>Today’s picks · Choose a drawer to browse</b>'
       : btn('Today’s picks', 'shelf:-1') + '<b>' + tiers[shelf][0] + ' · ' + list.length + ' items</b>') +
     (count > 1 ? btn('More › ' + (shelfPage + 1) + '/' + count, 'nextShelf') : '') +
@@ -98,7 +88,7 @@ function refreshShelf() {
       pile(
         btn('Shop', 'shop'),
         btn('Sell', 'sell'),
-        btn('My bag', 'bag'),
+        btn('Backpack', 'bag'),
         btn('Prices', 'values'),
         count > 1 ? btn('More ›', 'nextShelf') : ''
       )

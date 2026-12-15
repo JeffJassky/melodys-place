@@ -247,12 +247,14 @@ function modal(title, body, wide = false) {
   if (tone && !panel.querySelector('[data-do=soft]') && !panel.querySelector('[data-do="choose:0"]'))
     panel.querySelector('.inner').insertAdjacentHTML('beforeend', btn('Pause play', 'soft', 'link pause'))
   const table = panel.querySelector(
-    '.board,.poses,.coloring,.dogs,.machine,.order,.call,.scrub,.track,.sorting'
+    '.board,.poses,.coloring,.dogs,.machine,.order,.call,.scrub,.track,.sorting,.rollGame'
   )
   if (table) {
     panel.className = 'playtable'
     // The table sits in the room you are actually in. Class guesses only cover direct calls.
-    let bg = ['whimsy', 'kitchen', 'crate', 'garden'].includes(room)
+    let bg = room === 'preserve'
+      ? 'park'
+      : ['whimsy', 'kitchen', 'crate', 'garden', 'dogs', 'cafe', 'market', 'ranch', 'studio', 'park'].includes(room)
       ? room
       : room === 'home' && table.matches('.coloring')
       ? 'home'
@@ -321,6 +323,29 @@ const jeff = (text, pet = text, mean = pet) =>
   '<b>Jeff</b> ' +
   [text, pet, mean][tone] +
   '</div>'
+// Win headings rotate, never repeating twice in a row.
+const cheers = [
+  [
+    'Great job!',
+    'You did so good!',
+    'Look at you go!',
+    'Perfect!',
+    'Well played, Biscuit!',
+    'Nailed it!',
+    'So proud of you!',
+    'Beautiful work!',
+    'You’re a natural!',
+    'That was lovely!',
+    'Good girl, Melody!',
+    'Gold star!',
+  ],
+  ['Good girl, Melody!', 'Such a good pet!', 'That’s my girl!', 'Look at you go, puppy!', 'Perfect, pet!', 'So good for me!'],
+]
+let lastCheer = ''
+function cheer() {
+  const pool = cheers[tone ? 1 : 0].filter((c) => c !== lastCheer)
+  return (lastCheer = pool[random(pool.length)])
+}
 // The neighbor who hosts a place speaks there. Jeff speaks at his place, at home and in the kitchen.
 const hostAt = { whimsy: 0, dogs: 1, cafe: 2, preserve: 3, park: 3, market: 5, ranch: 6, garden: 7 }
 const said = (i, text) => '<div class="msg local">' + face(i) + '<span><b>' + residents[i][0] + '</b> ' + text + '</span></div>'
@@ -415,7 +440,7 @@ function finish(k, text, opts = {}) {
     stampResult += btn('New outfit! Open closet', 'wardrobe')
   const next = available()[0]
   modal(
-    tone === 2 ? 'Report to Jeff' : tone ? 'Good girl, Melody!' : 'Well played, Biscuit!',
+    tone === 2 ? 'Report to Jeff' : cheer(),
     `<div class="reward">${icon(11)} +${gained} Good Girl Points</div>
  ${host == null ? '' : said(host, text)}
  ${host != null && !tone ? '' : jeff(
@@ -568,7 +593,7 @@ function renderHUD() {
         [0, 'Jeff', 'jeff'],
         [1, 'Outings', 'map'],
         [2, 'Kitchen', 'kitchen'],
-        [4, 'Trinkets', 'bag'],
+        [4, 'Backpack', 'bag'],
         [5, 'Little space', 'crate'],
         [6, 'Shop', 'shop'],
       ]

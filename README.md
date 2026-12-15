@@ -43,7 +43,7 @@ Every game lives in one place and opens there. Starting one from somewhere else,
 
 Each ordinary game win has a 20% chance of a trinket while any are missing. This includes first wins and records. Records improve the odds of a rare item within a successful roll. The game checks your backpack and room, preferring items you’ve never found. When you have the whole set, you keep earning points. A missing destination souvenir takes the place of a random roll. Finishing a date adds 15 bonus points. Deliberate trades, specific purchases and gardening can still give you extra copies.
 
-New items save immediately. Choose **Keep in backpack** to close the celebration. From **Trinkets → Sell to Pip**, choose one item to review the offer before selling it. Everyday, unusual and rare charms sell for 3, 6 and 9 Good Girl Points. The collection book remembers everything you have found. Displayed items and chapter pins stay off the counter.
+New items save immediately. Choose **Keep in backpack** to close the celebration. At Pip’s shop, choose **Sell to Pip** to open your backpack. Pick an item to hear his offer, then accept or decline. Everyday, unusual and rare charms sell for 3, 6 and 9 Good Girl Points. The collection book remembers everything you have found. Displayed items and chapter pins stay off the counter.
 
 ## How the scrapbook works
 

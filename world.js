@@ -87,6 +87,7 @@ function placeFor(k) {
 const homes = {
   kitchen: ['bake', 'brew'],
   whimsy: ['rush', 'claw'],
+  studio: ['roll'],
   preserve: ['swap'],
   ranch: ['match'],
   home: ['stretch', 'shoes', 'tidy', 'water', 'click', 'brush'],
@@ -360,6 +361,8 @@ function visit(id) {
         '</div>'
     )
   if (neighborAt[id] != null) $('.scene').insertAdjacentHTML('beforeend', localButton(neighborAt[id]))
+  if (id === 'studio')
+    $('.scene').insertAdjacentHTML('beforeend', btn('Roll one up', 'roll', 'sideBtn tradeHere'))
   if (id === 'preserve')
     $('.scene').insertAdjacentHTML('beforeend', btn(icon(4) + ' Trade', 'swap', 'sideBtn tradeHere'))
   updateTime()
