@@ -178,8 +178,8 @@ const locks = {
   ranch: {
     host: 6,
     games: ['ride', 'lights'],
-    goal: 'Collect 6 Explorer stamps and harvest something from your window garden',
-    line: 'The cows only come out for a real explorer. Bring six stamps and something you grew yourself.',
+    goal: 'Collect 6 fridge magnets and harvest something from your window garden',
+    line: 'The cows only come out for a real explorer. Collect six magnets and bring something you grew yourself.',
     hint: ['Go to the window garden', 'garden'],
     at: () => [Math.min(stampCount(), 6) + (s.wins.farm ? 1 : 0), 7],
   },
@@ -583,7 +583,7 @@ function finish(k, text, opts = {}) {
  ${opts.score ? '<p>Score ' + opts.score + ' · Best ' + s.best[k] + ' · Level ' + skill(k) + '</p>' : ''}
  ${
    stamp
-     ? tile(0, 'A day for the scrapbook!', 'Stamp ' + s.album.length + ' · 25 bonus points included', 'album')
+     ? tile(0, 'A new journal entry!', 'Entry ' + s.album.length + ' · 25 bonus points included', 'album')
      : ''
  }
  ${gift ? '<p>♥ Jeff’s ' + phase().toLowerCase() + ' request complete · 15 bonus points included</p>' : ''}
@@ -613,7 +613,7 @@ function finish(k, text, opts = {}) {
  ${tone ? btn('A soft minute, please', 'soft', 'link') : ''}`
   )
   panel.classList.add('won')
-  if (souvenir) reveal(souvenir, 'All stamps here!', gained)
+  if (souvenir) reveal(souvenir, 'All magnets here!', gained)
   else if (prize) reveal(prize, record ? 'Personal best!' : 'A new find!', gained)
 }
 const hot = (...args) => hotspot(...args)
@@ -663,7 +663,7 @@ function renderHUD() {
   )
   $('#hud').innerHTML =
     (home
-      ? btn(icon(7) + 'Melody’s<span>Place</span>', 'album', 'logo', 'aria-label="Melody’s Place scrapbook"')
+      ? btn(icon(7) + 'Melody’s<span>Place</span>', 'album', 'logo', 'aria-label="Daily journal"')
       : btn('‹ &nbsp; My room', 'home', 'back')) +
     '<div class="tools">' +
     (tone && !home ? btn('Pause', 'soft', 'back stop') : '') +
@@ -707,7 +707,9 @@ function renderHUD() {
         icon(15) + (tone ? 'On leash' : 'Play style'),
         tone ? 'leash' : 'tone',
         'sideBtn' + (tone ? ' active' : '')
-      ) + btn('<strong>🚽</strong> Check in', 'potty', 'sideBtn')
+      ) +
+      btn('<strong>🚽</strong> Check in', 'potty', 'sideBtn') +
+      btn(icon(0) + ' Journal', 'album', 'sideBtn')
     : ''
   $('#dock').innerHTML = home
     ? [
@@ -747,6 +749,7 @@ function home() {
       hot(78, 36, 11, 27, 'Little space', 'crate') +
       hot(68, 35, 7, 11, 'Lamp', 'lamp') +
       hot(23, 52, 7, 10, 'Tidy', 'tidy') +
+      btn('<i></i>', 'album', 'deskJournal', 'aria-label="Daily journal" title="Daily journal"') +
       hot(46, 37, 10, 9, 'Garden', 'garden') +
       btn(
         `<span class="bubble">${greeting} <em>♥</em></span>${actor()}<span class="tag">Biscuit · You <em>♡</em> Lv. ${
@@ -806,11 +809,11 @@ function tasks() {
         )
         .join('') +
       '</div>' +
-      pile(go('Jeff, pick for me', 'lead'), btn('More things to do', 'everything')) +
+      pile(go('Jeff, pick for me', 'lead'), btn('More things to do', 'everything'), btn('Daily journal', 'album')) +
       '<div class="dayKind"><span>Today is a</span>' +
       btn('Day off', 'work:0', s.work ? '' : 'on', 'aria-pressed="' + !s.work + '"') +
       btn('Workday', 'work:1', s.work ? 'on' : '', 'aria-pressed="' + !!s.work + '"') +
-      '</div><small>A workday swaps Morning stretchies for a quick water break. Skipping is always okay.</small>'
+      '</div><small>Finish all three to add today to your journal. A workday swaps Morning stretchies for a quick water break. Skipping is always okay.</small>'
   )
 }
 // Everything she can do right now, on or off the note.
@@ -976,7 +979,7 @@ Object.assign(actions, {
           'tone'
         ) +
         tile(1, 'You choose for me', 'One thing at a time', 'lead') +
-        tile(16, 'Our scrapbook', 'Our dates, your best scores & stamps', 'album') +
+        tile(16, 'Daily journal', 'Your days, our dates and your best scores', 'album') +
         tile(22, 'Wind down', 'Brushies and tuck-in', 'brush')
     ),
   sound: () => {
@@ -1025,7 +1028,7 @@ Object.assign(actions, {
     modal(
       'Welcome, Melody!',
       jeff('Play as Biscuit. I’ll send my notes to you, Melody. Tap your calf on the rug!') +
-        '<p>You’re Biscuit. Tap the ground to stroll, double-tap to run and press Space to jump. Tap Biscuit for care and tricks. Tap the clock to find a bonus request, or try a 30-minute day. Outings leads to seven places with stamps to earn.</p><p>Tap the mat, desk, bed, window, lamp, drawers and shoes. Turn on clues to find them. On a phone, swipe the room sideways.</p><p>Complete all three notes for a scrapbook stamp. Play any game again for more points, grow treats and trade trinkets. Tap the title for your scrapbook.</p><p>Everything stays on this device. Your replies go to the game only.</p>' +
+        '<p>You’re Biscuit. Tap the ground to stroll, double-tap to run and press Space to jump. Tap Biscuit for care and tricks. Tap the clock to find a bonus request, or try a 30-minute day. Outings leads to seven places, each with fridge magnets to bring home.</p><p>Tap the mat, desk, bed, window, lamp, drawers and shoes. Turn on clues to find them. On a phone, swipe the room sideways.</p><p>Finish all three things on Jeff’s note to add a day to your journal. Play any game again for more points, grow treats and trade trinkets. Your journal is on the desk.</p><p>Everything stays on this device. Your replies go to the game only.</p>' +
         go('Got it', 'close')
     ),
   backup: () => {

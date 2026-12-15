@@ -6,13 +6,23 @@ Double-click **Melodys-Place.html** in a desktop browser. Everything needed to p
 
 - **You play as Biscuit**, a cinnamon Highland calf. Tap the floor to walk or double-tap to run. The left and right arrow keys walk, Shift with an arrow runs, Space jumps, T turns around and S sits. Tap Biscuit on the rug to see the tricks and closet. Jeff’s messages are for Melody. His cues appear as text while Biscuit performs the moves. The first tap or keypress starts the soundtrack. Settings has separate music and effects sliders.
 - For a guided introduction to the cue games, choose **Jeff → On my word**. For free play, choose **Outings → Jeff’s place**. You can return to the next stop from Jeff’s menu. **Jeff → Three-stop date → See all dates** has all 20 routes.
-- Earn 23 stamps in the Explorer book across seven destinations. Completing a location for the first time adds its souvenir if missing, plus 30 Good Girl Points. Completing Jeff’s place or the café unlocks a collar charm. Both trail walks count toward the walking club charm at 20 miles. Tap Jeff’s sweatshirt in Little space to unlock its matching charm for Biscuit.
+- Collect 23 fridge magnets across seven destinations, one for each game won there. They go on the kitchen fridge. Completing a location for the first time adds its souvenir if missing, plus 30 Good Girl Points. Completing Jeff’s place or the café unlocks a collar charm. Both trail walks count toward the walking club charm at 20 miles. Tap Jeff’s sweatshirt in Little space to unlock its matching charm for Biscuit.
 
 - Tap Biscuit to feed her, cuddle her or play together. Tap the handwritten note to start a task. Fold it to reach the laptop. The flowerpots open the garden. Turn on **Show clues** in Settings to find other objects.
 - Choose **Jeff → Three-stop date** for a guided session. Choose **Play style** to change the scripted dialogue. Pet and Dumb girl are opt-in adult, session-only choices. Dumb girl adds consensual degradation and an optional **Report to Sir** word game. Use **On leash → Report to Sir** or play from the end of a game. Pause, unclip or enter Little space to return to sweet play. The 🚽 shortcut gives an immediate yes. When you come back, turn the pipes from the drop to the flower. Your first solve each day waters or advances planted crops. The game saves puzzle progress and rewards. It never records bathroom visits or sends anything to Jeff.
 - On a small screen, swipe horizontally, use the arrows, or tap the center caption to recenter. Outings also has destination shortcuts on small screens.
 - Play **Trinket rush** at Pip’s shop for a longer puzzle. The claw machine is there too. Groups of six or more leave the move count unchanged. A board saves after every move. Tap trinkets in the backpack to decorate, then tap them in the room to rearrange them.
 - Try **Kitchen → Bake together**. Find the actual cookie jar, pot, oven, mixer and freezer. In **Little space**, tap the cuff of Jeff’s sweatshirt, the lamb, the dinosaur, the chain, the blanket, the laptop or the coloring book.
+
+## Three things that track progress
+
+| Thing | Where | What fills it |
+| --- | --- | --- |
+| Jeff’s note | Card in her room, top bar | Today’s three things. Resets each day. |
+| Daily journal | On her desk, the Journal button, the logo | One entry per day that all three things on Jeff’s note are done. |
+| Fridge magnets | The kitchen fridge, top bar | One magnet per game won at a place. All of a place’s magnets earn its big magnet, 30 points and its souvenir. |
+
+In the code the journal is still `s.album` and the action `album`; magnets are still `stamps()` and the action `passport`. The journal, the fridge door, the magnets, the desk journal and the dots on the kitchen fridge are drawn in CSS as placeholders. `ART.md` has prompts for painted versions and says how to drop them in.
 
 ## Goodbyes
 
@@ -29,7 +39,7 @@ Home, the kitchen, Little space, Jeff’s place and the window garden are open f
 | Dog park | Win 5 games |
 | Miso Moon | Cook one dinner in the kitchen |
 | Treasure trail | Own a Peach sneaker, Mary Janes or Rain boots |
-| Cloverbell Farm | Collect 6 Explorer stamps and harvest from the window garden |
+| Cloverbell Farm | Collect 6 fridge magnets and harvest from the window garden |
 
 Some places also keep hours on the game clock. This is separate from unlocking: an unlocked place can be closed for the night.
 
@@ -54,7 +64,7 @@ Water seeds to start growth. Strawberries take one game or 30 minutes, flowers t
 
 ## Play guide
 
-There are 30 scored games in the scrapbook, plus smaller activities. Sixteen games use the full-screen arcade controls. Fourteen of these have a countdown and an untimed option. Untimed wins also count toward the book and mastery. Use the pause button or Escape during a round. The new games pause when the window loses focus.
+There are 30 scored games in the journal’s records, plus smaller activities. Sixteen games use the full-screen arcade controls. Fourteen of these have a countdown and an untimed option. Untimed wins also count toward the book and mastery. Use the pause button or Escape during a round. The new games pause when the window loses focus.
 
 | Stop | What to try |
 | --- | --- |
@@ -65,7 +75,7 @@ There are 30 scored games in the scrapbook, plus smaller activities. Sixteen gam
 | Miso Moon | Steer the steamer under the requested dish, drag pearls to untangle noodles, or match plates. |
 | Cloverbell Farm | Tap a lane to collect stars or swipe to steer between bales. Light the barn by toggling adjacent bulbs, or paint with cocoa. |
 | Kitchen | Tap the tumbler on the counter or beside the bedroom laptop. Stop the water when it reaches the green band. Choose Dinner for two. For spaghetti, draw large circles or use Twirl, then tap as the meatball moves over each basil leaf. For the frittata, put a topping into every moving slice, then hold and release Heat for six seconds in the green zone. |
-| Window garden | Catch flowers and berries in your basket. Avoid the muddy shoes. Rotate pipes to water the greenhouse, then grow and harvest plants. An existing Stanley stamp still counts toward this stop. |
+| Window garden | Catch flowers and berries in your basket. Avoid the muddy shoes. Rotate pipes to water the greenhouse, then grow and harvest plants. An existing Stanley win still counts toward this stop. |
 
 ## Friends and finds
 
@@ -77,9 +87,9 @@ Each ordinary game win has a 20% chance of a trinket while any are missing. This
 
 New items save immediately. Choose **Keep in backpack** to close the celebration. At Pip’s shop, choose **Sell to Pip** to open your backpack. Pick an item to hear his offer, then accept or decline. Everyday, unusual and rare charms sell for 3, 6 and 9 Good Girl Points. The collection book remembers everything you have found. Displayed items and chapter pins stay off the counter.
 
-## How the scrapbook works
+## How the daily journal works
 
-The note has a morning ritual, one featured activity and four clickies. Twenty-nine featured games rotate in shuffled blocks, plus stretchies. A completed day grants a stamp and 25 bonus points. Every seven stamps unlocks a keepsake pin if it’s missing. Twelve chapters fill a volume after 84 completed days, then the chapter sequence repeats. There is no missed-day penalty. New puzzles, shop stock, trades, crops, mastery levels and date choices use a mix of day-based and per-round variation.
+The note has a morning ritual, one featured activity and four clickies. Twenty-nine featured games rotate in shuffled blocks, plus stretchies. Finishing all three things on Jeff’s note adds that day to the journal as an entry, with 25 bonus points. Every seven entries finish a chapter and unlock a keepsake pin if it’s missing. Twelve chapters fill a volume after 84 completed days, then the chapter sequence repeats. There is no missed-day penalty. New puzzles, shop stock, trades, crops, mastery levels and date choices use a mix of day-based and per-round variation.
 
 **Settings → Save a copy** exports progress to JSON. Use **Load a save** to move it to a new browser or device. Local HTML storage varies by browser and file location. Make a backup before moving or renaming the file. A save contains game progress including game history, no raw messages or media. Most individual rounds and active guided dates restart when you close the game. Trinket Rush and the coloring page resume.
 

@@ -1740,3 +1740,215 @@ dialog:has(.reveal):backdrop {
     display: none;
   }
 }
+/* Daily journal: an open book. Placeholder drawing; art can replace .journal's background. */
+.journal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 0.9rem;
+  border: 3px solid #a85f47;
+  background: #a85f47;
+  gap: 3px;
+  box-shadow: 0 5px 0 #7f4534;
+  margin-bottom: 0.7rem;
+  text-align: left;
+}
+.journal .leaf {
+  position: relative;
+  padding: 0.8rem 0.9rem 1rem;
+  background: repeating-linear-gradient(transparent 0 1.55em, #f1d9b4 1.55em calc(1.55em + 1px)), #fffaea;
+}
+.journal .leaf:first-child {
+  border-radius: 0.6rem 0 0 0.6rem;
+}
+.journal .leaf:last-child {
+  border-radius: 0 0.6rem 0.6rem 0;
+}
+.journal h3 {
+  margin: 0.2em 0;
+}
+.journal p {
+  margin: 0;
+}
+.journal .days {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.3rem;
+  font-size: 1.5em;
+  margin-top: 0.5rem;
+}
+.journal .day {
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  aspect-ratio: 1;
+  border-radius: 0.3em;
+  border: 2px dashed #d9a98b;
+  color: #d9a98b;
+  font: 600 0.55em Fredoka;
+}
+.journal .day.done {
+  border: 2px solid #ea6a84;
+  background: #fff;
+  rotate: -3deg;
+}
+.journal .pinSpot {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px dashed #d9a98b;
+  color: #d9a98b;
+  font-size: 0.7rem;
+}
+@media (max-width: 560px) {
+  .journal {
+    grid-template-columns: 1fr;
+  }
+  .journal .leaf:first-child {
+    border-radius: 0.6rem 0.6rem 0 0;
+  }
+  .journal .leaf:last-child {
+    border-radius: 0 0 0.6rem 0.6rem;
+  }
+}
+/* The journal sitting on the desk. Placeholder until the room art includes one. */
+.deskJournal {
+  position: absolute;
+  left: 13.5%;
+  top: 47%;
+  width: 4.4%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  z-index: 2;
+  rotate: -8deg;
+  border-radius: 0.2em 0.45em 0.45em 0.2em;
+  background: linear-gradient(90deg, #b8455e 0 14%, #f27790 14%);
+  border: 2px solid #8f3148;
+  box-shadow: 0 3px 0 #8f3148, 0 6px 8px #4a1d1d55;
+}
+.deskJournal i {
+  position: absolute;
+  right: 22%;
+  top: -8%;
+  width: 14%;
+  height: 130%;
+  background: #ffe9a8;
+  border-radius: 0 0 2px 2px;
+}
+.deskJournal:hover {
+  filter: brightness(1.12) drop-shadow(0 0 8px #ffe37a);
+}
+/* The fridge door and its magnets. Placeholder drawing; art can replace the door
+   background and each .magnet[data-magnet] picture. */
+.fridgeDoor {
+  position: relative;
+  padding: 0.9rem 2.2rem 0.9rem 0.9rem;
+  border-radius: 1.6rem;
+  border: 3px solid #9aa9b5;
+  background: linear-gradient(100deg, #fdfdf8, #eef3f1 60%, #dfe8e6);
+  box-shadow: inset -10px 0 0 #d3dedc, 0 5px 0 #8797a3;
+  display: grid;
+  gap: 0.6rem;
+  text-align: left;
+  margin-bottom: 0.7rem;
+}
+.fridgeDoor .handle {
+  position: absolute;
+  right: 0.65rem;
+  top: 12%;
+  width: 0.7rem;
+  height: 34%;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #c9d3d9, #f4f7f8, #aebbc4);
+  border: 2px solid #8797a3;
+}
+.fridgeRow {
+  padding-bottom: 0.5rem;
+  border-bottom: 2px dotted #c3cfd3;
+}
+.fridgeRow:last-child {
+  border-bottom: 0;
+}
+.fridgeRow > small {
+  display: block;
+  color: #7a8a93;
+}
+.fridgePlace {
+  font: 600 1.05rem Fredoka;
+  color: #8a4636;
+  padding: 0;
+  text-align: left;
+}
+.fridgeRow.shut .fridgePlace {
+  color: #8d979c;
+}
+.magnets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  align-items: flex-end;
+}
+.magnet {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.1rem;
+  width: 4.6rem;
+  min-height: 4.6rem;
+  padding: 0.3rem 0.2rem;
+  border-radius: 0.8rem;
+  background: #fff;
+  border: 2px solid #c58158;
+  box-shadow: 0 3px 0 #c58158, 0 6px 7px #33444a44;
+  rotate: var(--tilt, 0deg);
+}
+.magnet .icon {
+  font-size: 2rem;
+}
+.magnet small {
+  font-size: 0.62rem;
+  line-height: 1.1;
+  text-align: center;
+  color: #733c37;
+}
+.magnet.big {
+  width: 5.6rem;
+  min-height: 5.6rem;
+  background: #fff3c4;
+  border-color: #d39a2c;
+  box-shadow: 0 3px 0 #d39a2c, 0 6px 7px #33444a44;
+}
+.magnet.empty {
+  background: transparent;
+  border-style: dashed;
+  border-color: #b9c6cb;
+  box-shadow: none;
+  rotate: 0deg;
+}
+.magnet.empty small {
+  color: #93a1a8;
+}
+/* Dots on the kitchen fridge: one per magnet collected. */
+.doorMagnets {
+  position: absolute;
+  left: 3.5%;
+  top: 25%;
+  width: 9%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25vw;
+  pointer-events: none;
+}
+.doorMagnets i {
+  width: 1.1vw;
+  aspect-ratio: 1;
+  border-radius: 28%;
+  background: hsl(var(--hue) 75% 68%);
+  border: 1px solid hsl(var(--hue) 45% 40%);
+  box-shadow: 0 1px 2px #0004;
+}

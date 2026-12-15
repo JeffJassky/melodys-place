@@ -249,19 +249,25 @@ function swap() {
 function album() {
   let page = Math.floor(s.album.length / 7),
     ch = page % 12
+  const filled = s.album.length - page * 7
   modal(
-    'Our scrapbook',
-    `<p>Volume ${1 + Math.floor(page / 12)} · Chapter ${ch + 1} of 12</p><h3>${chapters[ch]}</h3><p>${
-      memories[ch]
-    }</p><div class="stamps">${range(7)
-      .map((i) => (s.album[page * 7 + i] ? icon(images[s.album[page * 7 + i].task]) : '<span>♡</span>'))
-      .join('')}</div>
- <small>Finish Jeff’s three tasks for a daily stamp. Every seven stamps earns a special pin. Missed days don’t count against you.</small>
- <p>${s.album.length} stamps · ${s.total} points earned · ${s.miles} trail miles · ${
-      s.dateCount || 0
-    } dates</p>` +
+    'Daily journal',
+    `<div class="journal"><div class="leaf"><small>Volume ${1 + Math.floor(page / 12)} · Chapter ${
+      ch + 1
+    } of 12</small><h3>${chapters[ch]}</h3><p>${memories[ch]}</p></div><div class="leaf"><small>This chapter · ${filled} of 7 days</small><div class="stamps days">${range(
+      7
+    )
+      .map((i) =>
+        s.album[page * 7 + i]
+          ? '<span class="day done">' + icon(images[s.album[page * 7 + i].task]) + '</span>'
+          : '<span class="day">' + (i + 1) + '</span>'
+      )
+      .join('')}</div><span class="pinSpot" title="Chapter pin">pin</span></div></div>
+ <small>Finish all three things on Jeff’s note to add today’s entry. Seven entries finish a chapter and earn its pin. Missed days don’t count against you.</small>` +
       pile(btn('Jeff’s note', 'tasks'), btn('Past chapters', 'chapters'), btn('Collection', 'collection')) +
-      '<h3>Game records</h3><div class="records">' +
+      `<h3>Totals and records</h3><p>${s.album.length} journal entries · ${s.total} points earned · ${
+        s.miles
+      } trail miles · ${s.dateCount || 0} dates</p><div class="records">` +
       games
         .map((k) =>
           btn(

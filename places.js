@@ -180,11 +180,17 @@ function kitchen() {
     'kitchen',
     hotItems
       .map(([t, x, y, w, h], i) =>
-        hot(x, y, w, h, t, ['freezer', 'bake', 'eggs', 'bake', 'pasta', 'brew'][i])
+        hot(x, y, w, h, t, ['passport', 'bake', 'eggs', 'bake', 'pasta', 'brew'][i])
       )
       .join('') +
+      '<div class="doorMagnets" aria-hidden="true">' +
+      range(stampCount())
+        .map((i) => '<i style="--hue:' + ((i * 47) % 360) + '"></i>')
+        .join('') +
+      '</div>' +
       '<div class="counter">' +
       [
+        [16, 'Fridge magnets', 'passport'],
         [28, 'Bake together', 'bake'],
         [13, 'Cookie latte', 'brew'],
         [25, 'Dinner for two', 'dinner'],

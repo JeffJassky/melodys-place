@@ -127,3 +127,68 @@ A perfectly matched night lighting pass for this same 16:9 flat illustrated game
 ### art/tricks.webp
 
 Make a perfectly aligned square sprite sheet, four columns by four rows of the same adorable fluffy Highland calf Biscuit from these references, transparent background. Exactly sixteen small, clearly different animation frames. Same art direction, same pink gingham bow and little gold heart necklace, chocolate brown rounded cloven hooves, two cream horns. Match the reference seated pose proportions. Center every COMPLETE calf inside its own equal square grid cell with 10% margin and consistent size. No environment, no floor shadow, effects, no text, no lines, no grid. Row 1 WAVE: four front facing seated poses, front hoof on viewer LEFT raised to shoulder, lifted high beside ear, swinging out to left, and waving beside cheek. Other hoof stays down. Row 2 LOOK UP: four front-facing seated poses lifting her chin and muzzle up to the sky, progressively higher. Pupils looking up, ears lifted, nose tips skyward, mouth open in wonder. Row 3 CLAP: four front-facing seated poses with BOTH front hooves lifted. First open both wide, second a little closer, third pressing both dark brown front hooves TOGETHER at chest, last hooves pressed together tightly at center chest with eyes shut very happy. Row 4 SPIN: FOUR views of standing on four short legs, from front to right three-quarter view, right profile, then facing partly away, then a full back view showing back of head and little tail. All four rows of FOUR characters in a precise evenly spaced 4x4.
+
+## Wanted: journal and fridge magnets
+
+These six assets are drawn in CSS as placeholders. Each note says where the placeholder lives so a painted file can replace it. Match the existing warm cel-shaded cottage style, thick soft brown outlines, pastel strawberry palette. No lettering in any of them; the game adds labels.
+
+### art/fridge.webp (the fridge door view)
+
+Placeholder: `.fridgeDoor` in `valley.css`. Set this image as its background.
+
+Portrait 3:4 illustration. Straight-on close view of the door of the mint green rounded retro refrigerator from the kitchen scene, filling the frame edge to edge. Glossy enamel with soft highlights, one chrome pull handle down the right side, a thin seam two thirds of the way down where the freezer drawer begins. The door surface is clean, flat and EMPTY so magnets can be placed on it: no magnets, no notes, no decorations. Even, soft lighting with very gentle shading so small objects read clearly on top. No characters, no text, no UI.
+
+### art/magnets.webp (23 small magnets)
+
+Placeholder: `.magnet[data-magnet="<key>"]` in `valley.css`; each currently shows a game icon. Draw as a sprite sheet, 6 columns by 4 rows, transparent background, one magnet centred per cell with generous padding, in the order below. The 24th cell is an empty dashed-outline magnet shape used for "not collected yet".
+
+Each is a chunky glossy souvenir fridge magnet, slightly domed like enamelled resin, with a thick cream border and a soft drop shadow below, drawn straight-on. Cute and simple enough to read at 64 pixels. No lettering.
+
+1. `run` Tunnel dash: a puppy bursting out of a blue play tunnel
+2. `dog` Bench stories: a park bench with a sleepy dog curled on it
+3. `fetch` Play fetch: a tennis ball with a bone
+4. `pour` Milk & honey: a honey dipper over a glass of milk
+5. `coffee` Drive-through: a mint green little car with a takeaway cup on the roof
+6. `foam` Foam art: a latte seen from above with a foam heart
+7. `park` Secret side quest: a folded treasure map with a red X
+8. `trek` Firefly trail: a glass jar glowing with fireflies
+9. `radar` Cache compass: a brass compass
+10. `duet` Play a duet: an acoustic guitar with two music notes
+11. `loop` Loop lab: a pair of headphones
+12. `says` Jeff says: a pink collar with a gold heart tag
+13. `stay` Wait for it: a small hourglass with a heart
+14. `echo` His sequence: four coloured round buttons in a row
+15. `serve` Dumpling rush: a bamboo steamer with three dumplings
+16. `noodle` Noodle knots: a bowl of ramen with chopsticks
+17. `plates` Plate pairs: two matching patterned plates
+18. `ride` Hayride rally: a little red wagon stacked with hay
+19. `lights` Light the barn: a string of warm fairy lights
+20. `color` Sketchbook: an open sketchbook with crayons
+21. `fountain` Water the garden: a pink watering can
+22. `farm` Grow & harvest: a basket of strawberries
+23. `bloom` Flower rain: three falling daisies
+24. empty slot: a pale dashed rounded-square outline only
+
+### art/placemagnets.webp (7 big place magnets)
+
+Placeholder: `.magnet.big[data-magnet="place-<id>"]`. Sprite sheet, 4 columns by 2 rows, transparent background, same magnet treatment as above but larger and more detailed, each a tiny version of the building from the map with a gold rim to mark it as the prize for finishing that place. No lettering. Order: `dogs` the dog park gate and blossom tree; `cafe` the pineapple-roofed Bean Bug stand; `preserve` the mossy boardwalk cabin; `studio` Jeff’s place, a cosy room with a guitar and amp; `market` the red-roofed Miso Moon pagoda with lanterns; `ranch` the red Cloverbell barn with a Highland cow; `garden` the pink-roofed window garden cottage. The 8th cell is empty.
+
+### Kitchen fridge with magnets (edit to art/kitchen.webp and art/kitchennight.webp)
+
+Placeholder: `.doorMagnets` in `valley.css`, a cluster of coloured dots at left 3.5%, top 25% of the scene, one per magnet collected. The painted fridge already has a few decorative magnets and a pink note on it.
+
+Precise local edit to the kitchen illustration: change ONLY the upper door of the mint green refrigerator at the far left. Remove the existing small magnets and the pink note so the upper door is clean, glossy and empty. Keep the hanging ivy, the handles, the lighting and everything else in the image exactly as it is. Make the same edit to the night version so the two still line up exactly.
+
+Optional: two more variants of the same edit with about ten and about twenty-three small colourful souvenir magnets scattered on the upper door, for showing progress in the room without the dots.
+
+### Journal on the desk (edit to art/home.webp and art/homenight.webp)
+
+Placeholder: `.deskJournal` in `valley.css`, a small pink book at left 13.5%, top 47% of the bedroom scene, on the desk between the laptop and the open colouring book.
+
+Precise local edit to the bedroom illustration: add ONE small closed journal lying on the desk at that spot. Strawberry pink cloth cover, cream page edges, a gold ribbon bookmark hanging out of the bottom, a tiny heart embossed on the cover. It should sit naturally on the desk surface with a soft contact shadow and be about the size of the laptop’s keyboard. Change nothing else. Make the same edit to the night version so the two line up exactly.
+
+### art/journal.webp (the open journal view)
+
+Placeholder: `.journal` in `valley.css`, two ruled leaves side by side. Set this image as its background and drop the placeholder border.
+
+Landscape 16:10 illustration. Top-down view of the same strawberry pink journal lying open flat, filling the frame. Two cream pages with faint ruled lines, a soft shadow in the gutter, the gold ribbon bookmark lying down the middle, pink cover edges visible all round. The LEFT page is blank for text. The RIGHT page has seven empty rounded-square frames in a row of four above a row of three, like spaces for stickers, and one empty circle in the bottom right corner for a pin. No writing, no stickers, no characters, no UI.

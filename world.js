@@ -304,7 +304,7 @@ function progressHUD() {
     ) +
     btn(
       `<span>${
-        place ? place[0] : home ? 'Jeff’s note' : 'Explorer book'
+        place ? place[0] : home ? 'Jeff’s note' : 'Magnets'
       } <b>${count}/${max}</b></span><span class="tracklet"><i style="width:${
         (100 * count) / max
       }%"></i></span>`,
@@ -320,15 +320,15 @@ function progressHUD() {
         'time',
         'clockBtn',
         'aria-label="Time and Jeff’s request" title="Time and Jeff’s request"'
-      ) + btn('★ ' + stampCount() + '/' + stampTotal, 'passport', 'clockBtn')
+      ) + btn('★ ' + stampCount() + '/' + stampTotal, 'passport', 'clockBtn', 'aria-label="Fridge magnets" title="Fridge magnets"')
   if (home)
     b.insertAdjacentHTML(
       'beforeend',
       btn(
-        '<span class="wide">Explorer book </span>★ <b>' + stampCount() + '/' + stampTotal + '</b>',
+        '<span class="wide">Magnets </span>★ <b>' + stampCount() + '/' + stampTotal + '</b>',
         'passport',
         'clockBtn bookBtn',
-        'aria-label="Explorer book" title="Explorer book"'
+        'aria-label="Fridge magnets" title="Fridge magnets"'
       )
     )
   if (place || isMap) {
@@ -347,26 +347,44 @@ function progressHUD() {
   $('#game').dataset.room = room
   updateTime()
 }
+// A magnet is one game won at a place. The markup is ready for painted art:
+// every magnet carries data-magnet (a game key, or place-<id> for the big one).
+const magnet = (key, label, got, pic, big = '') =>
+  `<span class="magnet ${big}${got ? '' : ' empty'}" data-magnet="${key}" style="--tilt:${
+    ((label.length * 7) % 13) - 6
+  }deg" title="${label}">${got ? icon(pic) : ''}<small>${label}</small></span>`
+// The fridge: every place's magnets on the door. Internally still the "passport".
 function passport() {
   modal(
-    'Melody’s explorer book',
-    `<h3>★ ${stampCount()} of ${stampTotal} activities</h3>
- <p>Finish each activity once to stamp it. Collect every stamp at a stop to earn 30 extra points and any missing souvenir.</p>` +
+    'The fridge',
+    `<h3>★ ${stampCount()} of ${stampTotal} magnets</h3>
+ <p>Win a game at a place to bring home its magnet. Collect every magnet from a place for its big magnet, 30 extra points and any missing souvenir.</p><div class="fridgeDoor"><i class="handle"></i>` +
       locations
         .map((id) => {
-          let [name, , pic, list] = atlas[id]
-          return isOpen(id)
-            ? tile(
-                pic,
-                mark(id) + name + ' · ' + stamps(id) + '/' + list.length,
-                (hours[id] ? hoursLabel(id) + (inHours(id) ? '' : ' · Closed now') + '<br>' : '') +
-                  list.map(([k, n]) => (stamped(k) ? '✓ ' : '') + n).join(' · '),
-                id
-              )
-            : tile(pic, padlock + ' ' + name, 'To open: ' + locks[id].goal, id).replace('class="tile"', 'class="tile shut"')
+          const [name, , pic, list] = atlas[id]
+          if (!isOpen(id))
+            return (
+              '<section class="fridgeRow shut">' +
+              btn(padlock + ' ' + name, id, 'fridgePlace') +
+              '<small>To open: ' +
+              locks[id].goal +
+              '</small></section>'
+            )
+          return (
+            '<section class="fridgeRow">' +
+            btn(mark(id) + name + ' · ' + stamps(id) + '/' + list.length, id, 'fridgePlace') +
+            (hours[id]
+              ? '<small>' + hoursLabel(id) + (inHours(id) ? '' : ' · Closed now') + '</small>'
+              : '') +
+            '<div class="magnets">' +
+            magnet('place-' + id, name, stamps(id) === list.length, pic, 'big') +
+            list.map(([k, n]) => magnet(k, n, stamped(k), images[k] ?? pic)).join('') +
+            '</div></section>'
+          )
         })
         .join('') +
-      btn('Daily scrapbook', 'album')
+      '</div>' +
+      pile(btn('Open the freezer', 'freezer'), btn('Daily journal', 'album'))
   )
 }
 function pin(id, x, y) {
@@ -423,8 +441,8 @@ function visit(id) {
       route
         ? btn('Date · Stop ' + (route.at + 1) + '/3', 'lead', 'link')
         : todo
-        ? 'Try ' + todo[1] + ' for a stamp'
-        : 'All stamps found! Play for a new best.'
+        ? 'Try ' + todo[1] + ' for a magnet'
+        : 'All magnets found! Play for a new best.'
     } ${id === 'garden' ? '<small class="gardenTime"></small>' : ''}</div>` +
       '<div class="jumps">' +
       stations.map(([k, n]) => btn(n, k)).join('') +
@@ -477,7 +495,7 @@ function profile() {
       pile(
         go('My closet', 'wardrobe'),
         btn('Visit Jeff', 'studio'),
-        btn('Explorer book', 'passport'),
+        btn('Fridge magnets', 'passport'),
         btn('Care & tricks', 'care'),
         btn('Meet everyone', 'neighbors')
       )
@@ -541,9 +559,9 @@ function outfits() {
   return [
     ['Strawberry heart', true, ''],
     ['Sweatshirt charm', s.closet.includes(1), 'Tap the sweatshirt in Little space'],
-    ['Couch concert', stamps('studio') === 5, 'Jeff’s place · ' + stamps('studio') + '/5 stamps'],
+    ['Couch concert', stamps('studio') === 5, 'Jeff’s place · ' + stamps('studio') + '/5 magnets'],
     ['Walking club', s.miles >= 20, 'Walk the two trails · ' + s.miles + '/20 miles'],
-    ['Latte love', stamps('cafe') === 3, 'Café · ' + stamps('cafe') + '/3 stamps'],
+    ['Latte love', stamps('cafe') === 3, 'Café · ' + stamps('cafe') + '/3 magnets'],
   ]
 }
 actions.wardrobe = () =>
