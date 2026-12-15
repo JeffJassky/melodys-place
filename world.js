@@ -429,7 +429,7 @@ function hotspot(x, y, w, h, title, a) {
       ')'
     : 'ellipse(50% 49%)'
   return btn(
-    `<span>${title}</span><i style="clip-path:${shape}"></i>`,
+    `<span>${title}</span><em class="glow"><em style="clip-path:${shape}"></em></em><i style="clip-path:${shape}"></i>`,
     a,
     'hot',
     `aria-label="${title}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--cut:${shape}"`
