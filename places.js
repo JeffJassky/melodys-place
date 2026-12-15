@@ -760,7 +760,7 @@ function crate() {
   route = null
   screen(
     'crate',
-    hot(2, 72, 26, 26, 'Crewneck', 'sweater') +
+    hot(2, 72, 26, 26, 'Sweatshirt', 'sweater') +
       hot(58, 80, 32, 18, 'Color', 'color') +
       hot(25, 29, 15, 34, 'Dino', 'dino') +
       hot(59, 36, 14, 29, 'Lamb', 'lamb') +
@@ -825,8 +825,8 @@ Object.assign(actions, {
       save()
     }
     comfort(
-      'Smelly-good sweatshirt',
-      'My oversized black Champion crewneck. Pull those long sleeves over your hands. Sandalwood, cedar and a little cardamom.'
+      'Jeff’s sweatshirt',
+      'My sweatshirt, big enough to disappear into. Pull those long sleeves over your hands. Warm, soft, and like I’m right there with you.'
     )
     $('#quiet').insertAdjacentHTML('beforeend', btn('Wear the charm', 'wear:1', 'link'))
   },

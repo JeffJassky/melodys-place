@@ -498,7 +498,7 @@ const silhouettes = {
   Oven: '2,2 98,2 96,99 4,99',
   Pot: '1,25 32,9 41,0 91,21 99,40 85,55 79,98 18,98 15,55',
   'Cookie jar': '8,96 4,31 41,1 61,1 94,31 88,95',
-  Crewneck: '1,62 16,17 37,4 54,4 65,22 97,57 90,95 40,99',
+  Sweatshirt: '1,62 16,17 37,4 54,4 65,22 97,57 90,95 40,99',
   Dino: '3,82 23,60 42,44 53,16 69,3 97,13 95,27 73,37 83,80 49,98 5,98',
   Blanket: '0,67 13,29 60,2 97,32 97,72 57,91 8,98',
 }
@@ -538,7 +538,7 @@ for (const id of locations) actions[id] = () => visit(id)
 function outfits() {
   return [
     ['Strawberry heart', true, ''],
-    ['Crewneck charm', s.closet.includes(1), 'Tap the sweatshirt in Little space'],
+    ['Sweatshirt charm', s.closet.includes(1), 'Tap the sweatshirt in Little space'],
     ['Couch concert', stamps('studio') === 5, 'Jeff’s place · ' + stamps('studio') + '/5 stamps'],
     ['Walking club', s.miles >= 20, 'Walk the two trails · ' + s.miles + '/20 miles'],
     ['Latte love', stamps('cafe') === 3, 'Café · ' + stamps('cafe') + '/3 stamps'],

@@ -43,7 +43,7 @@ const chapters = [
   'Morning mats',
   'First cocoa',
   'Trinket trail',
-  'Smelly-good sleeves',
+  'Cozy sleeves',
   'Cookie butter',
   'Muddy sneakers',
   'Fairy forest',
