@@ -63,6 +63,7 @@ require('./melodytest.cjs')(async (p, c, snap, a) => {
   await a('tidy')
   await p.evaluate(() => {
     for (let i = 0; i < 6; i++) {
+      document.querySelector('.heap .item').click()
       let name = document.querySelector('.item.picked').getAttribute('aria-label')
       let id = +Object.keys(items).find((k) => items[k] === name)
       actions.sort(

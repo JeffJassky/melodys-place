@@ -14,6 +14,10 @@ Double-click **Melodys-Place.html** in a desktop browser. Everything needed to p
 - Play **Trinket rush** at Pip’s shop for a longer puzzle. The claw machine is there too. Groups of six or more leave the move count unchanged. A board saves after every move. Tap trinkets in the backpack to decorate, then tap them in the room to rearrange them.
 - Try **Kitchen → Bake together**. Find the actual cookie jar, pot, oven, mixer and freezer. In **Little space**, tap the cuff of Jeff’s sweatshirt, the lamb, the dinosaur, the chain, the blanket, the laptop or the coloring book.
 
+## Goodbyes
+
+When she leaves a place that has a neighbor, that neighbor says goodbye in a bubble with their portrait. Each has a library of lines in `goodbyes` in `town.js`: everyday goodbyes, comments on a game she just won there, and for Pip and Moss a wish for an item she does not own yet. The wishes are flavor only; nothing tracks them.
+
 ## Opening the map
 
 Home, the kitchen, Little space, Jeff’s place and the window garden are open from the start. Six places open one at a time and stay open:

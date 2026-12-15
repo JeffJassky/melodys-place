@@ -721,14 +721,17 @@ actions.foam = () =>
             worth[shape] +
             ' pts' +
             ' · ' +
-            Math.round(coverage * 100) +
+            Math.min(100, Math.round((coverage / done) * 100)) +
             '% covered  ·  ' +
             (round + 1) +
             '/3',
-          round + coverage,
+          round + Math.min(1, coverage / done),
           3
         )
       }
+      // A design counts as finished once this share of its dots is traced.
+      // The meter is scaled so it reads 100% at that point.
+      const done = 0.94
       function next() {
         shape = [0, 2, 1][round]
         accuracy = length = 0
@@ -786,7 +789,7 @@ actions.foam = () =>
         if (Math.floor(now * 10) > Math.floor(coverage * 10)) fx('pour')
         coverage = now
         draw()
-        if (coverage >= 0.94) {
+        if (coverage >= done) {
           const ratio = accuracy / Math.max(1, length)
           const points = Math.max(1, Math.round(ratio * worth[shape]))
           const mark = labels[shape] + ' · ' + points + ' / ' + worth[shape]

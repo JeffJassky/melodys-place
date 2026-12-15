@@ -701,59 +701,122 @@ function claw() {
   }
 }
 function tidy() {
-  let categories = [
-      [17, 22, 12, 23],
-      [7, 28, 13, 31],
-      [5, 8, 9, 19],
+  const places = [
+      ['Closet', 'Shoes', [17, 22, 12, 23]],
+      ['Kitchen', 'Snacks and mugs', [7, 28, 13, 31]],
+      ['Hammock', 'Stuffies', [5, 8, 9, 19]],
     ],
-    labels = ['Closet', 'Kitchen', 'Hammock'],
     level = skill('tidy'),
-    pileIds = shuffle(categories.flat()).slice(0, 5 + level),
-    selected = 0,
-    misses = 0
-  function draw(msg) {
-    modal(
-      'A little at a time',
-      jeff(
-        'Pick up one thing and give it a home. No need to do the whole room at once.',
-        'Make some space to play, pet. One thing at a time.',
-        'You don’t have to think about the whole room, dumb girl. Just the one thing I put in front of you.'
-      ) +
-        '<div class="grid sorting">' +
-        pileIds
-          .map((p, i) =>
-            btn(
-              icon(p),
-              'thing:' + i,
-              'item ' + (selected === i ? 'picked' : ''),
-              'aria-label="' + itemName(p) + '"'
-            )
+    heap = shuffle(places.flatMap((place) => place[2])).slice(0, 5 + level),
+    total = heap.length
+  let held = -1,
+    misses = 0,
+    left = total,
+    dragged = false
+  modal(
+    'A little at a time',
+    jeff(
+      'Pick up one thing and give it a home. No need to do the whole room at once.',
+      'Make some space to play, pet. One thing at a time.',
+      'You don’t have to think about the whole room, dumb girl. Just the one thing I put in front of you.'
+    ) +
+      '<div class="sorting tidyGame"><div class="zones">' +
+      places
+        .map(
+          ([name, kind], i) =>
+            `<button class="zone" data-do="sort:${i}"><b>${name}</b><small>${kind}</small><span class="put"></span></button>`
+        )
+        .join('') +
+      '</div><p id="tidyHand"></p><div class="heap">' +
+      heap
+        .map((id, i) =>
+          btn(
+            icon(id),
+            'thing:' + i,
+            'item',
+            `data-i="${i}" aria-label="${itemName(id)}" style="--tilt:${((i * 37) % 21) - 10}deg"`
           )
-          .join('') +
-        '</div><p>' +
-        msg +
-        '</p>' +
-        pile(...labels.map((v, i) => btn(v, 'sort:' + i)))
+        )
+        .join('') +
+      '</div><small>Tap something to pick it up, then tap where it goes. Or drag it there.</small></div>'
+  )
+  const all = (q) => [...document.querySelectorAll(q)]
+  const say = (text) => ($('#tidyHand').textContent = text)
+  const zoneAt = (e) =>
+    document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.classList && n.classList.contains('zone'))
+  function hold(i) {
+    held = i
+    for (const el of all('.heap .item')) el.classList.toggle('picked', +el.dataset.i === i)
+    $('.tidyGame').classList.toggle('holding', i >= 0)
+    say(
+      i < 0
+        ? left + ' of ' + total + ' left on the floor.'
+        : 'Holding the ' + itemName(heap[i]) + '. Where does it go?'
     )
   }
-  actions.thing = (i) => {
-    selected = +i
-    draw(itemName(pileIds[selected]))
-  }
-  actions.sort = (i) => {
-    if (!categories[i].includes(pileIds[selected])) {
+  function put(z) {
+    if (held < 0) return say('Pick something up from the pile first.')
+    const zone = all('.tidyGame .zone')[z]
+    if (!places[z][2].includes(heap[held])) {
       misses++
-      return draw('Somewhere else for that one.')
+      zone.classList.toggle('nope', false)
+      void zone.offsetWidth
+      zone.classList.toggle('nope', true)
+      return say(
+        'Not the ' + places[z][0].toLowerCase() + '. Try somewhere else for the ' + itemName(heap[held]) + '.'
+      )
     }
-    pileIds.splice(selected, 1)
-    selected = 0
-    if (!pileIds.length)
+    zone.querySelector('.put').insertAdjacentHTML('beforeend', icon(heap[held]))
+    const gone = $('.heap .item[data-i="' + held + '"]')
+    gone.parentNode.removeChild(gone)
+    left--
+    chime(false)
+    if (!left)
       return finish('tidy', 'See how quick that was? You gave every single thing a home.', {
-        score: Math.max(10, (5 + level) * 20 - misses * 5),
+        score: Math.max(10, total * 20 - misses * 5),
       })
-    draw('Next up · ' + itemName(pileIds[0]))
+    hold(-1)
   }
-  draw('First up · ' + itemName(pileIds[0]))
+  actions.thing = (i) => {
+    if (dragged) return
+    hold(held === +i ? -1 : +i)
+  }
+  actions.sort = (i) => put(+i)
+  // Dragging: the item follows the pointer and drops on whichever place is under it.
+  for (const el of all('.heap .item')) {
+    let start = null
+    el.onpointerdown = (e) => {
+      start = { x: e.clientX, y: e.clientY }
+      if (el.setPointerCapture) el.setPointerCapture(e.pointerId)
+    }
+    el.onpointermove = (e) => {
+      if (!start) return
+      const dx = e.clientX - start.x,
+        dy = e.clientY - start.y
+      if (!dragged && Math.hypot(dx, dy) < 9) return
+      if (!dragged) {
+        dragged = true
+        hold(+el.dataset.i)
+        el.classList.add('dragging')
+      }
+      el.style.translate = dx + 'px ' + dy + 'px'
+      const over = zoneAt(e)
+      for (const z of all('.tidyGame .zone')) z.classList.toggle('over', z === over)
+    }
+    el.onpointerup = el.onpointercancel = (e) => {
+      if (!start) return
+      start = null
+      if (!dragged) return
+      el.classList.toggle('dragging', false)
+      el.style.translate = ''
+      const over = zoneAt(e)
+      for (const z of all('.tidyGame .zone')) z.classList.toggle('over', false)
+      if (over) put(all('.tidyGame .zone').indexOf(over))
+      // The click that follows a drag must not put the item back down.
+      setTimeout(() => (dragged = false), 0)
+    }
+  }
+  hold(-1)
 }
 function crate() {
   tone = 0

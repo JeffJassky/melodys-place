@@ -451,6 +451,8 @@ function cheer() {
 }
 // The neighbor who hosts a place speaks there. Jeff speaks at his place, at home and in the kitchen.
 const hostAt = { whimsy: 0, dogs: 1, cafe: 2, preserve: 3, park: 3, market: 5, ranch: 6, garden: 7 }
+// Games won since she arrived at the current place. The host mentions one when she leaves.
+let visitWins = []
 const said = (i, text) => '<div class="msg local">' + face(i) + '<span><b>' + residents[i][0] + '</b> ' + text + '</span></div>'
 // A shuffled deck covers every featured game before the next deck starts.
 // Avoid a double feature at the boundary without storing a local schedule.
@@ -525,6 +527,7 @@ function award(k, points = 10, score = 0) {
 }
 function finish(k, text, opts = {}) {
   rollover()
+  visitWins.push(k)
   const host = hostAt[room]
   const here = room
   const record = !!opts.score && opts.score > (s.best[k] || 0)
@@ -625,7 +628,9 @@ const sparkle = () =>
     .join('')
 function screen(id, content, bar = '') {
   closePanel()
+  const from = room
   room = id
+  if (from && from !== id && typeof farewell === 'function') farewell(from, id)
   $('#world').innerHTML = '<div class="scene ' + id + (hints ? ' hints' : '') + '">' + content + '</div>'
   $('#prompt').innerHTML = bar ? '<div class="bar">' + bar + '</div>' : ''
   clearInterval(timer)
