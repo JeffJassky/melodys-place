@@ -771,9 +771,9 @@ dialog:has(.reveal):backdrop {
 }
 .conversation .you {
   position: relative;
-  width: min(50cqw, 90cqh);
+  width: min(24cqw, 46cqh);
   align-self: end;
-  margin-bottom: 3cqh;
+  margin-bottom: 9cqh;
   isolation: isolate;
 }
 .conversation .you:before {
@@ -817,7 +817,7 @@ dialog:has(.reveal):backdrop {
   }
   .conversation .you {
     align-self: center;
-    width: min(88cqw, 60cqh);
+    width: min(50cqw, 34cqh);
   }
   .conversation .speech {
     width: 91cqw;

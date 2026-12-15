@@ -24,7 +24,8 @@ require('./melodytest.cjs')(async (p, c, snap, a) => {
       return (
         $('.speech').textContent.startsWith(label) &&
         $('.conversation .actor').dataset.move === label &&
-        $('.conversation .actor').offsetWidth > 300 &&
+        $('.conversation .actor').offsetWidth > 200 &&
+        $('.conversation .actor').offsetWidth < 360 &&
         $$('.conversation .actor').length === 1
       )
     })
