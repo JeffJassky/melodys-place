@@ -110,9 +110,43 @@ function homeOf(k) {
 function goHomeOf(k) {
   const id = homeOf(k)
   if (!id || room === id || alsoPlayedIn[k]?.includes(room) || currentRound) return
+  if (!isOpen(id)) return run(alsoPlayedIn[k][0])
   run(roomAction[id] || id)
 }
-const tripLabel = (k) => 'Go to ' + roomName(homeOf(k)) + ' → ' + names[k]
+const padlock = '<span class="padlock" aria-label="Locked">🔒</span>'
+const cap = (t) => t[0].toUpperCase() + t.slice(1)
+const tripLabel = (k) =>
+  (isOpen(homeOf(k)) ? '' : padlock + ' ') + 'Go to ' + roomName(homeOf(k)) + ' → ' + names[k]
+// Which closed place, if any, an action would lead into.
+const placeAlias = { shop: 'whimsy', sell: 'whimsy', cozy: 'ranch' }
+function gateOf(act) {
+  let id = placeAlias[act] || (locks[act] && !names[act] ? act : null)
+  if (!id) {
+    id = homeOf(act)
+    if (!id || !locks[id] || alsoPlayedIn[act]?.includes('home') || alsoPlayedIn[act]?.includes(room)) return null
+  }
+  return isOpen(id) ? null : id
+}
+function lockNote(id) {
+  const { host, goal, line, hint, at } = locks[id]
+  const [have, need] = at()
+  const [label, act] = hint[1] === 'shop' && !isOpen('whimsy') ? ['Today’s note', 'tasks'] : hint
+  modal(
+    cap(roomName(id)) + ' isn’t open yet',
+    said(host, line) +
+      '<p><b>To open it:</b> ' +
+      goal +
+      '.</p><span class="tracklet"><i style="width:' +
+      Math.round((100 * Math.min(have, need)) / need) +
+      '%"></i></span><small>' +
+      Math.min(have, need) +
+      ' / ' +
+      need +
+      '</small>' +
+      pile(go(label, act), btn('Okay', 'close'))
+  )
+  panel.classList.add('lockNote')
+}
 const timeNames = { Morning: '☀', Afternoon: '☼', Sunset: '◒', Night: '☾' }
 function worldMinutes() {
   let date = new Date()
@@ -153,6 +187,11 @@ const requests = {
 }
 function phaseJob() {
   let list = requests[phase()]
+  // Jeff only asks for something in a place that is open.
+  for (let i = 0; i < list.length; i++) {
+    const k = list[(s.date + i) % list.length]
+    if (canPlay(k)) return k
+  }
   return list[s.date % list.length]
 }
 function requestBonus(k) {
@@ -275,7 +314,7 @@ function progressHUD() {
       $('#side').innerHTML =
         btn(icon(16) + ' Jeff’s place', 'studio', 'sideBtn') +
         btn(icon(14) + ' Neighbors', 'neighbors', 'sideBtn') +
-        btn(icon(6) + ' Pip’s shop', 'shop', 'sideBtn')
+        btn(icon(6) + (isOpen('whimsy') ? ' ' : ' ' + padlock + ' ') + 'Pip’s shop', 'shop', 'sideBtn' + (isOpen('whimsy') ? '' : ' shut'))
     else $('#side').innerHTML = ''
   }
   $('#game').dataset.room = room
@@ -289,12 +328,14 @@ function passport() {
       locations
         .map((id) => {
           let [name, , pic, list] = atlas[id]
-          return tile(
-            pic,
-            name + ' · ' + stamps(id) + '/' + list.length,
-            list.map(([k, n]) => (stamped(k) ? '✓ ' : '') + n).join(' · '),
-            id
-          )
+          return isOpen(id)
+            ? tile(
+                pic,
+                name + ' · ' + stamps(id) + '/' + list.length,
+                list.map(([k, n]) => (stamped(k) ? '✓ ' : '') + n).join(' · '),
+                id
+              )
+            : tile(pic, padlock + ' ' + name, 'To open: ' + locks[id].goal, id).replace('class="tile"', 'class="tile shut"')
         })
         .join('') +
       btn('Daily scrapbook', 'album')
@@ -302,6 +343,11 @@ function passport() {
 }
 function pin(id, x, y) {
   const [title, , , list] = atlas[id]
+  if (!isOpen(id))
+    return (
+      `<i class="fog" style="left:${x}%;top:${y}%"></i>` +
+      btn(`<span>${padlock} ${title}</span>`, id, 'dest shut', `style="left:${x}%;top:${y}%"`)
+    )
   return btn(
     `<span>${title}<small>★ ${stamps(id)}/${list.length}</small></span>`,
     id,
@@ -314,7 +360,9 @@ function outingMap() {
   screen(
     'map',
     order.map((id, i) => pin(id, [17, 50, 83, 18, 49, 83][i], i < 3 ? 26 : 68)).join('') + sparkle(),
-    '<div class="jumps">' + order.map((id) => btn(atlas[id][0], id)).join('') + '</div>'
+    '<div class="jumps">' +
+      order.map((id) => btn((isOpen(id) ? '' : padlock + ' ') + atlas[id][0], id, isOpen(id) ? 'pill' : 'pill shut')).join('') +
+      '</div>'
   )
 }
 function visit(id) {

@@ -130,7 +130,87 @@ const images = {
   click: 11,
   farm: 7,
 }
+// Places beyond home open one at a time. Each has a host, the games that live there,
+// what it takes to open, and progress toward it as [have, need]. Once open, a place stays open.
+const shoes = [12, 17, 23]
+const wonGames = () => games.reduce((n, k) => n + (s.wins[k] || 0), 0)
+const locks = {
+  whimsy: {
+    host: 0,
+    games: ['rush', 'claw'],
+    goal: 'Earn 30 Good Girl Points',
+    line: 'I’m still stocking the shelves! Come back when you have a few points to spend.',
+    hint: ['Today’s note', 'tasks'],
+    at: () => [s.total, 30],
+  },
+  cafe: {
+    host: 2,
+    games: ['pour', 'coffee', 'foam'],
+    goal: 'Finish everything on Today’s note once',
+    line: 'First things first, sweet pea. Finish your note for the day and the first cup is on me.',
+    hint: ['Today’s note', 'tasks'],
+    at: () => [s.album.length, 1],
+  },
+  dogs: {
+    host: 1,
+    games: ['run', 'dog', 'fetch'],
+    goal: 'Win 5 games',
+    line: 'My pups play rough! Win a few games first so I know Biscuit can keep up.',
+    hint: ['Today’s note', 'tasks'],
+    at: () => [wonGames(), 5],
+  },
+  market: {
+    host: 5,
+    games: ['serve', 'noodle', 'plates'],
+    goal: 'Cook one dinner in the kitchen',
+    line: 'A table at Miso Moon is for people who love dinner. Cook one at home, then come eat with us.',
+    hint: ['Go to the kitchen', 'kitchen'],
+    at: () => [s.wins.pasta || s.wins.eggs ? 1 : 0, 1],
+  },
+  preserve: {
+    host: 3,
+    games: ['park', 'trek', 'radar', 'swap'],
+    goal: 'Own a pair of shoes: Peach sneaker, Mary Janes or Rain boots',
+    line: 'The trail is muddy past the boardwalk. Find yourself a pair of shoes and I’ll show you the caches.',
+    hint: ['Look for shoes at Pip’s shop', 'shop'],
+    at: () => [shoes.some(ownsItem) ? 1 : 0, 1],
+  },
+  ranch: {
+    host: 6,
+    games: ['ride', 'lights'],
+    goal: 'Collect 6 Explorer stamps and harvest something from your window garden',
+    line: 'The cows only come out for a real explorer. Bring six stamps and something you grew yourself.',
+    hint: ['Go to the window garden', 'garden'],
+    at: () => [Math.min(stampCount(), 6) + (s.wins.farm ? 1 : 0), 7],
+  },
+}
+const isOpen = (id) => !!window.OPEN_ALL || !locks[id === 'park' ? 'preserve' : id] || s.open.includes(id === 'park' ? 'preserve' : id)
+// A game can be asked for when its home is open, or when it also plays at home.
+const canPlay = (k) => {
+  const id = homeOf(k)
+  return !id || isOpen(id) || !!alsoPlayedIn[k]?.includes('home')
+}
+let newlyOpen = [],
+  unlocksReady = false
+// Called whenever the HUD redraws. The first pass after loading opens anything already earned, quietly.
+function checkUnlocks() {
+  if (window.OPEN_ALL) return
+  const quiet = !unlocksReady
+  unlocksReady = true
+  const opened = Object.keys(locks).filter((id) => {
+    if (s.open.includes(id)) return false
+    const [have, need] = locks[id].at()
+    return have >= need
+  })
+  if (!opened.length) return
+  s.open.push(...opened)
+  save()
+  if (quiet) return
+  newlyOpen.push(...opened)
+  toast('New place open: ' + opened.map(roomName).join(' and ') + '!')
+}
 const fresh = () => ({
+  open: [],
   date: day(),
   balance: 0,
   total: 0,
@@ -301,6 +381,8 @@ panel.onclick = (e) => {
 function run(str, el) {
   let [act, ...args] = str.split(':')
   if (!actions[act]) throw Error('Missing action ' + act)
+  const closed = gateOf(act)
+  if (closed) return lockNote(closed)
   goHomeOf(act)
   actions[act](...args)
 }
@@ -359,7 +441,15 @@ const featured = (date) => {
   if (deck[0] === deal(cycle - 1).at(-1)) [deck[0], deck[1]] = [deck[1], deck[0]]
   return deck[date % pool.length]
 }
-const today = () => [s.work ? 'water' : 'stretch', featured(s.date), 'click']
+// The day's featured game comes from an open place and stays put even if a place opens later that day.
+function pickToday() {
+  if (s.pick?.day === s.date) return s.pick.k
+  let k = featured(s.date)
+  for (let i = 1; !canPlay(k) && i < 60; i++) k = featured(s.date + i)
+  s.pick = { day: s.date, k }
+  return k
+}
+const today = () => [s.work ? 'water' : 'stretch', pickToday(), 'click']
 const available = () =>
   [
     ...today(),
@@ -368,7 +458,7 @@ const available = () =>
       seeded(s.date)
     ),
     'tuck',
-  ].filter((k) => !s.done[k])
+  ].filter((k) => !s.done[k] && canPlay(k))
 const skill = (k) => Math.min(5, 1 + Math.floor((s.wins[k] || 0) / 3))
 function earn(n) {
   s.balance += n
@@ -423,6 +513,7 @@ function finish(k, text, opts = {}) {
   const prize =
     souvenir ?? opts.prize ?? drawLoot(k, record, opts.preferred ?? (k === 'bloom' ? 10 : undefined))
   let { gained, stamp, gift, boosted } = award(k, opts.points || 10, opts.score)
+  const opened = newlyOpen.splice(0)
   const progress = routeProgress(k)
   if (k === 'click' && room !== 'crate') home()
   else if (k === 'park') visit('preserve')
@@ -483,6 +574,7 @@ function finish(k, text, opts = {}) {
      : ''
  }
  ${stampResult}
+ ${opened.map((id) => tile(atlas[id]?.[2] ?? 6, 'New place! ' + cap(roomName(id)) + ' is open', said(locks[id].host, 'Come on in!').replace(/<[^>]+>/g, ' ').trim(), roomAction[id] || id)).join('')}
  ${progress}
  ${opts.extra || ''}
  ${pile(
@@ -520,6 +612,7 @@ function screen(id, content, bar = '') {
   renderHUD()
 }
 function renderHUD() {
+  checkUnlocks()
   let home = room === 'home'
   $('#pan').innerHTML =
     btn('‹', 'pan:-1', 'round', 'aria-label="Pan left"') +
@@ -597,7 +690,7 @@ function renderHUD() {
         [5, 'Little space', 'crate'],
         [6, 'Shop', 'shop'],
       ]
-        .map(([i, t, a]) => btn(icon(i) + t, a, ''))
+        .map(([i, t, a]) => btn(icon(i) + (a === 'shop' && !isOpen('whimsy') ? padlock + ' ' : '') + t, a, ''))
         .join('')
     : ''
   progressHUD()
@@ -672,7 +765,7 @@ function tasks() {
       'fountain',
       ...games,
     ]),
-  ]
+  ].filter(canPlay)
   modal(
     'A note with checkmarks',
     jeff(
@@ -712,7 +805,7 @@ function style() {
 }
 function lead() {
   if (route) return guided()
-  let k = available()[0] || shuffle(games)[0]
+  let k = available()[0] || shuffle(games.filter(canPlay))[0]
   modal(
     'One thing for me',
     jeff(
@@ -918,6 +1011,9 @@ function readSave(raw) {
     if (v.best) delete v.best.foam
   }
   if (!Object.hasOwn(v, 'legacyGarden')) v.legacyGarden = !!v.wins?.water
+  // Saves from before places locked keep every place a game was already won in.
+  if (!Object.hasOwn(v, 'open'))
+    v.open = Object.keys(locks).filter((id) => locks[id].games.some((k) => v.wins?.[k]))
   for (let k in base) {
     const d = base[k]
     if (Array.isArray(d)) check(Array.isArray(v[k]))
@@ -942,10 +1038,13 @@ function readSave(raw) {
           'requests',
           'outfit',
           'pals',
+          'pick',
         ].includes(k)
     )
   )
   for (let k of ['shelf', 'dateCount', 'freezer']) if (k in v) check(nat(v[k]))
+  check(list(v.open, (id) => Object.hasOwn(locks, id)))
+  check(!('pick' in v) || (record(v.pick) && nat(v.pick.day) && games.includes(v.pick.k)))
   check(!('night' in v) || typeof v.night === 'boolean')
   for (let k of ['bag', 'seen', 'need', 'clicks', 'owned', 'closet']) check(list(v[k], nat))
   check(v.need.length === 3 && v.theme <= 5)

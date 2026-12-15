@@ -1511,3 +1511,32 @@ dialog:has(.reveal):backdrop {
 .cone.full {
   clip-path: polygon(38% 0, 62% 0, 100% 9%, 64% 100%, 36% 100%, 0 9%);
 }
+/* Locked places: a soft grey fog over the painting, a padlock on every way in. */
+.fog {
+  position: absolute;
+  width: 31%;
+  height: 46%;
+  translate: -50% -42%;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-backdrop-filter: grayscale(1) brightness(0.86) blur(1.5px);
+  backdrop-filter: grayscale(1) brightness(0.86) blur(1.5px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent);
+}
+.dest.shut {
+  z-index: 2;
+}
+.dest.shut span,
+.pill.shut,
+.sideBtn.shut,
+.tile.shut {
+  filter: grayscale(0.7);
+}
+.padlock {
+  font-size: 0.85em;
+}
+.lockNote .tracklet {
+  height: 10px;
+  margin: 0.4rem 0 0.2rem;
+}

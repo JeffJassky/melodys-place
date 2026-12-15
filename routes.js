@@ -172,7 +172,8 @@ const dates = [
   ['Farm stand flowers', 'bloom', 'ride', 'lights'],
 ]
 function dateMenu() {
-  const order = shuffle(range(dates.length), seeded(s.date * 41))
+  const order = shuffle(range(dates.length), seeded(s.date * 41)).filter((i) => dates[i].slice(1).every(canPlay))
+  if (!order.length) return lead()
   modal(
     'Pick a date',
     jeff(
@@ -196,7 +197,7 @@ function dateMenu() {
           )
         )
         .join('') +
-      btn('See all dates · ' + dates.length, 'allDates') +
+      btn('See all dates · ' + dates.filter((d) => d.slice(1).every(canPlay)).length, 'allDates') +
       '<small>Three stops in one session. New choices each day. Complete the date for 15 bonus points.</small>'
   )
 }
@@ -283,7 +284,7 @@ Object.assign(actions, {
     actions.soft()
   },
   reroute: () => {
-    route.keys[route.at] = shuffle(games.filter((k) => !route.keys.includes(k)))[0]
+    route.keys[route.at] = shuffle(games.filter((k) => !route.keys.includes(k) && canPlay(k)))[0]
     guided()
   },
   guideHint: () => {

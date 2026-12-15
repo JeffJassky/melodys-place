@@ -114,7 +114,9 @@ actions.neighbors = () =>
     'Around town',
     residents
       .map(([name, place], i) =>
-        btn(
+        !isOpen(roomOf[i])
+          ? ''
+          : btn(
           face(i) +
             '<span><b>' +
             name +

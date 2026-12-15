@@ -12,6 +12,8 @@ async function test(run) {
       if (m.type() === 'error') console.log(m.text())
     })
     p.setDefaultTimeout(5000)
+    // Older checks assume every place is open. The unlock check turns this off itself.
+    await p.addInitScript(() => (window.OPEN_ALL = true))
     await p.context().setOffline(true)
     await p.goto(
       require('url').pathToFileURL(require('path').resolve(__dirname, '../../Melodys-Place.html')).href

@@ -14,6 +14,21 @@ Double-click **Melodys-Place.html** in a desktop browser. Everything needed to p
 - Play **Trinket rush** at Pip’s shop for a longer puzzle. The claw machine is there too. Groups of six or more leave the move count unchanged. A board saves after every move. Tap trinkets in the backpack to decorate, then tap them in the room to rearrange them.
 - Try **Kitchen → Bake together**. Find the actual cookie jar, pot, oven, mixer and freezer. In **Little space**, tap the cuff of the black crewneck, the lamb, the dinosaur, the chain, the blanket, the laptop or the coloring book.
 
+## Opening the map
+
+Home, the kitchen, Little space, Jeff’s place and the window garden are open from the start. Six places open one at a time and stay open:
+
+| Place | Opens when you |
+| --- | --- |
+| Pip’s shop | Earn 30 Good Girl Points in total |
+| Bean Bug | Finish everything on Today’s note once |
+| Dog park | Win 5 games |
+| Miso Moon | Cook one dinner in the kitchen |
+| Treasure trail | Own a Peach sneaker, Mary Janes or Rain boots |
+| Cloverbell Farm | Collect 6 Explorer stamps and harvest from the window garden |
+
+A closed place is greyed out on the map and every button to it carries a padlock. Tapping one shows its host’s note with your progress. Jeff’s note, dates and requests only ask for games in open places. Saves from before this change keep any place a game was already won in.
+
 ## The clock and the garden
 
 The clock defaults to device time. Tap it to preview the opposite lighting for eight seconds, see Jeff’s request, or try a repeating 30-minute day. Each place has a separate nighttime painting. Dawn and dusk use color changes and a crossfade between the two paintings. At Jeff’s place the curtains close at night. Fast time starts at 7 am and keeps going while the file is closed. Morning starts at 6 am, afternoon at noon, sunset at 5 pm and night at 9 pm. Each phase has an optional request worth 15 extra points once per real calendar day. The period when you finish the activity determines the bonus.
