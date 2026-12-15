@@ -192,3 +192,9 @@ Precise local edit to the bedroom illustration: add ONE small closed journal lyi
 Placeholder: `.journal` in `valley.css`, two ruled leaves side by side. Set this image as its background and drop the placeholder border.
 
 Landscape 16:10 illustration. Top-down view of the same strawberry pink journal lying open flat, filling the frame. Two cream pages with faint ruled lines, a soft shadow in the gutter, the gold ribbon bookmark lying down the middle, pink cover edges visible all round. The LEFT page is blank for text. The RIGHT page has seven empty rounded-square frames in a row of four above a row of three, like spaces for stickers, and one empty circle in the bottom right corner for a pin. No writing, no stickers, no characters, no UI.
+
+### Crouch frames for Biscuit (addition to art/biscuit.webp)
+
+Placeholder: `[data-motion='crouch']` in `valley.css` presses the sitting frame flat. In Tunnel dash, `.ducking` in `journey.css` squashes the running frames the same way.
+
+Two new frames in exactly the same character style, proportions, outline weight and cell size as the existing 4 by 4 sheet, transparent background. Frame A, front view: Biscuit crouched low to the floor, belly down, front hooves tucked forward, head lowered between them, ears out, eyes up and smiling, bow and collar visible. Frame B, side view facing right: Biscuit running in a low crouch, body stretched long and close to the ground, head ducked level with her back, legs mid-stride. A second side-view stride frame would let the duck animate.

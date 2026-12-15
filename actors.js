@@ -80,6 +80,11 @@ function cast() {
       return
     }
     sit()
+    if (name === 'crouch') {
+      clearTimeout(finish)
+      state('crouch')
+      return
+    }
     if (name === 'turn') {
       state('turn')
       clearTimeout(finish)
@@ -95,6 +100,7 @@ function cast() {
   })
   scene.walk = walk
   scene.trick = trick
+  scene.rise = () => hero.dataset.motion === 'crouch' && sit()
 }
 actions.trick = (name) => {
   closePanel()
@@ -102,17 +108,22 @@ actions.trick = (name) => {
   $('.scene').trick(name)
 }
 document.addEventListener('keydown', (e) => {
-  if (panel.open || $('#arcade') || !['ArrowLeft', 'ArrowRight', ' ', 't', 's'].includes(e.key) || e.repeat)
+  if (panel.open || $('#arcade') || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 't', 's'].includes(e.key) || e.repeat)
     return
   let scene = $('.scene'),
     p = $('.player')
   if (!scene?.walk || !p || e.metaKey || e.ctrlKey || e.altKey) return
   if (e.key === ' ' && document.activeElement?.matches('button:focus-visible')) return
   e.preventDefault()
-  if (e.key.startsWith('Arrow'))
+  if (e.key === 'ArrowUp') scene.trick('jump')
+  else if (e.key === 'ArrowDown') scene.trick('crouch')
+  else if (e.key.startsWith('Arrow'))
     scene.walk(
       (100 * p.offsetLeft) / scene.clientWidth + (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 33 : 14),
       e.shiftKey
     )
   else scene.trick(e.key === ' ' ? 'jump' : e.key === 't' ? 'turn' : 'sit')
+})
+document.addEventListener('keyup', (e) => {
+  if (e.key === 'ArrowDown') $('.scene')?.rise?.()
 })

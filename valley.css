@@ -233,10 +233,6 @@
   animation: none;
   background-position: 66.667% 100%;
 }
-.ducking .walking .pose {
-  animation: none;
-  background-position: 66.667% 66.667%;
-}
 .player .calfSprite {
   scale: var(--dir, 1) 1;
   filter: drop-shadow(0 4px 4px #56290132);
@@ -1951,4 +1947,28 @@ dialog:has(.reveal):backdrop {
   background: hsl(var(--hue) 75% 68%);
   border: 1px solid hsl(var(--hue) 45% 40%);
   box-shadow: 0 1px 2px #0004;
+}
+/* Trinkets in her room: sized by depth, and dimmed with the room at night. */
+.home .decor {
+  scale: var(--depth, 1);
+}
+.home .deskJournal,
+.home .decor:not(.spot) {
+  filter: drop-shadow(0 4px 3px #592e2344) brightness(calc(1 - 0.42 * var(--dark, 0)))
+    saturate(calc(1 - 0.3 * var(--dark, 0))) hue-rotate(calc(-12deg * var(--dark, 0)));
+  transition: filter 2.6s ease;
+}
+/* Crouch (hold the down arrow in a room). No crouch drawing exists yet, so the sitting
+   frame is pressed low. A painted frame can replace this; see ART.md. */
+/* Squash from the feet, which sit a little above the bottom of the sprite cell. */
+.player .calfSprite {
+  transition: scale 0.12s ease-out;
+  transform-origin: 50% 91%;
+}
+[data-motion='crouch'] .pose {
+  animation: none;
+  background-position: 0 0;
+}
+[data-motion='crouch'] .calfSprite {
+  scale: 1.1 0.66;
 }

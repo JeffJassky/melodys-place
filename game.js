@@ -617,6 +617,10 @@ function finish(k, text, opts = {}) {
   else if (prize) reveal(prize, record ? 'Personal best!' : 'A new find!', gained)
 }
 const hot = (...args) => hotspot(...args)
+// Trinkets in her room: ones further back (higher on screen) are drawn smaller, and
+// ones behind Biscuit's feet sit under her so she walks in front of them.
+const decorStyle = (x, y) =>
+  `left:${x}%;top:${y}%;--depth:${(0.68 + (clamp(y, 55, 80) - 55) * 0.02).toFixed(2)};z-index:${y >= 74 ? 3 : 1}`
 const sparkle = () =>
   range(12)
     .map(
@@ -765,7 +769,7 @@ function home() {
             itemIcon(d.id),
             'move:' + i,
             'decor',
-            `style="left:${d.x}%;top:${d.y}%" aria-label="Move ${itemName(d.id)}"`
+            `style="${decorStyle(d.x, d.y)}" aria-label="Move ${itemName(d.id)}"`
           )
         )
         .join('')

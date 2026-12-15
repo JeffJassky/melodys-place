@@ -491,7 +491,7 @@ function profile() {
   modal(
     'You’re Biscuit',
     `<div class="profile">${actor('melody', 'wave')}</div>` +
-      '<p>Tap the ground to walk or double-tap to run. Use ← and → to walk, Shift to run and Space to jump. Jeff sends messages to Melody.</p>' +
+      '<p>Tap the ground to walk or double-tap to run. Use ← and → to walk, Shift to run, ↑ or Space to jump and hold ↓ to crouch. Jeff sends messages to Melody.</p>' +
       pile(
         go('My closet', 'wardrobe'),
         btn('Visit Jeff', 'studio'),

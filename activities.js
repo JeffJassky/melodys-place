@@ -187,7 +187,7 @@ function position(id, old) {
     if (!s.decor.some((d) => d.x === x && d.y === y))
       $('.home').insertAdjacentHTML(
         'beforeend',
-        btn('+', 'put:' + x + ':' + y, 'decor spot', `style="left:${x}%;top:${y}%"`)
+        btn('+', 'put:' + x + ':' + y, 'decor spot', `style="${decorStyle(x, y)}"`)
       )
   actions.put = (x, y) => {
     if (old !== undefined) s.decor.splice(old, 1)
