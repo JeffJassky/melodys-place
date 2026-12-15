@@ -84,7 +84,7 @@ require('./melodytest.cjs')(async (p, c, snap, a) => {
   await snap('prize')
   await p.locator('.reveal .keep').click()
   assert.equal(await p.locator('.reveal').count(), 0)
-  await c('home')
+  await p.evaluate(() => run('home'))
   await p.reload()
   assert.equal(await p.evaluate(() => s.bag.filter((i) => i === 23).length), 1)
 })

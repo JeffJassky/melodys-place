@@ -130,12 +130,10 @@ function bag() {
   modal(
     'Trinket box',
     jeff('Leave something good for the next person. We respect the whimsy around here.') +
-      tile(4, 'Trinket rush', 'Shelf ' + (s.shelf || 1) + ' · Pack matching charms', 'rush') +
       pile(
-        go('Trade at the park', 'swap'),
-        btn('Claw machine', 'claw'),
         btn('Decorate', 'decorate'),
-        btn('Sell to Pip', 'sell')
+        room === 'preserve' ? go('Trade trinkets', 'swap') : btn(tripLabel('swap'), 'swap'),
+        room === 'whimsy' ? btn('Sell to Pip', 'sell') : btn('Go to Pip’s shop → Sell', 'sell')
       ) +
       '<p>' +
       s.seen.length +
@@ -242,7 +240,7 @@ function swap() {
     s.trades++
     finish(
       'swap',
-      'You left something lovely and came home with ' + itemName(take) + '. No empty boxes on your watch.',
+      'You left something lovely and took home ' + itemName(take) + '. No empty boxes on your watch.',
       { action: 'bag', label: 'See my finds', points: 4 }
     )
   }

@@ -33,6 +33,9 @@ function shop() {
     `<div class="storeName">Pip’s Whimsy Shop</div>
     ${btn(face(0) + '<b>Meet Pip</b>', 'meet:0', 'pipShop')}
     <div class="cashDesk">${go('Sell to Pip', 'sell')}${btn('Backpack', 'bag')}${btn(
+      'Trinket rush',
+      'rush'
+    )}${btn('Claw machine', 'claw')}${btn(
       'Blind box · 15',
       'buy:0:15'
     )}${btn('Room lights', 'shopLights')}</div>
@@ -179,6 +182,7 @@ actions.buy = (v) => {
   }
   s.balance -= amount
   addItem(id)
+  dealt()
   save()
   renderHUD()
   refreshShelf()

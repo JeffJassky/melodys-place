@@ -45,6 +45,7 @@
   --afterdark: url(art/gardennight.webp);
 }
 .scene.garden:after,
+.playtable[data-bg='garden']:before,
 .stagebg.garden:after {
   background-image: url(art/garden.webp);
 }
@@ -1075,7 +1076,8 @@ dialog:has(.reveal):backdrop {
   --afterdark: url(art/whimsynight.webp);
   container-type: size;
 }
-.whimsy:after {
+.whimsy:after,
+.playtable[data-bg='whimsy']:before {
   background-image: url(art/whimsy.webp);
 }
 .whimsy .stock {
@@ -1447,4 +1449,17 @@ dialog:has(.reveal):backdrop {
     top: 87%;
     left: 50%;
   }
+}
+.msg.local {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  background: #fff1cf;
+  margin-bottom: 0.5rem;
+}
+.msg.local .neighbor {
+  width: 3.4em;
+}
+.msg.local > span {
+  flex: 1;
 }

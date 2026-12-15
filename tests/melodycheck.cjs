@@ -24,6 +24,7 @@ require('./melodytest.cjs')(async (p, c, snap, a) => {
           .click()
       await p.waitForFunction(() => !document.querySelector('.call[data-playing]'))
     }
+    await c('close')
     await c('home')
     if (t) {
       await c('leash')

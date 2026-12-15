@@ -5,7 +5,7 @@ const residents = [
     'Pip',
     'Whimsy shop',
     'Auntie told me to save for a rainy day. I saved all the rainy-day trinkets instead.',
-    ['swap', 'rush', 'claw'],
+    ['deal', 'rush', 'claw'],
     5,
   ],
   ['Skip', 'Dog park', 'I need someone fast enough to tire out my whole team!', ['fetch', 'run', 'dog'], 14],
@@ -53,6 +53,7 @@ const residents = [
     28,
   ],
 ]
+const roomOf = [ 'whimsy', 'dogs', 'cafe', 'preserve', , 'market', 'ranch', 'garden', 'kitchen' ]
 const neighborAt = { dogs: 1, cafe: 2, preserve: 3, market: 5, ranch: 6, garden: 7, kitchen: 8 }
 const jobFor = (i) => residents[i][3][(s.date + i) % residents[i][3].length]
 function face(i) {
@@ -73,7 +74,9 @@ function meet(id) {
   if (!residents[id]) return actions.neighbors()
   let i = +id,
     [name, place, intro, , pic] = residents[i],
-    k = jobFor(i)
+    k = jobFor(i),
+    here = room === roomOf[i] || (i === 3 && room === 'park'),
+    spot = roomOf[i]
   let done = s.pals?.includes(i)
   modal(
     name + ' · ' + place,
@@ -90,13 +93,19 @@ function meet(id) {
               : ownsItem(pic)
               ? 'Finish for ' + (8 + price(pic)) + ' points'
               : 'Finish for ' + itemName(pic) + ' and 8 points',
-            s.done[k] ? 'claim:' + i : k
+            s.done[k] ? 'claim:' + i : here ? k : 'close'
           )) +
-      pile(
-        ...residents[i][3].map((k) => btn(names[k], k)),
-        ...([0, 3].includes(i) ? [go('Swap trinkets', 'swap'), btn('Sell to Pip', 'sell')] : []),
-        btn('Meet everyone', 'neighbors')
-      )
+      (here
+        ? pile(
+            ...residents[i][3].filter((k) => k !== 'deal').map((k) => btn(names[k], k)),
+            ...(i === 3 ? [go('Swap trinkets', 'swap')] : []),
+            ...(i === 0 ? [btn('Sell to Pip', 'sell')] : []),
+            btn('Meet everyone', 'neighbors')
+          )
+        : '<p>Come find me at ' +
+          roomName(spot) +
+          '.</p>' +
+          pile(go('Go to ' + roomName(spot), roomAction[spot] || spot), btn('Meet everyone', 'neighbors')))
   )
 }
 actions.meet = meet
@@ -151,6 +160,12 @@ function sell() {
   actions.shelf(-2)
 }
 actions.sell = sell
+// Pip's shop favor: buying or selling anything counts.
+actions.deal = () => {
+  closePanel()
+  toast('Buy something from the shelves, or sell Pip a trinket.')
+}
+const dealt = () => (s.done.deal = true)
 actions.offer = (id) =>
   modal(
     'Pip’s offer',
@@ -168,6 +183,7 @@ actions.sold = (id) => {
     at = s.bag.indexOf(i)
   if (at < 0 || !collectibles.includes(i)) return sell()
   s.bag.splice(at, 1)
+  dealt()
   s.balance += price(i)
   save()
   renderHUD()
@@ -339,7 +355,7 @@ function bathroom(kind) {
           else if (cropLeft(p) > 0) p.turns++
         })
       add(2, 10)
-      finish('fountain', 'Water all the way to the greenhouse! Honey is doing a happy little dance.', {
+      finish('fountain', 'Water all the way to the greenhouse! I’m doing a happy little dance.', {
         points: s.done.fountain ? 2 : 8,
         action: 'garden',
         label: 'See the garden',

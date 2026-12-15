@@ -769,7 +769,8 @@ meter {
 .home:after {
   background-image: url(art/home.webp);
 }
-.crate:after {
+.crate:after,
+.playtable[data-bg='crate']:before {
   background-image: url(art/crate.webp);
 }
 .park:after {

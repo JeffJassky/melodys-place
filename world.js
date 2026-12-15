@@ -83,6 +83,35 @@ function placeFor(k) {
   if (['pasta', 'eggs', 'water'].includes(k)) return 'kitchen'
   return locations.find((id) => atlas[id][3].some((v) => v[0] === k))
 }
+// Every game has one home. A few may also be played in the rooms listed after it.
+const homes = {
+  kitchen: ['bake', 'brew'],
+  whimsy: ['rush', 'claw'],
+  preserve: ['swap'],
+  ranch: ['match'],
+  home: ['stretch', 'shoes', 'tidy', 'water', 'click', 'brush'],
+  crate: ['tuck'],
+}
+const alsoPlayedIn = {
+  color: ['home', 'crate'],
+  match: ['home', 'crate'],
+  click: ['crate'],
+  brush: ['crate'],
+  park: ['park'],
+}
+const roomAction = { whimsy: 'shop' }
+const roomNames = { home: 'my room', kitchen: 'the kitchen', whimsy: 'Pip’s shop', crate: 'little space' }
+const roomName = (id) => roomNames[id] || atlas[id]?.[0] || 'my room'
+function homeOf(k) {
+  return Object.keys(homes).find((id) => homes[id].includes(k)) || placeFor(k)
+}
+// Games open where they live. Starting one from somewhere else is a trip there first.
+function goHomeOf(k) {
+  const id = homeOf(k)
+  if (!id || room === id || alsoPlayedIn[k]?.includes(room) || currentRound) return
+  run(roomAction[id] || id)
+}
+const tripLabel = (k) => 'Go to ' + roomName(homeOf(k)) + ' → ' + names[k]
 const timeNames = { Morning: '☀', Afternoon: '☼', Sunset: '◒', Night: '☾' }
 function worldMinutes() {
   let date = new Date()

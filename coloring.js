@@ -194,8 +194,8 @@ function color(page = s.colors.open ?? 0) {
     finish('color', 'Signed Melody ♡. Your picture is saved in your sketchbook.', {
       extra: pageFile(page, colors) + pile(btn('Next picture', flip(1)), btn('All pages', 'sketches')),
       score: Math.round((100 * count()) / paths.length),
-      action: room === 'crate' ? 'crate' : 'ranch',
-      label: room === 'crate' ? 'Back to little space' : 'Cloverbell Farm',
+      action: room === 'crate' ? 'crate' : room === 'home' ? 'home' : 'ranch',
+      label: 'Back to ' + roomName(room === 'crate' || room === 'home' ? room : 'ranch'),
     })
   }
   actions.ink(picked)

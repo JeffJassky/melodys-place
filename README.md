@@ -11,7 +11,7 @@ Double-click **Melodys-Place.html** in a desktop browser. Everything needed to p
 - Tap Biscuit to feed her, cuddle her or play together. Tap the handwritten note to start a task. Fold it to reach the laptop. The flowerpots open the garden. Turn on **Show clues** in Settings to find other objects.
 - Choose **Jeff → Three-stop date** for a guided session. Choose **Play style** to change the scripted dialogue. Pet and Dumb girl are opt-in adult, session-only choices. Dumb girl adds consensual degradation and an optional **Report to Sir** word game. Use **On leash → Report to Sir** or play from the end of a game. Pause, unclip or enter Little space to return to sweet play. The 🚽 shortcut gives an immediate yes. When you come back, turn the pipes from the drop to the flower. Your first solve each day waters or advances planted crops. The game saves puzzle progress and rewards. It never records bathroom visits or sends anything to Jeff.
 - On a small screen, swipe horizontally, use the arrows, or tap the center caption to recenter. Outings also has destination shortcuts on small screens.
-- Play **Trinkets → Trinket rush** for a longer puzzle. Groups of six or more leave the move count unchanged. A board saves after every move. Tap trinkets in the backpack to decorate, then tap them in the room to rearrange them.
+- Play **Trinket rush** at Pip’s shop for a longer puzzle. The claw machine is there too. Groups of six or more leave the move count unchanged. A board saves after every move. Tap trinkets in the backpack to decorate, then tap them in the room to rearrange them.
 - Try **Kitchen → Bake together**. Find the actual cookie jar, pot, oven, mixer and freezer. In **Little space**, tap the cuff of the black crewneck, the lamb, the dinosaur, the chain, the blanket, the laptop or the coloring book.
 
 ## The clock and the garden
@@ -38,6 +38,8 @@ There are 30 scored games in the scrapbook, plus smaller activities. Sixteen gam
 ## Friends and finds
 
 **Outings → Neighbors** introduces all eight locals. Each has a daily favor and a favorite trinket. Finish the named activity, then tap their star to claim the gift and eight points. If you already own it, the gift converts to its selling price. Pip runs the shop, Moss keeps the trading cache, and Crumb handles the kitchen.
+
+Every game lives in one place and opens there. Starting one from somewhere else, such as Jeff’s note or a date, travels there first. A neighbor you meet away from their place points you to it instead of starting a game. The host of each place gives the win message. Jeff speaks at his place, at home and in the kitchen.
 
 Each ordinary game win has a 20% chance of a trinket while any are missing. This includes first wins and records. Records improve the odds of a rare item within a successful roll. The game checks your backpack and room, preferring items you’ve never found. When you have the whole set, you keep earning points. A missing destination souvenir takes the place of a random roll. Finishing a date adds 15 bonus points. Deliberate trades, specific purchases and gardening can still give you extra copies.
 

@@ -159,7 +159,7 @@ function trail() {
           points: 20,
           score: Math.max(10, 200 - 5 * (moves - 2 * n + 2)),
           action: 'shoes',
-          label: 'Wash my shoes',
+          label: tripLabel('shoes'),
           extra: pile(btn('Trade trinkets', 'swap'), btn('Another trail', 'trail')),
         }
       )
@@ -389,10 +389,9 @@ function coffee(k = 'coffee') {
       k,
       brew
         ? 'You figured out a cloud latte for home. I’ll do the dishes.'
-        : 'Three coffees through the window. Grab mine, I’ll drive.',
+        : 'Three coffees through the window, and not a drop spilled. You’re hired!',
       {
         score: Math.max(25, total * 100 - mistakes * 10),
-        extra: btn('One date, two stops · Miso Moon', 'plates'),
       }
     )
   }
@@ -445,10 +444,8 @@ function plates() {
       }
       $('#score').textContent = found.length / 2 + ' / ' + count + ' pairs · ' + turns + ' turns'
       if (found.length === deck.length)
-        finish('plates', 'Every plate has a match. I’ve got your hand for the walk back.', {
+        finish('plates', 'Every plate has a match. Take a mochi for the walk back, on the house.', {
           score: Math.max(20, count * 100 - 15 * (turns - count)),
-          label: 'Go to the dog park',
-          action: 'dog',
         })
     }
   }
@@ -543,10 +540,10 @@ function dog() {
         shuffle([
           'hired a squirrel as an accountant.',
           'declared the entire park a belly-rub zone.',
-          'stole our spot on the blanket.',
+          'stole your spot on the blanket.',
           'faked a limp to get carried to the car.',
         ])[0] +
-        ' I could do this with you all afternoon.',
+        ' Come solve another one with me tomorrow!',
       { score: n * 100 }
     )
   }
@@ -592,7 +589,7 @@ function lights() {
     flip(+i)
     moves++
     if (board.every(Boolean))
-      finish('lights', 'Every bulb lit. Now scoot closer, I saved you the warm side of the hay bale.', {
+      finish('lights', 'Every bulb lit! The whole barn is glowing. Grab a hay bale, the warm ones are by the door.', {
         score: Math.max(25, 500 - 10 * moves),
         label: 'Open sketchbook',
         action: 'color',
@@ -773,6 +770,7 @@ function crate() {
       hot(4, 24, 11, 14, 'Clickies', 'click') +
       '<div id="quiet"><h3>Little space</h3><p>Pick a stuffie, my sweatshirt or the blanket.</p>' +
       btn('Wait with me', 'wait', 'link') +
+      btn('Brushies', 'brush', 'link') +
       '</div>'
   )
 }
@@ -803,6 +801,14 @@ function waitWithMe() {
 }
 Object.assign(actions, {
   claw,
+  stuffies: () =>
+    modal(
+      'Your stuffies',
+      jeff(
+        'Every one of them needs a cuddle. Pip’s claw machine has more waiting.',
+        'Pick one to hold, pet. Pip’s claw machine has more waiting.'
+      ) + pile(go('Cuddle in little space', 'crate'), btn(tripLabel('claw'), 'claw'))
+    ),
   tidy,
   crate,
   color,

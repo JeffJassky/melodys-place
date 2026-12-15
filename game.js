@@ -82,6 +82,7 @@ const names = {
   tidy: 'Tidy together',
   click: 'Daily clickies',
   claw: 'Claw machine',
+  deal: 'Buy or sell a trinket',
   lights: 'Hayride lights',
   brew: 'Cookie butter latte',
 }
@@ -250,7 +251,12 @@ function modal(title, body, wide = false) {
   )
   if (table) {
     panel.className = 'playtable'
-    let bg = table.matches('.dogs')
+    // The table sits in the room you are actually in. Class guesses only cover direct calls.
+    let bg = ['whimsy', 'kitchen', 'crate', 'garden'].includes(room)
+      ? room
+      : room === 'home' && table.matches('.coloring')
+      ? 'home'
+      : table.matches('.dogs')
       ? 'dogs'
       : table.matches('.lights,.coloring,.machine')
       ? 'ranch'
@@ -293,6 +299,7 @@ panel.onclick = (e) => {
 function run(str, el) {
   let [act, ...args] = str.split(':')
   if (!actions[act]) throw Error('Missing action ' + act)
+  goHomeOf(act)
   actions[act](...args)
 }
 document.addEventListener('click', (e) => {
@@ -314,6 +321,9 @@ const jeff = (text, pet = text, mean = pet) =>
   '<b>Jeff</b> ' +
   [text, pet, mean][tone] +
   '</div>'
+// The neighbor who hosts a place speaks there. Jeff speaks at his place, at home and in the kitchen.
+const hostAt = { whimsy: 0, dogs: 1, cafe: 2, preserve: 3, park: 3, market: 5, ranch: 6, garden: 7 }
+const said = (i, text) => '<div class="msg local">' + face(i) + '<span><b>' + residents[i][0] + '</b> ' + text + '</span></div>'
 // A shuffled deck covers every featured game before the next deck starts.
 // Avoid a double feature at the boundary without storing a local schedule.
 const featured = (date) => {
@@ -378,6 +388,8 @@ function award(k, points = 10, score = 0) {
 }
 function finish(k, text, opts = {}) {
   rollover()
+  const host = hostAt[room]
+  const here = room
   const record = !!opts.score && opts.score > (s.best[k] || 0)
   const stop = atlas[placeFor(k)]
   const souvenir =
@@ -387,7 +399,10 @@ function finish(k, text, opts = {}) {
     souvenir ?? opts.prize ?? drawLoot(k, record, opts.preferred ?? (k === 'bloom' ? 10 : undefined))
   let { gained, stamp, gift, boosted } = award(k, opts.points || 10, opts.score)
   const progress = routeProgress(k)
-  if (['bake', 'park', 'click'].includes(k)) home()
+  if (k === 'click' && room !== 'crate') home()
+  else if (k === 'park') visit('preserve')
+  else if (room === 'kitchen') kitchen()
+  else if (room === 'whimsy') shop()
   else if (atlas[room]) visit(room)
   else if (progress) renderHUD()
   let stampResult = stampBonus(k)
@@ -402,11 +417,11 @@ function finish(k, text, opts = {}) {
   modal(
     tone === 2 ? 'Report to Jeff' : tone ? 'Good girl, Melody!' : 'Well played, Biscuit!',
     `<div class="reward">${icon(11)} +${gained} Good Girl Points</div>
- ${jeff(
+ ${host == null ? '' : said(host, text)}
+ ${host != null && !tone ? '' : jeff(
    text,
    opts.pet ||
-     text +
-       ' ' +
+     (host == null ? text + ' ' : '') +
        [
          'That’s my good pet.',
          'Right back to my side, puppy.',
@@ -414,8 +429,7 @@ function finish(k, text, opts = {}) {
          'Look at you making me proud, pet.',
        ][(s.total % 7) % 4],
    opts.mean ||
-     text +
-       ' ' +
+     (host == null ? text + ' ' : '') +
        [
          'There’s my dumb girl. So much prettier when you stop trying to be clever and do what you’re told.',
          'All that work just to hear me say two words. What a pathetic little praise slut. Good girl.',
@@ -447,7 +461,10 @@ function finish(k, text, opts = {}) {
  ${progress}
  ${opts.extra || ''}
  ${pile(
-   go(opts.label || 'Back to my room', opts.action || 'home'),
+   go(
+     opts.label || 'Back to ' + roomName(here),
+     opts.action || (here === 'home' || here === 'park' ? 'home' : 'close')
+   ),
    games.includes(k) && k !== 'rush' ? btn('Play again', k) : '',
    !progress && (route || (tone && next)) ? btn('Lead me', 'lead') : ''
  )}
@@ -580,7 +597,7 @@ function home() {
       hot(19, 40, 4, 8, 'Stanley', 'water') +
       hot(23, 38, 7, 12, 'Color', 'color') +
       hot(39, 14, 22, 23, 'Outings', 'map') +
-      hot(74, 11, 24, 19, 'Stuffies', 'claw') +
+      hot(74, 11, 24, 19, 'Stuffies', 'stuffies') +
       hot(78, 36, 11, 27, 'Little space', 'crate') +
       hot(68, 35, 7, 11, 'Lamp', 'lamp') +
       hot(23, 52, 7, 10, 'Tidy', 'tidy') +

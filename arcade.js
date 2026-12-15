@@ -391,7 +391,7 @@ function fetchBall() {
               g.say(delta < 3 ? 'Perfect catch!' : 'Right in the paws!', 'bark')
               objective()
               if (caught === goal)
-                return g.win('You wore that pup out. He’s coming to sit on our blanket now.')
+                return g.win('You wore that pup right out! He’s flopped on your blanket and he isn’t moving.')
             } else
               g.say(
                 aim.x < puppy ? 'A little farther right next throw.' : 'Aim farther left this time.',
@@ -530,7 +530,7 @@ function race(ride) {
             if (done === n)
               return g.win(
                 ride
-                  ? 'A whole wagon full of starlight. Scoot over, I’m coming too.'
+                  ? 'A whole wagon full of starlight! Hold on tight, I’m taking the long way back to the barn.'
                   : 'Look who just beat the puppy around the park!'
               )
           }
@@ -878,7 +878,7 @@ actions.radar = () =>
             pop.remove()
             if (count === goal) {
               s.dirty = true
-              return g.win('Every cache found! We left a tiny heart in the last logbook.')
+              return g.win('Every cache found! I tucked a tiny heart into the last logbook for you.')
             }
             $('.scanner').hidden = false
             hide()
@@ -1099,7 +1099,7 @@ function catchGame(flowers) {
               if (n === goal) {
                 return g.win(
                   flowers
-                    ? 'A whole basket of flowers for our windowsill!'
+                    ? 'A whole basket of flowers! Take them home for your windowsill.'
                     : 'Every order delivered. Pull up a chair, I saved you a seat.'
                 )
               }

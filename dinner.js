@@ -11,8 +11,7 @@ actions.dinner = () =>
         'Twirl the pasta, then drop the meatballs onto basil targets.',
         'pasta'
       ) +
-      tile(28, 'Frittata', 'Scatter toppings around the pan, then keep the heat just right.', 'eggs') +
-      tile(26, 'Table for two', 'Match dishes at Miso Moon.', 'plates')
+      tile(28, 'Frittata', 'Scatter toppings around the pan, then keep the heat just right.', 'eggs')
   )
 function supper(g) {
   const kit = paintSurface(g, 720, 620),
