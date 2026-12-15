@@ -1,0 +1,1450 @@
+:is(.scene, .stagebg).home,
+.playtable[data-bg='home'] {
+  --afterdark: url(art/homenight.webp);
+}
+:is(.scene, .stagebg).kitchen,
+.playtable[data-bg='kitchen'] {
+  --afterdark: url(art/kitchennight.webp);
+}
+:is(.scene, .stagebg).crate,
+.playtable[data-bg='crate'] {
+  --afterdark: url(art/cratenight.webp);
+}
+:is(.scene, .stagebg).map,
+.playtable[data-bg='map'] {
+  --afterdark: url(art/mapnight.webp);
+}
+:is(.scene, .stagebg).park,
+.scene.preserve,
+.stagebg.preserve,
+.playtable[data-bg='park'] {
+  --afterdark: url(art/parknight.webp);
+}
+:is(.scene, .stagebg).dogs,
+.playtable[data-bg='dogs'] {
+  --afterdark: url(art/dogsnight.webp);
+}
+:is(.scene, .stagebg).market,
+.playtable[data-bg='market'] {
+  --afterdark: url(art/marketnight.webp);
+}
+:is(.scene, .stagebg).ranch,
+.playtable[data-bg='ranch'] {
+  --afterdark: url(art/ranchnight.webp);
+}
+:is(.scene, .stagebg).studio,
+.playtable[data-bg='studio'] {
+  --afterdark: url(art/housenight.webp);
+}
+:is(.scene, .stagebg).cafe,
+.playtable[data-bg='cafe'] {
+  --afterdark: url(art/cafenight.webp);
+}
+:is(.scene, .stagebg).garden,
+.playtable[data-bg='garden'] {
+  --afterdark: url(art/gardennight.webp);
+}
+.scene.garden:after,
+.stagebg.garden:after {
+  background-image: url(art/garden.webp);
+}
+.scene:before,
+[data-phase] .scene:before,
+.stagebg:before,
+.scene.night:before {
+  background: var(--afterdark) center/100% 100% no-repeat;
+  opacity: var(--dark, 0);
+  transition: opacity 2.6s ease;
+  filter: hue-rotate(var(--hue, 0deg));
+}
+.stagebg:before {
+  background-size: cover;
+}
+.playtable:after {
+  background: var(--afterdark) center/cover;
+  opacity: var(--dark, 0);
+  transition: opacity 2.6s;
+}
+.playtable:before {
+  filter: brightness(0.84);
+}
+.scene.night:before,
+.scene.dim:before {
+  opacity: 1;
+}
+.scene.night:after,
+.scene.dim:after {
+  filter: none;
+}
+.scene,
+.stagebg {
+  animation: arrive 0.48s ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Keep the pose frames square, using the feet as the walk anchor. */
+.calfSprite {
+  display: grid;
+  place-content: center;
+  position: relative;
+  aspect-ratio: 1;
+  height: auto;
+  width: 100%;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.calfSprite .pose {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: url(art/biscuit.webp) 0% 0%/400% 400% no-repeat;
+  animation: resting 5.7s steps(1, end) infinite;
+}
+@keyframes resting {
+  0%,
+  92%,
+  99%,
+  100% {
+    background-position: 0 0;
+  }
+  94% {
+    background-position: 100% 100%;
+  }
+}
+@keyframes stand {
+  0% {
+    background-position: 0 0;
+  }
+  32% {
+    background-position: 33.333% 0;
+  }
+  66% {
+    background-position: 66.667% 0;
+  }
+  100% {
+    background-position: 100% 0;
+  }
+}
+@keyframes stroll {
+  0%,
+  100% {
+    background-position: 0 33.333%;
+  }
+  25% {
+    background-position: 33.333% 33.333%;
+  }
+  50% {
+    background-position: 66.6667% 33.333%;
+  }
+  75% {
+    background-position: 100% 33.333%;
+  }
+}
+@keyframes gallop {
+  0%,
+  100% {
+    background-position: 0 66.667%;
+  }
+  25% {
+    background-position: 33.333% 66.667%;
+  }
+  50% {
+    background-position: 66.667% 66.667%;
+  }
+  75% {
+    background-position: 100% 66.667%;
+  }
+}
+@keyframes turnCalf {
+  0%,
+  100% {
+    background-position: 100% 0;
+  }
+  20%,
+  70% {
+    background-position: 33.333% 100%;
+  }
+  38% {
+    background-position: 0 100%;
+  }
+}
+@keyframes bound {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  45% {
+    translate: 0 -48%;
+  }
+}
+@keyframes sitDown {
+  0% {
+    background-position: 100% 0;
+  }
+  23% {
+    background-position: 66.667% 0;
+  }
+  50% {
+    background-position: 33.333% 0;
+  }
+  76% {
+    background-position: 0 0;
+  }
+  89% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+[data-motion='stand'] .pose {
+  animation: stand 0.17s steps(1, end) both;
+}
+.walking .pose,
+[data-motion='walk'] .pose {
+  animation: stroll 0.62s steps(1, end) infinite;
+}
+.sprinter .walking .pose,
+[data-motion='run'] .pose {
+  animation: gallop 0.39s steps(1, end) infinite;
+}
+[data-motion='sit'] .pose {
+  animation: sitDown 0.6s steps(1, end) both;
+}
+[data-motion='turn'] .pose {
+  animation: turnCalf 1.08s steps(1, end) both;
+}
+.leap .calfSprite {
+  animation: bound 0.7s cubic-bezier(0.25, 0.7, 0.53, 1);
+}
+.leap .pose,
+.airborne .walking .pose,
+.thrower.wave .pose {
+  animation: none;
+  background-position: 66.667% 100%;
+}
+.ducking .walking .pose {
+  animation: none;
+  background-position: 66.667% 66.667%;
+}
+.player .calfSprite {
+  scale: var(--dir, 1) 1;
+  filter: drop-shadow(0 4px 4px #56290132);
+}
+.home .pet.player {
+  left: 50%;
+  width: min(31vh, 23vw);
+  bottom: 22%;
+  height: auto;
+}
+.home .pet.player .bubble {
+  bottom: 95%;
+}
+.home .pet.player .tag {
+  top: 98%;
+  white-space: nowrap;
+}
+.walker .calfSprite .pose {
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+#world .scene:not(.home) .walker.player {
+  left: 43%;
+  bottom: 16%;
+  width: min(29vh, 20vw);
+  height: auto;
+  aspect-ratio: 1;
+}
+#world .scene.market .player,
+#world .scene.cafe .player,
+#world .scene.preserve .player {
+  left: 58%;
+}
+.walker span.actor {
+  position: relative;
+  left: 0;
+  top: 0;
+  translate: 0;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+}
+.home:has(.spot, .clicky) .player {
+  display: none;
+}
+.calfSprite:not(.accessory0):after {
+  position: absolute;
+  content: '♥';
+  left: 47%;
+  top: 63%;
+  font: 900 11cqw Fredoka;
+  color: #ffe99e;
+  text-shadow: 0 1px #661a14;
+  transform: translate(-50%, -50%);
+  background: #26232a;
+  border: 0.9cqw solid #e9af6c;
+  border-radius: 50%;
+  padding: 0 2cqw;
+  box-shadow: 0 2px 4px #45192288;
+}
+.calfSprite.accessory2:after {
+  content: '★';
+  background: #72419f;
+}
+.calfSprite.accessory3:after {
+  content: '▲';
+  background: #408578;
+}
+.calfSprite.accessory4:after {
+  content: '☕';
+  background: #fff1d7;
+}
+.player:is([data-motion='stand'], [data-motion='walk'], [data-motion='run'], [data-motion='turn'], .leap)
+  .calfSprite:after,
+.walking .calfSprite:after,
+.wave .calfSprite:after {
+  display: none;
+}
+.outfits .actor,
+.playmates .actor,
+.ready .actor {
+  aspect-ratio: 1;
+  height: auto;
+}
+.outfits .actor {
+  width: min(100%, 135px);
+}
+.thrower,
+.game-run .sprinter,
+.game-run .sprinter .actor {
+  height: auto;
+  aspect-ratio: 1;
+}
+.game-run .sprinter .actor {
+  translate: 0 0;
+}
+.cart .actor {
+  position: absolute;
+  bottom: 0;
+  max-height: 23vh;
+  width: auto;
+  left: 50%;
+  translate: -50% 0;
+}
+.hiker {
+  aspect-ratio: 1;
+}
+.neighbor {
+  display: inline-block;
+  aspect-ratio: 1;
+  background: url(art/townsfolk.webp) var(--col) var(--row) / 300% 300%;
+  width: 100%;
+  pointer-events: none;
+  flex: none;
+}
+.resident {
+  position: absolute;
+  bottom: 18%;
+  left: 67%;
+  width: min(17vw, 25vh);
+  translate: -50% 0;
+  z-index: 2;
+  filter: drop-shadow(1px 4px 3px #6631163d);
+}
+.resident .neighbor {
+  display: block;
+  animation: look 6s infinite;
+  transform-origin: 50% 100%;
+}
+@keyframes look {
+  0%,
+  20%,
+  90%,
+  100% {
+    rotate: 0deg;
+  }
+  10% {
+    rotate: -4deg;
+    translate: 0 -4px;
+  }
+  65% {
+    rotate: 3deg;
+  }
+}
+.resident b {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50%;
+  background: #fff5d4;
+  border: 2px solid #8c482d;
+  box-shadow: 0 2px #9d4b30;
+  padding: 0.26em 0.9em;
+  font: 600 1rem Fredoka;
+  border-radius: 1em;
+  white-space: nowrap;
+}
+.resident:hover b {
+  background: #ffdc78;
+}
+.resident2 {
+  left: 24%;
+  bottom: 9%;
+  width: min(23vw, 34vh);
+}
+.resident3 {
+  left: 28%;
+  bottom: 15%;
+}
+.resident5 {
+  left: 19%;
+  bottom: 23%;
+  width: min(18vw, 28vh);
+}
+.resident8 {
+  left: 49%;
+  bottom: 37%;
+  width: min(14vw, 23vh);
+}
+.resident7 {
+  left: 58%;
+  bottom: 25%;
+}
+.resident1 {
+  left: 72%;
+  bottom: 28%;
+}
+.resident6 {
+  left: 63%;
+  bottom: 14%;
+}
+.introduction {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 1em;
+}
+.introduction .neighbor {
+  width: 29%;
+}
+.palTile .neighbor {
+  width: 4em;
+}
+.inner > .neighbor {
+  width: 7em;
+}
+.garden .sprouts {
+  top: 39%;
+  left: 65%;
+  width: 18%;
+  justify-content: space-around;
+  gap: 0;
+}
+.garden .pot {
+  width: 26%;
+  height: auto;
+  aspect-ratio: 1;
+  font-size: min(3vw, 5vh);
+  background: #ffdfb7de;
+}
+.garden .pot .icon {
+  width: 1em;
+  height: 1em;
+}
+@media (max-aspect-ratio: 11/10) {
+  .home .pet.player {
+    width: min(27vh, 54vw);
+    bottom: 27%;
+  }
+  #world .scene:not(.home) .walker.player {
+    width: 18%;
+    bottom: 14%;
+    left: 43%;
+  }
+  #world .scene .resident {
+    width: 17%;
+    left: 58%;
+    bottom: 19%;
+  }
+  #world .scene.kitchen .resident {
+    width: 13%;
+    left: 49%;
+    bottom: 37%;
+  }
+  .conversation .actor {
+    align-self: center;
+  }
+  .garden .sprouts {
+    top: 38%;
+  }
+}
+.reveal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: white;
+  isolation: isolate;
+  background: radial-gradient(ellipse, #a24970, #342447);
+  animation: revealIn 0.18s both;
+}
+dialog:has(.reveal) {
+  overflow: hidden;
+  transform: none;
+  filter: none;
+  animation: none;
+}
+dialog:has(.reveal):backdrop {
+  background: #35253e;
+}
+.starburst {
+  position: absolute;
+  width: 165vmax;
+  height: 165vmax;
+  z-index: -1;
+  background: repeating-conic-gradient(#ffc98e20 0deg 10deg, transparent 10deg 20deg);
+  animation: sunspin 0.5s ease-out both;
+}
+.unbox {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  font: 600 clamp(17px, 3vh, 40px) Fredoka;
+  text-shadow: 0 3px #5a223c;
+}
+.unbox strong {
+  font-size: 1.9em;
+  color: #ffdf86;
+}
+.unbox small {
+  font-size: 1em;
+  text-transform: uppercase;
+  color: white;
+  letter-spacing: 0.13em;
+}
+.unbox .keep {
+  font-size: 0.88em;
+  text-shadow: none;
+}
+.podium {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: min(32vh, 62vw);
+  border-radius: 50%;
+  background: radial-gradient(#fff5cb, #ffbe58 64%, #ed7f35 66%, #ffeda5 70%);
+  box-shadow: 0 0 4rem #ffdf6e;
+  animation: prize 0.74s cubic-bezier(0.2, 1.6, 0.45, 1);
+}
+.podium .icon {
+  height: 76%;
+  width: 76%;
+  filter: drop-shadow(0 7px 4px #8b591d66);
+}
+@keyframes prize {
+  from {
+    transform: translateY(30%) scale(0.2) rotate(-50deg);
+  }
+}
+@keyframes sunspin {
+  from {
+    rotate: -16deg;
+    opacity: 1;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    rotate: 0deg;
+    opacity: 0;
+  }
+}
+@keyframes revealIn {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-height: 540px) {
+  .unbox {
+    gap: 1vh;
+    font-size: clamp(12px, 4vh, 18px);
+  }
+  .podium {
+    width: min(29vh, 32vw);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .starburst {
+    display: none;
+  }
+}
+.breakNote {
+  position: fixed;
+  z-index: 30;
+  inset: 45% auto auto 50%;
+  translate: -50% -50%;
+  font: 600 clamp(19px, 3vw, 46px) Fredoka;
+  padding: 0.55em 1em;
+  white-space: nowrap;
+  border-radius: 2em;
+  background: #ffe79d;
+  color: #9b3f50;
+  box-shadow: 0 5px #954f43;
+  animation: cheer 0.94s both;
+  pointer-events: none;
+}
+@keyframes cheer {
+  0% {
+    opacity: 0;
+    translate: -50% 30%;
+  }
+  18%,
+  65% {
+    opacity: 1;
+    translate: -50% -50%;
+  }
+  100% {
+    opacity: 0;
+    translate: -50% -130%;
+  }
+}
+.won .reward {
+  animation: prize 0.5s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pose,
+  .starburst,
+  .resident .neighbor,
+  .scene,
+  .reveal,
+  .breakNote {
+    animation: none !important;
+  }
+}
+
+.hydrant {
+  display: flex;
+  align-items: center;
+  gap: 0.36em;
+  font-size: 1.6rem;
+}
+.plumbing {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  flex: 1;
+  background: #af7845;
+  border-radius: 15px;
+  gap: 3px;
+  border: 4px solid #af7845;
+}
+.pipe {
+  background: #ffdc98;
+  border-radius: 0.28em;
+  overflow: hidden;
+}
+.pipe svg {
+  display: block;
+  width: 100%;
+  fill: none;
+}
+.pipe:hover {
+  background: #fff4b1;
+}
+.pipe svg path:last-child {
+  animation: rushing 0.8s linear infinite;
+  stroke-dasharray: 9 1;
+}
+@keyframes rushing {
+  to {
+    stroke-dashoffset: 20;
+  }
+}
+.replyLine {
+  background: #ebe1fc;
+  color: #572a66;
+  border-radius: 19px;
+  padding: 1rem;
+}
+[data-warm='dusk'] .scene:after,
+[data-warm='dusk'] .stagebg:after {
+  filter: hue-rotate(var(--hue, 0deg)) sepia(0.28) saturate(1.3);
+}
+[data-warm='dawn'] .scene:after,
+[data-warm='dawn'] .stagebg:after {
+  filter: hue-rotate(var(--hue, 0deg)) brightness(1.04) saturate(0.96);
+}
+
+.yoga .actor {
+  width: 9rem;
+  max-width: 32vw;
+  margin: auto;
+}
+.yoga[data-stretch='0'] .pose {
+  animation: none;
+  background-position: 66.666% 0;
+}
+.yoga[data-stretch='1'] .pose {
+  animation: bound 0.6s ease-out;
+  background-position: 66.666% 100%;
+}
+.yoga[data-stretch='2'] .pose {
+  animation: turnCalf 0.5s steps(1, end);
+}
+.yoga[data-stretch='3'] .pose {
+  animation: sitDown 0.45s steps(1, end) both;
+}
+[data-room='map'] #side {
+  display: flex;
+  gap: 1em;
+  white-space: nowrap;
+}
+.unbox em {
+  color: white;
+}
+.home .pet.hop .actor {
+  animation: bound 0.6s;
+}
+.home .pet .bubble,
+.home .pet .tag {
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 11/10) {
+  #world .scene .resident {
+    left: 60%;
+  }
+  [data-room='map'] #side {
+    bottom: 18%;
+  }
+  #world .kitchen.scene .resident {
+    left: 49%;
+  }
+}
+@media (max-height: 510px) {
+  .unbox {
+    gap: 0.2em;
+  }
+  .resident b {
+    font-size: 0.9rem;
+  }
+}
+
+/* The cue player owns frame timing, including pauses and fast input. */
+.calfSprite[data-move] .pose {
+  animation: none;
+}
+.calfSprite[data-sheet='tricks'] .pose {
+  background-image: url(art/tricks.webp);
+}
+.calfSprite:is(
+    [data-move='Spin'],
+    [data-move='Heel'],
+    [data-move='Clap'],
+    [data-move='Sit'],
+    [data-move='Hop']
+  ):after {
+  display: none;
+}
+.arena:has(.conversation) {
+  container-type: size;
+}
+.conversation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 2cqw;
+}
+.conversation .you {
+  position: relative;
+  width: min(50cqw, 90cqh);
+  align-self: end;
+  margin-bottom: 3cqh;
+  isolation: isolate;
+}
+.conversation .you:before {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 2%;
+  height: 14%;
+  background: radial-gradient(ellipse, #50263570, transparent 70%);
+  z-index: -1;
+}
+.conversation .actor {
+  filter: drop-shadow(0 4px 3px #67260640);
+}
+.conversation .speech {
+  width: min(37cqw, 410px);
+  font-size: clamp(18px, min(3cqw, 6cqh), 36px);
+  color: #733c37;
+  padding: 0.85em;
+  text-wrap: balance;
+  line-height: 1.15;
+}
+.speech small,
+.doneCues {
+  display: block;
+  margin-top: 0.4em;
+  font-size: 0.64em;
+  color: #ac455c;
+}
+.padKey.lit {
+  background: #fffbc8;
+  box-shadow: 0 0 18px #ffc32c, inset 0 -4px #ffad57;
+  transform: translateY(-3px);
+}
+@container (aspect-ratio < 6/5) {
+  .conversation {
+    flex-direction: column-reverse;
+    gap: 2cqh;
+    justify-content: end;
+  }
+  .conversation .you {
+    align-self: center;
+    width: min(88cqw, 60cqh);
+  }
+  .conversation .speech {
+    width: 91cqw;
+    font-size: clamp(16px, min(6cqw, 4.7cqh), 30px);
+  }
+}
+.call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+}
+.call .actor {
+  width: min(44%, 30vh);
+  flex-shrink: 0;
+}
+.call[data-playing] h3 {
+  color: #ffd68f;
+}
+@media (max-width: 540px) {
+  .call h3 {
+    font-size: 1.26rem;
+  }
+}
+
+.tumbler.icon {
+  background: none;
+}
+.tumbler.filling {
+  height: min(31vh, 240px);
+  margin: 0 auto;
+  filter: drop-shadow(0 5px 3px #93452242);
+}
+.filling + #meterinfo {
+  display: none;
+}
+@media (max-height: 490px) {
+  .tumbler.filling {
+    height: 23vh;
+  }
+  .inner:has(.filling) {
+    gap: 0.32rem;
+    padding: 0.55rem;
+  }
+}
+
+/* Sketchbook */
+.playtable .inner:has(.artDesk, .copyGame) {
+  width: min(96%, 930px);
+  padding: 1em 1.4em;
+  gap: 0.45em;
+}
+.artDesk,
+.copies {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.4em;
+  align-items: center;
+}
+.pageTurn,
+.paintTools,
+.copySwatches {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em;
+}
+.artPaper {
+  width: min(100%, 62vh);
+  margin: 0.45em auto 0;
+  aspect-ratio: 1;
+  overflow: auto;
+  border-radius: 1em;
+  box-shadow: 0 3px 0 #d7ab88;
+  border: 3px solid #efc295;
+}
+.artDesk .coloring,
+.miniPage,
+.copyGame .coloring {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 1em;
+}
+.artPaper.zoom .coloring {
+  width: 215%;
+  touch-action: pan-x pan-y;
+}
+.coloring path[role]:is(:hover, :focus-visible) {
+  stroke: #f16985;
+  stroke-width: 4;
+  outline: 0;
+}
+.coloring path:not([role]) {
+  cursor: default;
+  stroke: none;
+}
+.paints,
+.copyGame {
+  display: grid;
+  gap: 0.7em;
+  align-content: center;
+}
+.paints .pill,
+.copyGame .pill {
+  font-size: 1rem;
+  padding: 0.48em 0.68em;
+}
+.paintSet,
+.sketchGrid {
+  display: grid;
+  gap: 0.7em;
+  grid-template-columns: repeat(6, 1fr);
+  justify-items: center;
+}
+.paintSet .swatch,
+.copySwatches .swatch {
+  width: min(100%, 43px);
+  border-color: #97564477;
+  position: relative;
+  box-shadow: inset 0 3px #ffffff66, 0 2px #a25c3d;
+}
+.swatch[aria-pressed='true'],
+.paintTools [aria-pressed='true'] {
+  outline: 3px solid #883a57;
+  outline-offset: 2px;
+}
+.paints button:disabled {
+  opacity: 0.6;
+}
+.sketchGrid {
+  grid-template-columns: repeat(4, 1fr);
+}
+.sketchGrid .item {
+  width: 100%;
+  padding: 0.38em;
+}
+.sketchGrid b {
+  font-size: 0.95em;
+}
+.copies {
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8em;
+  width: min(100%, 100vh);
+  margin: auto;
+}
+.copySwatches {
+  justify-content: center;
+  gap: 0.78em;
+}
+.copySwatches .swatch {
+  width: min(10vw, 40px);
+}
+@media (max-aspect-ratio: 1/1) {
+  .artDesk {
+    grid-template-columns: 1fr;
+    gap: 0.6em;
+  }
+  .artPaper {
+    width: min(100%, 42vh);
+  }
+  .paints {
+    gap: 0.55em;
+    width: min(100%, 450px);
+    margin: auto;
+  }
+  .paintSet {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 0.55em;
+  }
+  .paints p {
+    display: none;
+  }
+  .playtable .inner:has(.artDesk, .copyGame) {
+    padding: 0.7em;
+  }
+  .sketchGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .copies {
+    grid-template-columns: 1fr;
+  }
+  .copies > div {
+    width: min(100%, 35vh);
+    margin: auto;
+  }
+  .copies > div:first-child {
+    width: min(100%, 24vh);
+  }
+  .copyGame {
+    gap: 0.45em;
+  }
+}
+
+.icon.curio {
+  background-image: url(art/curios.webp);
+}
+.grade {
+  border-radius: 1.5em;
+  display: inline-block;
+  font: 600 0.78rem Fredoka;
+  padding: 0.25em 0.6em;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-shadow: none;
+  letter-spacing: 0;
+}
+.grade0 {
+  background: #e1ede4;
+  color: #395443;
+}
+.grade1 {
+  background: #b0f1d7;
+  color: #145846;
+}
+.grade2 {
+  background: #b5e6ff;
+  color: #124e82;
+}
+.grade3 {
+  background: #e4c4ff;
+  color: #60248d;
+}
+.grade4 {
+  background: linear-gradient(130deg, #ffc455, #fff4a8, #ffb64b);
+  color: #81390e;
+}
+.grade5 {
+  background: #f3ccda;
+  color: #80424d;
+}
+.unbox {
+  gap: min(1rem, 1.35vh);
+}
+.unbox .grade {
+  font-size: 0.9em;
+  box-shadow: 0 2px 4px #38182b66;
+}
+.item .grade {
+  font-size: clamp(9px, 2.25vw, 0.8rem);
+}
+.lookAt,
+.valueRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+}
+.lookAt {
+  flex-direction: column;
+}
+.lookAt .icon {
+  font-size: 7em;
+}
+.whimsy {
+  --afterdark: url(art/whimsynight.webp);
+  container-type: size;
+}
+.whimsy:after {
+  background-image: url(art/whimsy.webp);
+}
+.whimsy .stock {
+  position: absolute;
+  left: 34%;
+  width: 56%;
+  top: 40.7%;
+  height: 25.4%;
+}
+.shelved {
+  position: absolute;
+  translate: -50% -100%;
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  width: 24%;
+  height: 95%;
+}
+.shelved .icon {
+  font-size: min(11.3cqw, 20.8cqh);
+  filter: drop-shadow(0 3px 2px #7a412544);
+  transition: translate 0.18s;
+}
+.shelved:hover .icon {
+  translate: 0 -5%;
+}
+.shelved span,
+.pipShop b,
+.storeName,
+.stockNav {
+  font: 600 min(1.34cqw, 2.4cqh) Fredoka;
+  color: #723927;
+  background: #fff6d9;
+  border-radius: 0.72em;
+  border: 2px solid #975135;
+  padding: 0.2em 0.62em;
+  box-shadow: 0 3px #8d4732;
+  text-align: center;
+  white-space: nowrap;
+}
+.shelved span {
+  position: absolute;
+  top: 94%;
+  line-height: 1;
+  min-width: 75%;
+  z-index: 1;
+  font-size: min(1.1cqw, 2.05cqh);
+}
+.shelved small {
+  display: block;
+  font: 600 0.95em Fredoka;
+  color: #9c3956;
+}
+.drawers {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.7%;
+  position: absolute;
+  left: 34%;
+  top: 74.8%;
+  width: 56%;
+}
+.drawers .grade {
+  font-size: min(1.32cqw, 2.35cqh);
+  border: 2px solid #965532;
+  border-radius: 0.6em;
+  box-shadow: 0 3px #7b402c;
+}
+.drawers button[aria-pressed='true'] {
+  outline: 3px solid #fffce0;
+  outline-offset: 1px;
+}
+.stockNav {
+  position: absolute;
+  left: 62%;
+  translate: -50% -50%;
+  top: 90%;
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  padding: 0.45em 0.9em;
+}
+.whimsy .pill {
+  font-size: min(1.24cqw, 2.36cqh);
+  padding: 0.45em 0.9em;
+  white-space: nowrap;
+}
+.cashDesk {
+  position: absolute;
+  left: 2%;
+  width: 28%;
+  top: 68%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2cqh;
+}
+.pipShop {
+  position: absolute;
+  width: 18%;
+  top: 29%;
+  left: 8%;
+}
+.pipShop b {
+  display: block;
+  margin: -0.9em auto 0;
+  position: relative;
+  width: fit-content;
+}
+.storeName {
+  position: absolute;
+  left: 16%;
+  top: 19%;
+  translate: -50% 0;
+  font-size: min(2cqw, 3.8cqh);
+}
+@media (max-aspect-ratio: 11/10) {
+  #world .scene.whimsy {
+    width: max(100%, 112dvh);
+  }
+}
+@media (max-height: 490px) {
+  .unbox {
+    gap: 0.65vh;
+  }
+}
+
+.beds {
+  display: grid;
+  gap: 0.7rem;
+}
+.bed {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0.85rem;
+}
+.bed span {
+  display: grid;
+  gap: 0.2rem;
+}
+.bed strong {
+  color: #784330;
+  text-align: right;
+}
+.bed em {
+  font: 600 2em Fredoka;
+  width: 1.5em;
+  text-align: center;
+}
+.bed:disabled {
+  opacity: 1;
+  filter: none;
+  background: #eef7dd;
+  cursor: default;
+}
+.bed:disabled:after {
+  display: none;
+}
+.bed progress {
+  display: block;
+  accent-color: #438457;
+  width: 100%;
+  height: 0.7rem;
+}
+.greenTip {
+  background: #e0f4d6;
+  color: #395d39;
+  font-size: 0.96rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
+}
+.pot {
+  position: relative;
+}
+.pot b {
+  position: absolute;
+  top: -0.2em;
+  right: -0.15em;
+  font-size: 0.48em;
+  color: #285d43;
+}
+
+.game-ride .arena {
+  container-type: size;
+}
+.game-ride .sprinter {
+  width: min(23cqw, 34cqh);
+  height: min(20cqw, 29cqh);
+  translate: -50% -51%;
+}
+.cart .actor {
+  height: 100%;
+  width: auto;
+  max-height: none;
+  aspect-ratio: 1;
+  bottom: 14%;
+  position: absolute;
+}
+.cart:after {
+  height: 31%;
+  bottom: 7%;
+  box-shadow: inset 0 4px #ffbd64;
+}
+.cart:before {
+  height: 28%;
+  bottom: -9%;
+}
+.wagonHeart {
+  color: #ffedba;
+  font-size: min(4cqw, 6cqh);
+  position: absolute;
+  bottom: 11%;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2;
+}
+.scanner[hidden] {
+  display: none;
+}
+.cachePop {
+  pointer-events: none;
+  position: absolute;
+  translate: -50% -50%;
+  text-align: center;
+  filter: drop-shadow(0 5px 6px #74311177);
+  animation: cacheHop 0.78s both;
+}
+.cachePop .icon {
+  display: block;
+  font-size: min(20vw, 21vh);
+}
+.cachePop span {
+  position: absolute;
+  color: #ffec74;
+  text-shadow: 0 1px 3px #b93b25;
+  top: 15%;
+  left: -12%;
+  font-size: 2rem;
+}
+.cachePop span:last-child {
+  left: 91%;
+  top: 42%;
+}
+.cachePop b,
+.cupScore {
+  font: 600 clamp(18px, 2vw, 32px) Fredoka;
+  color: #6c3726;
+  border: 3px solid #9b522d;
+  background: #fff4c5;
+  box-shadow: 0 4px #c67936;
+  padding: 0.2em 0.8em;
+  border-radius: 1em;
+}
+.cupScore {
+  display: grid;
+  position: absolute;
+  text-align: center;
+  top: 49%;
+  left: 50%;
+  translate: -50% -50%;
+  padding: 0.65em 1em;
+  gap: 0.35em;
+  white-space: nowrap;
+}
+.cupScore small {
+  font-size: 0.75em;
+}
+.cupTotals {
+  display: flex;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cupTotals b {
+  border-radius: 1em;
+  background: #ffdfb2;
+  padding: 0.25em 0.65em;
+}
+@keyframes cacheHop {
+  0% {
+    scale: 0.35;
+    opacity: 0;
+    transform: translateY(25%);
+  }
+  35% {
+    scale: 1.1;
+    transform: translateY(-10%);
+    opacity: 1;
+  }
+  55%,
+  85% {
+    scale: 1;
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cachePop {
+    animation: none;
+  }
+}
+
+.playtable .inner:has(.artDesk, .copyGame) .playmates {
+  display: none;
+}
+@media (min-aspect-ratio: 1101/1000) {
+  #prompt:has(.shopShortcuts) {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  #prompt:has(.shopShortcuts) .pill {
+    padding: 0.4em 0.7em;
+    font-size: 0.92rem;
+  }
+  #prompt:has(.shopShortcuts) .wrap {
+    gap: 0.3em;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .playtable .inner:has(.artDesk, .copyGame) {
+    gap: 0.2em;
+    padding: 0.5em;
+    width: min(95%, 730px);
+  }
+  .artDesk {
+    grid-template-columns: 1fr 1fr;
+  }
+  .artDesk .paints {
+    gap: 1.1vh;
+  }
+  .artDesk .paintSet {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 0.4em;
+  }
+  .artDesk .swatch {
+    width: min(8vh, 100%);
+  }
+  .paints .pill,
+  .copyGame .pill {
+    padding: 0.28em 0.5em;
+  }
+  .paints p {
+    display: none;
+  }
+  .copyGame {
+    gap: 0.35em;
+  }
+  .copies {
+    width: 100vh;
+  }
+  .copySwatches .swatch {
+    width: 8vh;
+  }
+}
+
+.game-foam .arena {
+  container-type: size;
+}
+.game-foam .cupScore {
+  left: min(80%, calc(50% + 49cqh));
+  top: 58%;
+  font-size: clamp(16px, min(2.4cqw, 5cqh), 30px);
+}
+@container (aspect-ratio<1/1) {
+  .game-foam .cupScore {
+    top: 87%;
+    left: 50%;
+  }
+}

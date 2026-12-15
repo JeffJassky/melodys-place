@@ -1,0 +1,459 @@
+'use strict'
+// Each stamp belongs to a distinct playable activity. The book reads wins from older saves too.
+const atlas = {
+  dogs: [
+    'Dog park',
+    'dogs',
+    14,
+    [
+      ['run', 'Tunnel dash', 12, 34],
+      ['dog', 'Bench stories', 51, 35],
+      ['fetch', 'Play fetch', 82, 36],
+    ],
+  ],
+  cafe: [
+    'Bean Bug',
+    'cafe',
+    13,
+    [
+      ['pour', 'Milk & honey', 16, 42],
+      ['coffee', 'Drive-through', 50, 40],
+      ['foam', 'Foam art', 83, 38],
+    ],
+  ],
+  preserve: [
+    'Treasure trail',
+    'park',
+    20,
+    [
+      ['park', 'Secret side quest', 14, 48],
+      ['trek', 'Firefly trail', 51, 37],
+      ['radar', 'Cache compass', 89, 46],
+    ],
+  ],
+  studio: [
+    'Jeff’s place',
+    'studio',
+    16,
+    [
+      ['duet', 'Play a duet', 55, 38],
+      ['loop', 'Loop lab', 36, 32],
+      ['says', 'Jeff says', 76, 27],
+      ['stay', 'Wait for it', 12, 49],
+      ['echo', 'His sequence', 91, 40],
+    ],
+  ],
+  market: [
+    'Miso Moon',
+    'market',
+    25,
+    [
+      ['serve', 'Dumpling rush', 19, 39],
+      ['noodle', 'Noodle knots', 50, 33],
+      ['plates', 'Plate pairs', 84, 41],
+    ],
+  ],
+  ranch: [
+    'Cloverbell Farm',
+    'ranch',
+    18,
+    [
+      ['ride', 'Hayride rally', 13, 40],
+      ['lights', 'Light the barn', 48, 32],
+      ['color', 'Sketchbook', 86, 38],
+    ],
+  ],
+  garden: [
+    'Window garden',
+    'garden',
+    7,
+    [
+      ['fountain', 'Water the garden', 10, 52],
+      ['farm', 'Grow & harvest', 73, 25],
+      ['bloom', 'Flower rain', 36, 29],
+    ],
+  ],
+}
+const locations = Object.keys(atlas),
+  stamped = (k) => !!s.wins[k] || (k === 'fountain' && s.legacyGarden),
+  stamps = (id) => atlas[id][3].filter(([k]) => stamped(k)).length
+const stampCount = () => locations.reduce((n, id) => n + stamps(id), 0)
+const stampTotal = locations.reduce((n, k) => n + atlas[k][3].length, 0)
+function placeFor(k) {
+  if (['pasta', 'eggs', 'water'].includes(k)) return 'kitchen'
+  return locations.find((id) => atlas[id][3].some((v) => v[0] === k))
+}
+const timeNames = { Morning: '☀', Afternoon: '☼', Sunset: '◒', Night: '☾' }
+function worldMinutes() {
+  let date = new Date()
+  return s.fast
+    ? ((Math.floor((Date.now() - s.fast) / 1250 + 420) % 1440) + 1440) % 1440
+    : date.getHours() * 60 + date.getMinutes()
+}
+function phase() {
+  let h = worldMinutes() / 60
+  return h < 6 || h >= 21 ? 'Night' : h < 12 ? 'Morning' : h < 17 ? 'Afternoon' : 'Sunset'
+}
+function clockText() {
+  let v = worldMinutes()
+  return (
+    timeNames[phase()] +
+    ' ' +
+    (Math.floor(v / 60) % 12 || 12) +
+    ':' +
+    String(v % 60).padStart(2, '0') +
+    (v >= 720 ? ' pm' : ' am')
+  )
+}
+const growStep = 30 * 60000
+function cropLeft(p) {
+  if (!p?.water) return Infinity
+  return Math.max(0, (p.type + 1 - p.turns) * growStep - Math.max(0, Date.now() - p.water))
+}
+function growCrops() {
+  const growing = s.garden.filter((p) => p?.water && cropLeft(p) > 0)
+  growing.forEach((p) => p.turns++)
+  return growing.length
+}
+const requests = {
+  Morning: ['stretch', 'pour', 'coffee', 'foam', 'brew', 'tidy'],
+  Afternoon: ['run', 'fetch', 'bloom', 'dog', 'radar', 'ride'],
+  Sunset: ['serve', 'noodle', 'plates', 'trek', 'bake', 'lights'],
+  Night: ['stay', 'echo', 'says', 'loop', 'duet', 'rush'],
+}
+function phaseJob() {
+  let list = requests[phase()]
+  return list[s.date % list.length]
+}
+function requestBonus(k) {
+  if (k !== phaseJob() || s.requests?.includes(phase())) return 0
+  s.requests ??= []
+  s.requests.push(phase())
+  return 15
+}
+function phaseLeft() {
+  let until = { Morning: 720, Afternoon: 1020, Sunset: 1260, Night: 360 }[phase()]
+  let left = (until - worldMinutes() + 1440) % 1440
+  if (!s.fast) return (left >= 60 ? Math.floor(left / 60) + 'h ' : '') + (left % 60) + 'm'
+  let remaining = Math.ceil(left * 1.25 - ((Date.now() - s.fast) % 1250) / 1000)
+  return Math.floor(remaining / 60) + 'm ' + String(remaining % 60).padStart(2, '0') + 's'
+}
+function updateTime() {
+  let card = $('.phaseCard')
+  if (card) {
+    let k = phaseJob(),
+      paid = s.requests?.includes(phase())
+    if (card.dataset.period !== phase()) {
+      card.dataset.period = phase()
+      card.innerHTML =
+        tile(
+          images[k],
+          phase() + ' · ' + names[k],
+          paid ? '✓ Bonus collected today' : 'Finish before the light changes · +15 points',
+          k
+        ) + '<small class="phaseLeft"></small>'
+    }
+    $('.phaseLeft').textContent = 'Next request in ' + phaseLeft()
+  }
+  $('#game').dataset.phase = phase()
+  daylight()
+  for (const b of $$('.clocktext')) b.textContent = clockText()
+  for (const b of $$('.gardenTime')) {
+    const ms = Math.min(...s.garden.map(cropLeft))
+    b.textContent =
+      ms === 0
+        ? 'Ready to harvest!'
+        : !Number.isFinite(ms)
+        ? 'Plant & water a seed'
+        : Math.floor(ms / 60000) + 'm ' + (Math.floor(ms / 1000) % 60) + 's to harvest'
+  }
+  refreshPlants()
+  let harvest = $('.harvest')
+  if (harvest) harvest.hidden = !s.garden.some((p) => cropLeft(p) === 0)
+}
+setInterval(updateTime, 1000)
+function timePanel() {
+  modal(
+    'Your day',
+    `<h3 class="clocktext">${clockText()}</h3><p>${
+      s.fast ? 'A day lasts 30 minutes, starting at 7 am.' : 'Following the clock on this device.'
+    } The light changes with the hour. Daily notes and plant timers always use real time.</p>` +
+      pile(
+        btn(s.fast ? 'Use local clock' : 'Try a 30-minute day', 'fast'),
+        btn('Preview ' + (worldMinutes() >= 1230 || worldMinutes() < 360 ? 'day' : 'night'), 'previewLight')
+      ) +
+      jeff(
+        'Care to join me for this one?',
+        'A little assignment, pet. Come show me when you’re done.',
+        'One little job for my pretty, empty-headed girl.'
+      ) +
+      '<div class="phaseCard"></div><div class="msg"><b>Window garden</b><span class="gardenTime"></span></div>' +
+      pile(go('Garden', 'garden'), btn('My tasks', 'tasks'))
+  )
+  updateTime()
+}
+function progressHUD() {
+  const b = $('#trip'),
+    place = atlas[room],
+    isMap = room === 'map',
+    home = room === 'home'
+  if (!b) return
+  const done = today().filter((k) => s.done[k]).length
+  const count = place ? stamps(room) : home ? done : stampCount(),
+    max = place ? place[3].length : home ? 3 : stampTotal
+  b.innerHTML =
+    btn(
+      `<span class="clocktext">${clockText()}</span>`,
+      'time',
+      'clockBtn',
+      'aria-label="Time and Jeff’s request" title="Time and Jeff’s request"'
+    ) +
+    btn(
+      `<span>${
+        place ? place[0] : home ? 'Today’s note' : 'Explorer book'
+      } <b>${count}/${max}</b></span><span class="tracklet"><i style="width:${
+        (100 * count) / max
+      }%"></i></span>`,
+      home ? 'tasks' : 'passport',
+      'journeyCount'
+    ) +
+    (isMap || place ? btn(home ? '' : '⌂', 'home', 'miniHome', 'aria-label="My room"') : '') +
+    btn('✿', 'farm', 'harvest', 'aria-label="Ready to harvest"')
+  if (!isMap && !place && !home)
+    b.innerHTML =
+      btn(
+        `<span class="clocktext">${clockText()}</span>`,
+        'time',
+        'clockBtn',
+        'aria-label="Time and Jeff’s request" title="Time and Jeff’s request"'
+      ) + btn('★ ' + stampCount() + '/' + stampTotal, 'passport', 'clockBtn')
+  if (home) {
+    const paper = $('.paper')
+    if (paper)
+      paper.insertAdjacentHTML(
+        'beforeend',
+        btn('✦ Explorer book · ' + stampCount() + '/' + stampTotal, 'passport', 'bookLink')
+      )
+  }
+  if (place || isMap) {
+    const left = $('#hud .back')
+    if (place) {
+      left.dataset.do = 'map'
+      left.textContent = '‹  Map'
+    }
+    if (isMap)
+      $('#side').innerHTML =
+        btn(icon(16) + ' Jeff’s place', 'studio', 'sideBtn') +
+        btn(icon(14) + ' Neighbors', 'neighbors', 'sideBtn') +
+        btn(icon(6) + ' Pip’s shop', 'shop', 'sideBtn')
+    else $('#side').innerHTML = ''
+  }
+  $('#game').dataset.room = room
+  updateTime()
+}
+function passport() {
+  modal(
+    'Melody’s explorer book',
+    `<h3>★ ${stampCount()} of ${stampTotal} activities</h3>
+ <p>Finish each activity once to stamp it. Collect every stamp at a stop to earn 30 extra points and any missing souvenir.</p>` +
+      locations
+        .map((id) => {
+          let [name, , pic, list] = atlas[id]
+          return tile(
+            pic,
+            name + ' · ' + stamps(id) + '/' + list.length,
+            list.map(([k, n]) => (stamped(k) ? '✓ ' : '') + n).join(' · '),
+            id
+          )
+        })
+        .join('') +
+      btn('Daily scrapbook', 'album')
+  )
+}
+function pin(id, x, y) {
+  const [title, , , list] = atlas[id]
+  return btn(
+    `<span>${title}<small>★ ${stamps(id)}/${list.length}</small></span>`,
+    id,
+    'dest',
+    `style="left:${x}%;top:${y}%"`
+  )
+}
+function outingMap() {
+  let order = ['market', 'garden', 'ranch', 'cafe', 'dogs', 'preserve']
+  screen(
+    'map',
+    order.map((id, i) => pin(id, [17, 50, 83, 18, 49, 83][i], i < 3 ? 26 : 68)).join('') + sparkle(),
+    '<div class="jumps">' + order.map((id) => btn(atlas[id][0], id)).join('') + '</div>'
+  )
+}
+function visit(id) {
+  const [title, , pic, stations] = atlas[id]
+  const pins = stations
+    .map(([k, label, x, y], i) =>
+      btn(
+        `<span>${stamped(k) ? '✓ ' : ''}${label}</span><i></i>`,
+        k,
+        'sitepin ' + (stamped(k) ? 'stamped' : ''),
+        `style="left:${x}%;top:${y}%;--delay:-${i * 0.43}s"`
+      )
+    )
+    .join('')
+  const todo = stations.find((v) => !stamped(v[0]))
+  screen(
+    id,
+    sparkle() + pins + `<div class="atmos"></div>`,
+    `<div class="sitefoot"><b>${title}</b> · ${
+      route
+        ? btn('Date · Stop ' + (route.at + 1) + '/3', 'lead', 'link')
+        : todo
+        ? 'Try ' + todo[1] + ' for a stamp'
+        : 'All stamps found! Play for a new best.'
+    } ${id === 'garden' ? '<small class="gardenTime"></small>' : ''}</div>` +
+      '<div class="jumps">' +
+      stations.map(([k, n]) => btn(n, k)).join('') +
+      '</div>'
+  )
+  cast()
+  if (id === 'garden')
+    $('.scene').insertAdjacentHTML(
+      'beforeend',
+      '<div class="sprouts">' +
+        s.garden
+          .map((p, i) =>
+            btn(
+              p ? icon(cropLeft(p) === 0 ? [7, 10, 28][p.type] : 10) : '+',
+              'plot:' + i + ':' + Number(cropLeft(p) === 0),
+              'pot'
+            )
+          )
+          .join('') +
+        '</div>'
+    )
+  if (neighborAt[id] != null) $('.scene').insertAdjacentHTML('beforeend', localButton(neighborAt[id]))
+  if (id === 'preserve')
+    $('.scene').insertAdjacentHTML('beforeend', btn(icon(4) + ' Trade', 'swap', 'sideBtn tradeHere'))
+  updateTime()
+}
+function stampBonus(k) {
+  const id = placeFor(k)
+  if (!atlas[id] || s.wins[k] !== 1 || (k === 'fountain' && s.legacyGarden)) return ''
+  const [title, , pic, list] = atlas[id]
+  const all = stamps(id) === list.length
+  if (all) {
+    earn(30)
+    save()
+    renderHUD()
+  }
+  return btn(
+    `★ ${title} · ${stamps(id)}/${list.length}${all ? ' · Complete! +30 points' : ' · Visit'}`,
+    id,
+    'pill mint'
+  )
+}
+function profile() {
+  modal(
+    'You’re Biscuit',
+    `<div class="profile">${actor('melody', 'wave')}</div>` +
+      '<p>Tap the ground to walk or double-tap to run. Use ← and → to walk, Shift to run and Space to jump. Jeff sends messages to Melody.</p>' +
+      pile(
+        go('My closet', 'wardrobe'),
+        btn('Visit Jeff', 'studio'),
+        btn('Explorer book', 'passport'),
+        btn('Care & tricks', 'care'),
+        btn('Meet everyone', 'neighbors')
+      )
+  )
+}
+const silhouettes = {
+  Stretchies: '6,96 23,2 88,0 99,9 62,99',
+  Backpack: '2,99 5,49 12,18 32,6 51,2 83,21 96,74 63,98',
+  Shoes: '3,99 0,51 18,10 53,19 68,1 99,67 91,99',
+  Clickies: '1,2 80,2 86,72 99,89 12,98',
+  Stanley: '0,14 50,15 60,0 64,16 99,17 87,99 22,99',
+  Color: '0,93 13,70 3,10 88,5 80,72 100,90 69,100',
+  Outings: '0,99 9,31 29,4 70,2 96,33 100,99',
+  Stuffies: '0,20 30,7 43,0 72,24 99,2 85,71 54,99 29,88',
+  'Little space': '2,16 52,1 99,8 99,96 13,80 0,35',
+  Lamp: '1,53 12,18 45,1 76,10 99,54 61,58 74,99 31,99 46,60',
+  Tidy: '2,2 98,1 99,100 1,98',
+  Fridge: '1,9 10,2 92,1 98,12 99,99 0,99',
+  Mixer: '5,98 16,34 0,29 2,11 14,1 84,5 97,29 81,79 96,98',
+  Oven: '2,2 98,2 96,99 4,99',
+  Pot: '1,25 32,9 41,0 91,21 99,40 85,55 79,98 18,98 15,55',
+  'Cookie jar': '8,96 4,31 41,1 61,1 94,31 88,95',
+  Crewneck: '1,62 16,17 37,4 54,4 65,22 97,57 90,95 40,99',
+  Dino: '3,82 23,60 42,44 53,16 69,3 97,13 95,27 73,37 83,80 49,98 5,98',
+  Blanket: '0,67 13,29 60,2 97,32 97,72 57,91 8,98',
+}
+function hotspot(x, y, w, h, title, a) {
+  const poly = silhouettes[title]
+  const shape = poly
+    ? 'polygon(' +
+      poly
+        .split(' ')
+        .map((pt) => pt.split(',').join('% ') + '%')
+        .join(',') +
+      ')'
+    : 'ellipse(50% 49%)'
+  return btn(
+    `<span>${title}</span><i style="clip-path:${shape}"></i>`,
+    a,
+    'hot',
+    `aria-label="${title}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--cut:${shape}"`
+  )
+}
+Object.assign(actions, {
+  map: outingMap,
+  cozy: () => visit('ranch'),
+  profile,
+  passport,
+  time: timePanel,
+  fast: () => {
+    previewUntil = 0
+    s.fast = s.fast ? 0 : Date.now()
+    save()
+    updateTime()
+    timePanel()
+  },
+})
+for (const id of locations) actions[id] = () => visit(id)
+
+function outfits() {
+  return [
+    ['Strawberry heart', true, ''],
+    ['Crewneck charm', s.closet.includes(1), 'Tap the sweatshirt in Little space'],
+    ['Couch concert', stamps('studio') === 5, 'Jeff’s place · ' + stamps('studio') + '/5 stamps'],
+    ['Walking club', s.miles >= 20, 'Walk the two trails · ' + s.miles + '/20 miles'],
+    ['Latte love', stamps('cafe') === 3, 'Café · ' + stamps('cafe') + '/3 stamps'],
+  ]
+}
+actions.wardrobe = () =>
+  modal(
+    'Biscuit’s closet',
+    '<div class="outfits">' +
+      outfits()
+        .map(([name, open, hint], i) =>
+          btn(
+            actor('melody', open ? 'wave' : '', i) +
+              '<b>' +
+              name +
+              '</b><small>' +
+              (open ? ((s.outfit || 0) === i ? 'Wearing ✓' : 'Wear this') : hint) +
+              '</small>',
+            open ? 'wear:' + i : ['home', 'crate', 'studio', 'preserve', 'cafe'][i],
+            'item ' + (open ? 'unlocked' : 'locked')
+          )
+        )
+        .join('') +
+      '</div>'
+  )
+actions.wear = (i) => {
+  if (!outfits()[i]?.[1]) return
+  s.outfit = +i
+  save()
+  if (atlas[room]) visit(room)
+  else home()
+  fx('star')
+  toast('Now wearing ' + outfits()[i][0])
+}
