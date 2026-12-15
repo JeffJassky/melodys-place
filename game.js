@@ -185,10 +185,31 @@ const locks = {
   },
 }
 const isOpen = (id) => !!window.OPEN_ALL || !locks[id === 'park' ? 'preserve' : id] || s.open.includes(id === 'park' ? 'preserve' : id)
-// A game can be asked for when its home is open, or when it also plays at home.
+// Opening hours are separate from unlocking: a place can be unlocked and still closed for the night.
+// Hours are [opens, closes] on the game clock. A closing time past 24 runs into the next morning.
+const hours = {
+  whimsy: { open: [9, 21], line: 'Shop’s shut! I’m counting acorns. Back at 9 sharp.' },
+  cafe: { open: [5, 18], line: 'The machines are cooling down for the night. I’ll have a fresh pot on at 5!' },
+  market: { open: [12, 24], line: 'The kitchen’s dark until noon. Come back hungry!' },
+  ranch: { open: [4, 25], line: 'Shh, the cows are asleep. The gate opens again at 4.' },
+  dogs: { open: [6, 21], line: 'The pups are all tucked in. We’re back at sunrise!', label: 'Sunrise to sunset' },
+}
+const hourName = (h) =>
+  h % 24 === 0 ? 'midnight' : h % 24 === 12 ? 'noon' : (h % 12 || 12) + (h % 24 < 12 ? ' am' : ' pm')
+const hoursLabel = (id) => hours[id].label || cap(hourName(hours[id].open[0])) + ' to ' + hourName(hours[id].open[1])
+function inHours(id) {
+  if (id === 'park') id = 'preserve'
+  if (window.OPEN_ALL || window.ALWAYS_OPEN || !hours[id]) return true
+  const [a, b] = hours[id].open,
+    h = worldMinutes() / 60
+  return b > 24 ? h >= a || h < b - 24 : h >= a && h < b
+}
+// Unlocked and within its hours.
+const canEnter = (id) => isOpen(id) && inHours(id)
+// A game can be asked for when its home can be entered now, or when it also plays at home.
 const canPlay = (k) => {
   const id = homeOf(k)
-  return !id || isOpen(id) || !!alsoPlayedIn[k]?.includes('home')
+  return !id || canEnter(id) || !!alsoPlayedIn[k]?.includes('home')
 }
 let newlyOpen = [],
   unlocksReady = false
@@ -382,7 +403,7 @@ function run(str, el) {
   let [act, ...args] = str.split(':')
   if (!actions[act]) throw Error('Missing action ' + act)
   const closed = gateOf(act)
-  if (closed) return lockNote(closed)
+  if (closed) return isOpen(closed) ? hoursNote(closed) : lockNote(closed)
   goHomeOf(act)
   actions[act](...args)
 }
@@ -443,7 +464,8 @@ const featured = (date) => {
 }
 // The day's featured game comes from an open place and stays put even if a place opens later that day.
 function pickToday() {
-  if (s.pick?.day === s.date) return s.pick.k
+  // Kept for the day, unless its place has closed for the night before it was played.
+  if (s.pick?.day === s.date && (s.done[s.pick.k] || canPlay(s.pick.k))) return s.pick.k
   let k = featured(s.date)
   for (let i = 1; !canPlay(k) && i < 60; i++) k = featured(s.date + i)
   s.pick = { day: s.date, k }
@@ -664,7 +686,8 @@ function renderHUD() {
                 (s.done[k] ? '✓' : '') +
                 '</span>' +
                 names[k] +
-                (k === 'click' ? ' ' + s.clicks.length + '/4' : ''),
+                (k === 'click' ? ' ' + s.clicks.length + '/4' : '') +
+                (canPlay(k) ? '' : ' ' + clockMark),
               k,
               'check' + (s.done[k] ? ' done' : '')
             )
@@ -690,7 +713,7 @@ function renderHUD() {
         [5, 'Little space', 'crate'],
         [6, 'Shop', 'shop'],
       ]
-        .map(([i, t, a]) => btn(icon(i) + (a === 'shop' && !isOpen('whimsy') ? padlock + ' ' : '') + t, a, ''))
+        .map(([i, t, a]) => btn(icon(i) + (a === 'shop' ? mark('whimsy') : '') + t, a, ''))
         .join('')
     : ''
   progressHUD()

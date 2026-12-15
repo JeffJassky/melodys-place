@@ -4,6 +4,7 @@ require('./melodytest.cjs')(async (p) => {
   await p.waitForTimeout(500)
   const r = await p.evaluate(() => {
     window.OPEN_ALL = false
+    window.ALWAYS_OPEN = true
     const out = {}
     const start = () => {
       s = fresh()

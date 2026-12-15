@@ -110,13 +110,13 @@ function homeOf(k) {
 function goHomeOf(k) {
   const id = homeOf(k)
   if (!id || room === id || alsoPlayedIn[k]?.includes(room) || currentRound) return
-  if (!isOpen(id)) return run(alsoPlayedIn[k][0])
+  if (!canEnter(id)) return run(alsoPlayedIn[k][0])
   run(roomAction[id] || id)
 }
 const padlock = '<span class="padlock" aria-label="Locked">🔒</span>'
 const cap = (t) => t[0].toUpperCase() + t.slice(1)
 const tripLabel = (k) =>
-  (isOpen(homeOf(k)) ? '' : padlock + ' ') + 'Go to ' + roomName(homeOf(k)) + ' → ' + names[k]
+  mark(homeOf(k)) + 'Go to ' + roomName(homeOf(k)) + ' → ' + names[k]
 // Which closed place, if any, an action would lead into.
 const placeAlias = { shop: 'whimsy', sell: 'whimsy', cozy: 'ranch' }
 function gateOf(act) {
@@ -125,7 +125,26 @@ function gateOf(act) {
     id = homeOf(act)
     if (!id || !locks[id] || alsoPlayedIn[act]?.includes('home') || alsoPlayedIn[act]?.includes(room)) return null
   }
-  return isOpen(id) ? null : id
+  // Already inside when the doors close: she can stay and keep playing until she leaves.
+  return !isOpen(id) || (!inHours(id) && room !== id) ? id : null
+}
+const clockMark = '<span class="padlock" aria-label="Closed for now">🕐</span>'
+// The badge and style for any button that leads to a place.
+const mark = (id) => (!isOpen(id) ? padlock + ' ' : !inHours(id) ? clockMark + ' ' : '')
+const shutClass = (id) => (!isOpen(id) ? ' shut' : !inHours(id) ? ' asleep' : '')
+function hoursNote(id) {
+  const { open, line } = hours[id]
+  modal(
+    cap(roomName(id)) + ' is closed right now',
+    said(locks[id].host, line) +
+      '<p><b>Hours:</b> ' +
+      hoursLabel(id) +
+      '. It opens again at ' +
+      hourName(open[0]) +
+      '.</p>' +
+      pile(go('Okay', 'close'), btn('Check the clock', 'time'))
+  )
+  panel.classList.add('hoursNote')
 }
 function lockNote(id) {
   const { host, goal, line, hint, at } = locks[id]
@@ -207,6 +226,7 @@ function phaseLeft() {
   let remaining = Math.ceil(left * 1.25 - ((Date.now() - s.fast) % 1250) / 1000)
   return Math.floor(remaining / 60) + 'm ' + String(remaining % 60).padStart(2, '0') + 's'
 }
+let doorsShown = ''
 function updateTime() {
   let card = $('.phaseCard')
   if (card) {
@@ -225,6 +245,11 @@ function updateTime() {
     $('.phaseLeft').textContent = 'Next request in ' + phaseLeft()
   }
   $('#game').dataset.phase = phase()
+  // Redraw the map when a place opens or closes while it is on screen.
+  const doors = Object.keys(hours).map((id) => +inHours(id)).join('')
+  const changed = doorsShown && doorsShown !== doors
+  doorsShown = doors
+  if (changed && room === 'map' && !panel.open) outingMap()
   daylight()
   for (const b of $$('.clocktext')) b.textContent = clockText()
   for (const b of $$('.gardenTime')) {
@@ -314,7 +339,7 @@ function progressHUD() {
       $('#side').innerHTML =
         btn(icon(16) + ' Jeff’s place', 'studio', 'sideBtn') +
         btn(icon(14) + ' Neighbors', 'neighbors', 'sideBtn') +
-        btn(icon(6) + (isOpen('whimsy') ? ' ' : ' ' + padlock + ' ') + 'Pip’s shop', 'shop', 'sideBtn' + (isOpen('whimsy') ? '' : ' shut'))
+        btn(icon(6) + ' ' + mark('whimsy') + 'Pip’s shop', 'shop', 'sideBtn' + shutClass('whimsy'))
     else $('#side').innerHTML = ''
   }
   $('#game').dataset.room = room
@@ -331,8 +356,9 @@ function passport() {
           return isOpen(id)
             ? tile(
                 pic,
-                name + ' · ' + stamps(id) + '/' + list.length,
-                list.map(([k, n]) => (stamped(k) ? '✓ ' : '') + n).join(' · '),
+                mark(id) + name + ' · ' + stamps(id) + '/' + list.length,
+                (hours[id] ? hoursLabel(id) + (inHours(id) ? '' : ' · Closed now') + '<br>' : '') +
+                  list.map(([k, n]) => (stamped(k) ? '✓ ' : '') + n).join(' · '),
                 id
               )
             : tile(pic, padlock + ' ' + name, 'To open: ' + locks[id].goal, id).replace('class="tile"', 'class="tile shut"')
@@ -348,6 +374,16 @@ function pin(id, x, y) {
       `<i class="fog" style="left:${x}%;top:${y}%"></i>` +
       btn(`<span>${padlock} ${title}</span>`, id, 'dest shut', `style="left:${x}%;top:${y}%"`)
     )
+  if (!inHours(id))
+    return (
+      `<i class="fog night" style="left:${x}%;top:${y}%"></i>` +
+      btn(
+        `<span>${clockMark} ${title}<small>Opens ${hourName(hours[id].open[0])}</small></span>`,
+        id,
+        'dest asleep',
+        `style="left:${x}%;top:${y}%"`
+      )
+    )
   return btn(
     `<span>${title}<small>★ ${stamps(id)}/${list.length}</small></span>`,
     id,
@@ -361,7 +397,7 @@ function outingMap() {
     'map',
     order.map((id, i) => pin(id, [17, 50, 83, 18, 49, 83][i], i < 3 ? 26 : 68)).join('') + sparkle(),
     '<div class="jumps">' +
-      order.map((id) => btn((isOpen(id) ? '' : padlock + ' ') + atlas[id][0], id, isOpen(id) ? 'pill' : 'pill shut')).join('') +
+      order.map((id) => btn(mark(id) + atlas[id][0], id, 'pill' + shutClass(id))).join('') +
       '</div>'
   )
 }

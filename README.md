@@ -27,7 +27,20 @@ Home, the kitchen, Little space, Jeff’s place and the window garden are open f
 | Treasure trail | Own a Peach sneaker, Mary Janes or Rain boots |
 | Cloverbell Farm | Collect 6 Explorer stamps and harvest from the window garden |
 
-A closed place is greyed out on the map and every button to it carries a padlock. Tapping one shows its host’s note with your progress. Jeff’s note, dates and requests only ask for games in open places. Saves from before this change keep any place a game was already won in.
+Some places also keep hours on the game clock. This is separate from unlocking: an unlocked place can be closed for the night.
+
+| Place | Hours |
+| --- | --- |
+| Pip’s shop | 9 am to 9 pm |
+| Bean Bug | 5 am to 6 pm |
+| Miso Moon | Noon to midnight |
+| Cloverbell Farm | 4 am to 1 am |
+| Dog park | Sunrise to sunset (6 am to 9 pm) |
+| Treasure trail, window garden, Jeff’s place, home | Always |
+
+A place closed for the night gets a dusk tint and a clock, and its host says when it reopens. A round already under way can finish, and you can keep playing there until you leave. The fast 30-minute day cycles the hours too.
+
+A locked place is greyed out on the map and every button to it carries a padlock. Tapping one shows its host’s note with your progress. Jeff’s note, dates and requests only ask for games in open places. Saves from before this change keep any place a game was already won in.
 
 ## The clock and the garden
 

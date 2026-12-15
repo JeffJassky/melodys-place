@@ -1540,3 +1540,18 @@ dialog:has(.reveal):backdrop {
   height: 10px;
   margin: 0.4rem 0 0.2rem;
 }
+/* Closed for the night: a dusk tint, not the grey of a locked place. */
+.fog.night {
+  -webkit-backdrop-filter: brightness(0.6) saturate(0.75) blur(1px);
+  backdrop-filter: brightness(0.6) saturate(0.75) blur(1px);
+  background: #1b2060a6;
+}
+.dest.asleep {
+  z-index: 2;
+}
+.dest.asleep span,
+.pill.asleep,
+.sideBtn.asleep {
+  background: #e9e4ff;
+  color: #4b4a7c;
+}
