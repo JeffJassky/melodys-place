@@ -729,9 +729,8 @@ actions.foam = () =>
           3
         )
       }
-      // A design counts as finished once this share of its dots is traced.
-      // The meter is scaled so it reads 100% at that point.
-      const done = 0.94
+      // A cup is finished only when every dot of the design has been traced.
+      const done = 1
       function next() {
         shape = [0, 2, 1][round]
         accuracy = length = 0
