@@ -25,7 +25,7 @@ Home, the kitchen, Little space, Jeff’s place and the window garden are open f
 | Place | Opens when you |
 | --- | --- |
 | Pip’s shop | Earn 30 Good Girl Points in total |
-| Bean Bug | Finish everything on Today’s note once |
+| Bean Bug | Finish everything on Jeff’s note once |
 | Dog park | Win 5 games |
 | Miso Moon | Cook one dinner in the kitchen |
 | Treasure trail | Own a Peach sneaker, Mary Janes or Rain boots |

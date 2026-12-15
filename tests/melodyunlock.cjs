@@ -27,7 +27,7 @@ require('./melodytest.cjs')(async (p) => {
     // Nothing on offer needs a closed place.
     const asked = [...today(), ...available(), phaseJob()]
     out.askedLocked = asked.filter((k) => !canPlay(k))
-    run('tasks')
+    run('everything')
     out.taskLocked = [...panel.querySelectorAll('.taskgrid [data-do]')].map((b) => b.dataset.do).filter((k) => !canPlay(k))
     run('dates')
     out.dateLocked = [...panel.querySelectorAll('[data-do^="date:"]')]

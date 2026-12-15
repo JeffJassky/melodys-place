@@ -260,7 +260,7 @@ function album() {
  <p>${s.album.length} stamps · ${s.total} points earned · ${s.miles} trail miles · ${
       s.dateCount || 0
     } dates</p>` +
-      pile(btn('Today’s note', 'tasks'), btn('Past chapters', 'chapters'), btn('Collection', 'collection')) +
+      pile(btn('Jeff’s note', 'tasks'), btn('Past chapters', 'chapters'), btn('Collection', 'collection')) +
       '<h3>Game records</h3><div class="records">' +
       games
         .map((k) =>

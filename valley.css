@@ -1696,3 +1696,47 @@ dialog:has(.reveal):backdrop {
   color: #ac455c;
   margin-right: 0.2em;
 }
+/* Jeff's note: his line on the card, and the day-kind choice on the open note. */
+.paper .from {
+  margin: 0;
+  line-height: 2.22em;
+  font-size: 0.86em;
+  color: #a8674e;
+  font-style: italic;
+}
+.taskgrid.today {
+  grid-template-columns: 1fr;
+}
+.dayKind {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+  color: #8a4636;
+}
+.dayKind button {
+  padding: 0.3em 0.9em;
+  border-radius: 1em;
+  border: 2px solid #c58158;
+  background: #fff6e2;
+  color: #8a4636;
+}
+.dayKind button.on {
+  background: #f27790;
+  border-color: #ae4056;
+  color: white;
+}
+.dayKind button.on:before {
+  content: '✓ ';
+}
+.bookBtn {
+  border-left: 2px dotted #dcb689;
+  padding-left: 0.6rem;
+  color: #bb435a;
+}
+@media (max-width: 740px) {
+  .bookBtn .wide {
+    display: none;
+  }
+}

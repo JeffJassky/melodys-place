@@ -140,15 +140,15 @@ const locks = {
     games: ['rush', 'claw'],
     goal: 'Earn 30 Good Girl Points',
     line: 'I’m still stocking the shelves! Come back when you have a few points to spend.',
-    hint: ['Today’s note', 'tasks'],
+    hint: ['Jeff’s note', 'tasks'],
     at: () => [s.total, 30],
   },
   cafe: {
     host: 2,
     games: ['pour', 'coffee', 'foam'],
-    goal: 'Finish everything on Today’s note once',
+    goal: 'Finish everything on Jeff’s note once',
     line: 'First things first, sweet pea. Finish your note for the day and the first cup is on me.',
-    hint: ['Today’s note', 'tasks'],
+    hint: ['Jeff’s note', 'tasks'],
     at: () => [s.album.length, 1],
   },
   dogs: {
@@ -156,7 +156,7 @@ const locks = {
     games: ['run', 'dog', 'fetch'],
     goal: 'Win 5 games',
     line: 'My pups play rough! Win a few games first so I know Biscuit can keep up.',
-    hint: ['Today’s note', 'tasks'],
+    hint: ['Jeff’s note', 'tasks'],
     at: () => [wonGames(), 5],
   },
   market: {
@@ -678,13 +678,13 @@ function renderHUD() {
     '</div>'
   $('#note').innerHTML = home
     ? fold
-      ? btn(icon(0) + ' My tasks', 'fold', 'sideBtn')
+      ? btn(icon(0) + ' Jeff’s note', 'fold', 'sideBtn')
       : `<div class="paper"><div class="line"><h3>Jeff’s note <em>♡</em></h3>${btn(
           '−',
           'fold',
           'collapse',
           'aria-label="Fold note"'
-        )}</div>${today()
+        )}</div><p class="from">Three little things for today.</p>${today()
           .map((k) =>
             btn(
               '<span class="box">' +
@@ -698,7 +698,7 @@ function renderHUD() {
             )
           )
           .join('')}<footer>${btn(
-          route ? 'Next stop  ›' : tone ? 'Lead me, Jeff ›' : 'All tasks  ›',
+          route ? 'Next stop  ›' : tone ? 'Lead me, Jeff ›' : 'Open note  ›',
           tone || route ? 'lead' : 'tasks'
         )}</footer></div>`
     : ''
@@ -773,8 +773,49 @@ function home() {
   $('.scene').classList.toggle('night', !!s.night)
   if (s.dirty) $('.home').insertAdjacentHTML('beforeend', '<span class="mudmark">••<br>• •</span>')
 }
+// Jeff's note: the three things for today. The same list as the card in her room.
 function tasks() {
-  let list = [
+  const list = today()
+  const left = list.filter((k) => !s.done[k]).length
+  modal(
+    'Jeff’s note',
+    jeff(
+      left
+        ? 'Three little things for today. One at a time, or let me choose for you.'
+        : 'All three done. I’m proud of you. Anything else today is just for fun.',
+      left
+        ? 'Three things on my list, pet. Give me your leash and I’ll pick one at a time.'
+        : 'All three done, pet. Good girl. The rest of the day is play.',
+      left
+        ? 'Three things, dumb girl. Hand over that leash. I’ll make the decisions.'
+        : 'All three done, dumb girl. Look at you. Go play.'
+    ) +
+      '<div class="taskgrid today">' +
+      list
+        .map((k) =>
+          btn(
+            '<span class="box">' +
+              (s.done[k] ? '✓' : '') +
+              '</span>' +
+              names[k] +
+              (k === 'click' ? ' ' + s.clicks.length + '/4' : '') +
+              (canPlay(k) ? '' : ' ' + clockMark),
+            k,
+            'check ' + (s.done[k] ? 'done' : '')
+          )
+        )
+        .join('') +
+      '</div>' +
+      pile(go('Jeff, pick for me', 'lead'), btn('More things to do', 'everything')) +
+      '<div class="dayKind"><span>Today is a</span>' +
+      btn('Day off', 'work:0', s.work ? '' : 'on', 'aria-pressed="' + !s.work + '"') +
+      btn('Workday', 'work:1', s.work ? 'on' : '', 'aria-pressed="' + !!s.work + '"') +
+      '</div><small>A workday swaps Morning stretchies for a quick water break. Skipping is always okay.</small>'
+  )
+}
+// Everything she can do right now, on or off the note.
+function everything() {
+  const list = [
     ...new Set([
       ...today(),
       'says',
@@ -795,14 +836,8 @@ function tasks() {
     ]),
   ].filter(canPlay)
   modal(
-    'A note with checkmarks',
-    jeff(
-      'One thing at a time. Pick one or let me choose for you.',
-      'Give me your leash. I’ll pick one thing at a time.',
-      'Pretty, empty-headed and all mine. Hand over that leash. I’ll make the decisions.'
-    ) +
-      pile(go('Jeff picks', 'lead'), btn(s.work ? 'Workday ✓' : 'Day off ✓', 'work')) +
-      '<div class="taskgrid">' +
+    'Everything you can do',
+    '<p>All of it is optional. A ✓ means you’ve done it today.</p><div class="taskgrid">' +
       list
         .map((k) =>
           btn(
@@ -812,7 +847,8 @@ function tasks() {
           )
         )
         .join('') +
-      '</div><small>Workdays swap stretchies for water. Skipping is always okay.</small>'
+      '</div>' +
+      pile(btn('Back to Jeff’s note', 'tasks'))
   )
 }
 function style() {
@@ -842,7 +878,7 @@ function lead() {
       'That pretty head’s off duty. I’ve got your leash, dumb girl. One job.'
     ) +
       tile(images[k], names[k], tone ? 'Yes, Sir ♡' : 'Okay hehe', k) +
-      pile(btn('Pick something else', 'tasks'), btn('Tease back', 'brat'), btn('Pause', 'soft'))
+      pile(btn('Pick something else', 'everything'), btn('Tease back', 'brat'), btn('Pause', 'soft'))
   )
 }
 function potty() {
@@ -871,11 +907,12 @@ Object.assign(actions, {
     renderHUD()
   },
   tasks,
+  everything,
   tone: style,
   potty,
   lead,
-  work: () => {
-    s.work = !s.work
+  work: (on) => {
+    s.work = on == null ? !s.work : !!+on
     save()
     renderHUD()
     tasks()
@@ -931,7 +968,7 @@ Object.assign(actions, {
             )
           : '') +
         tile(15, 'Jeff says', tone ? 'Pink leash, three cues, one rule' : 'Follow my instructions', 'says') +
-        tile(0, 'Today’s note', 'All your tasks and checkmarks', 'tasks') +
+        tile(0, 'Jeff’s note', 'Today’s three little things', 'tasks') +
         tile(
           15,
           tone ? 'Change play style' : 'Pick our dynamic',

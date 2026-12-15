@@ -149,7 +149,7 @@ function hoursNote(id) {
 function lockNote(id) {
   const { host, goal, line, hint, at } = locks[id]
   const [have, need] = at()
-  const [label, act] = hint[1] === 'shop' && !isOpen('whimsy') ? ['Today’s note', 'tasks'] : hint
+  const [label, act] = hint[1] === 'shop' && !isOpen('whimsy') ? ['Jeff’s note', 'tasks'] : hint
   modal(
     cap(roomName(id)) + ' isn’t open yet',
     said(host, line) +
@@ -282,7 +282,7 @@ function timePanel() {
         'One little job for my pretty, empty-headed girl.'
       ) +
       '<div class="phaseCard"></div><div class="msg"><b>Window garden</b><span class="gardenTime"></span></div>' +
-      pile(go('Garden', 'garden'), btn('My tasks', 'tasks'))
+      pile(go('Garden', 'garden'), btn('Jeff’s note', 'tasks'))
   )
   updateTime()
 }
@@ -304,7 +304,7 @@ function progressHUD() {
     ) +
     btn(
       `<span>${
-        place ? place[0] : home ? 'Today’s note' : 'Explorer book'
+        place ? place[0] : home ? 'Jeff’s note' : 'Explorer book'
       } <b>${count}/${max}</b></span><span class="tracklet"><i style="width:${
         (100 * count) / max
       }%"></i></span>`,
@@ -321,14 +321,16 @@ function progressHUD() {
         'clockBtn',
         'aria-label="Time and Jeff’s request" title="Time and Jeff’s request"'
       ) + btn('★ ' + stampCount() + '/' + stampTotal, 'passport', 'clockBtn')
-  if (home) {
-    const paper = $('.paper')
-    if (paper)
-      paper.insertAdjacentHTML(
-        'beforeend',
-        btn('✦ Explorer book · ' + stampCount() + '/' + stampTotal, 'passport', 'bookLink')
+  if (home)
+    b.insertAdjacentHTML(
+      'beforeend',
+      btn(
+        '<span class="wide">Explorer book </span>★ <b>' + stampCount() + '/' + stampTotal + '</b>',
+        'passport',
+        'clockBtn bookBtn',
+        'aria-label="Explorer book" title="Explorer book"'
       )
-  }
+    )
   if (place || isMap) {
     const left = $('#hud .back')
     if (place) {
