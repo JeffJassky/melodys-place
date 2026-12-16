@@ -1022,10 +1022,6 @@
   left: -75%;
   height: 45%;
 }
-.ducking {
-  scale: 1 0.42;
-  transform-origin: bottom;
-}
 .obstacle {
   position: absolute;
   inset: 0 auto 0 0;

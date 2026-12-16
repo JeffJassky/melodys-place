@@ -90,18 +90,18 @@ const homes = {
   studio: ['roll'],
   preserve: ['swap'],
   ranch: ['match'],
-  home: ['stretch', 'shoes', 'tidy', 'water', 'click', 'brush'],
+  home: ['stretch', 'tidy', 'water', 'click'],
+  bath: ['shoes', 'brush', 'wash', 'comb', 'potty'],
   crate: ['tuck'],
 }
 const alsoPlayedIn = {
   color: ['home', 'crate'],
   match: ['home', 'crate'],
   click: ['crate'],
-  brush: ['crate'],
   park: ['park'],
 }
 const roomAction = { whimsy: 'shop' }
-const roomNames = { home: 'my room', kitchen: 'the kitchen', whimsy: 'Pip’s shop', crate: 'little space' }
+const roomNames = { home: 'my room', bath: 'the bathroom', kitchen: 'the kitchen', whimsy: 'Pip’s shop', crate: 'little space' }
 const roomName = (id) => roomNames[id] || atlas[id]?.[0] || 'my room'
 function homeOf(k) {
   return Object.keys(homes).find((id) => homes[id].includes(k)) || placeFor(k)
@@ -226,7 +226,7 @@ function phaseLeft() {
   let remaining = Math.ceil(left * 1.25 - ((Date.now() - s.fast) % 1250) / 1000)
   return Math.floor(remaining / 60) + 'm ' + String(remaining % 60).padStart(2, '0') + 's'
 }
-let doorsShown = ''
+let doorsShown = '', mapHoursChanged = false
 function updateTime() {
   let card = $('.phaseCard')
   if (card) {
@@ -249,7 +249,11 @@ function updateTime() {
   const doors = Object.keys(hours).map((id) => +inHours(id)).join('')
   const changed = doorsShown && doorsShown !== doors
   doorsShown = doors
-  if (changed && room === 'map' && !panel.open) outingMap()
+  if (changed) {
+    $('#keepsakes')?.refreshHours?.()
+    if (room === 'map') mapHoursChanged = true
+  }
+  if (mapHoursChanged && room === 'map' && !panel.open && !$('#keepsakes')) outingMap()
   daylight()
   for (const b of $$('.clocktext')) b.textContent = clockText()
   for (const b of $$('.gardenTime')) {
@@ -347,44 +351,51 @@ function progressHUD() {
   $('#game').dataset.room = room
   updateTime()
 }
-// A magnet is one game won at a place. The markup is ready for painted art:
-// every magnet carries data-magnet (a game key, or place-<id> for the big one).
-const magnet = (key, label, got, pic, big = '') =>
-  `<span class="magnet ${big}${got ? '' : ' empty'}" data-magnet="${key}" style="--tilt:${
-    ((label.length * 7) % 13) - 6
-  }deg" title="${label}">${got ? icon(pic) : ''}<small>${label}</small></span>`
-// The fridge: every place's magnets on the door. Internally still the "passport".
-function passport() {
-  modal(
-    'The fridge',
-    `<h3>★ ${stampCount()} of ${stampTotal} magnets</h3>
- <p>Win a game at a place to bring home its magnet. Collect every magnet from a place for its big magnet, 30 extra points and any missing souvenir.</p><div class="fridgeDoor"><i class="handle"></i>` +
-      locations
-        .map((id) => {
-          const [name, , pic, list] = atlas[id]
-          if (!isOpen(id))
-            return (
-              '<section class="fridgeRow shut">' +
-              btn(padlock + ' ' + name, id, 'fridgePlace') +
-              '<small>To open: ' +
-              locks[id].goal +
-              '</small></section>'
-            )
-          return (
-            '<section class="fridgeRow">' +
-            btn(mark(id) + name + ' · ' + stamps(id) + '/' + list.length, id, 'fridgePlace') +
-            (hours[id]
-              ? '<small>' + hoursLabel(id) + (inHours(id) ? '' : ' · Closed now') + '</small>'
-              : '') +
-            '<div class="magnets">' +
-            magnet('place-' + id, name, stamps(id) === list.length, pic, 'big') +
-            list.map(([k, n]) => magnet(k, n, stamped(k), images[k] ?? pic)).join('') +
-            '</div></section>'
-          )
-        })
-        .join('') +
-      '</div>' +
-      pile(btn('Open the freezer', 'freezer'), btn('Daily journal', 'album'))
+// Sheet order is independent of the menu order and preserves the game keys in old saves.
+const charmKeys = [
+  'run',
+  'dog',
+  'fetch',
+  'pour',
+  'coffee',
+  'foam',
+  'park',
+  'trek',
+  'radar',
+  'duet',
+  'loop',
+  'says',
+  'stay',
+  'echo',
+  'serve',
+  'noodle',
+  'plates',
+  'ride',
+  'lights',
+  'color',
+  'fountain',
+  'farm',
+  'bloom',
+  'journal',
+  'place-dogs',
+  'place-cafe',
+  'place-preserve',
+  'place-studio',
+  'place-market',
+  'place-ranch',
+  'place-garden',
+]
+function enamel(key) {
+  const n = charmKeys.indexOf(key)
+  if (n < 0) return ''
+  return (
+    '<i aria-hidden="true" class="enamel ' +
+    (n < 16 ? 'charms' : 'souvenirs') +
+    '" style="background-position:' +
+    ((n % 4) * 100) / 3 +
+    '% ' +
+    (Math.floor((n % 16) / 4) * 100) / 3 +
+    '%"></i>'
   )
 }
 function pin(id, x, y) {
@@ -412,6 +423,7 @@ function pin(id, x, y) {
   )
 }
 function outingMap() {
+  mapHoursChanged = false
   let order = ['market', 'garden', 'ranch', 'cafe', 'dogs', 'preserve']
   screen(
     'map',
@@ -456,7 +468,7 @@ function visit(id) {
         s.garden
           .map((p, i) =>
             btn(
-              p ? icon(cropLeft(p) === 0 ? [7, 10, 28][p.type] : 10) : '+',
+              p ? icon(cropLeft(p) === 0 ? cropIcons[p.type] : 10) : '+',
               'plot:' + i + ':' + Number(cropLeft(p) === 0),
               'pot'
             )
@@ -482,9 +494,9 @@ function stampBonus(k) {
     renderHUD()
   }
   return btn(
-    `★ ${title} · ${stamps(id)}/${list.length}${all ? ' · Complete! +30 points' : ' · Visit'}`,
-    id,
-    'pill mint'
+    enamel(k) + ` New magnet · ${title} ${stamps(id)}/${list.length}${all ? ' · Set complete! +30 points' : ''} ›`,
+    'passport:' + k,
+    'pill mint magnetWin'
   )
 }
 function profile() {
@@ -504,7 +516,7 @@ function profile() {
 const silhouettes = {
   Stretchies: '6,96 23,2 88,0 99,9 62,99',
   Backpack: '2,99 5,49 12,18 32,6 51,2 83,21 96,74 63,98',
-  Shoes: '3,99 0,51 18,10 53,19 68,1 99,67 91,99',
+  'Shoes → Bathroom': '3,99 0,51 18,10 53,19 68,1 99,67 91,99',
   Clickies: '1,2 80,2 86,72 99,89 12,98',
   Stanley: '0,14 50,15 60,0 64,16 99,17 87,99 22,99',
   Color: '0,93 13,70 3,10 88,5 80,72 100,90 69,100',
@@ -543,7 +555,6 @@ Object.assign(actions, {
   map: outingMap,
   cozy: () => visit('ranch'),
   profile,
-  passport,
   time: timePanel,
   fast: () => {
     previewUntil = 0

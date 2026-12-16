@@ -1,5 +1,5 @@
 const { chromium } = require('playwright')
-async function test(run) {
+async function test(run, tour = false) {
   let browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   try {
     let p = await browser.newPage({ viewport: { width: 1366, height: 768 }, hasTouch: true }),
@@ -13,12 +13,14 @@ async function test(run) {
     })
     p.setDefaultTimeout(5000)
     // Older checks assume every place is open. The unlock check turns this off itself.
-    await p.addInitScript(() => (window.OPEN_ALL = true))
+    if (!tour) await p.addInitScript(() => (window.OPEN_ALL = true))
+    if (!tour) await p.addLocatorHandler(p.locator('#welcome [data-do="tourDone"]'), async b => b.click())
     await p.context().setOffline(true)
     await p.goto(
       require('url').pathToFileURL(require('path').resolve(__dirname, '../../Melodys-Place.html')).href
     )
     await p.evaluate(() => document.fonts.ready)
+    if (!tour && await p.locator('#welcome').count()) await p.evaluate(() => run('tourDone'))
     const snap = async (n) => {
       await p.waitForTimeout(255)
       if (process.env.SNAPSHOTS)

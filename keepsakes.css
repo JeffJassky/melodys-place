@@ -1,0 +1,887 @@
+/* Full-size paintings. Place controls in the coordinates of the painting, independent of text length. */
+.keepsakes {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #713e29;
+  font-family: Nunito, sans-serif;
+}
+.fridgeView {
+  --art: url(art/fridge.webp);
+}
+.journalView {
+  --art: url(art/desk.webp);
+}
+.keepsakes:before {
+  content: '';
+  position: absolute;
+  inset: -6%;
+  z-index: -1;
+  background: var(--art) center/cover;
+  filter: blur(14px) brightness(0.55);
+}
+.keepsakes .painting {
+  position: relative;
+  width: min(100vw, 177.683dvh);
+  aspect-ratio: 1672/941;
+  container-type: inline-size;
+  background: var(--art) center/contain no-repeat;
+  box-shadow: 0 0 50px #481d1970;
+  animation: arrive 0.32s ease-out;
+}
+.keepsakes .back {
+  font: 600 clamp(13px, 1.28vw, 22px) Fredoka;
+  height: auto;
+  padding: 0.5em 0.95em;
+  white-space: nowrap;
+}
+.exitView {
+  position: absolute;
+  top: 2%;
+  left: 1.6%;
+  z-index: 2;
+}
+.fridgeLinks,
+.bookLinks,
+.pageLinks {
+  position: absolute;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+}
+.fridgeLinks {
+  bottom: 3.4%;
+  right: 4%;
+}
+.fridgeTitle {
+  position: absolute;
+  left: 23%;
+  width: 36%;
+  top: 15.7%;
+  text-align: center;
+  color: #405739;
+  line-height: 1.22;
+}
+.fridgeTitle h2 {
+  font-size: 2.24cqw;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0.07em #ffffff92;
+}
+.fridgeTitle b {
+  font-size: 1.16cqw;
+  letter-spacing: 0.02em;
+}
+.fridgeDoor,
+.doorMagnets {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  place-items: center;
+  position: absolute;
+}
+.fridgeDoor {
+  left: 5.2%;
+  top: 27.5%;
+  width: 54.5%;
+  height: 70%;
+}
+.doorMagnets {
+  left: 3.85%;
+  width: 12.7%;
+  top: 49%;
+  height: 17.6%;
+  z-index: 1;
+  pointer-events: none;
+  filter: brightness(calc(1 - 0.32 * var(--dark, 0)));
+}
+.doorMagnets span {
+  height: 95%;
+  aspect-ratio: 1;
+  max-width: 100%;
+  display: grid;
+  place-items: center;
+}
+.doorMagnets .enamel {
+  width: 100%;
+  height: auto;
+}
+.magnetWin .enamel {
+  display: inline-block;
+  vertical-align: middle;
+  width: 2em;
+  margin-right: 0.4em;
+}
+.magnet {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 7.15cqw;
+  aspect-ratio: 1;
+  touch-action: none;
+  isolation: isolate;
+  border-radius: 38%;
+  transition: scale 0.16s, filter 0.16s;
+}
+.magnet .enamel,
+.sample .enamel,
+.setLine .enamel,
+.day .enamel {
+  width: 100%;
+  pointer-events: none;
+}
+.magnet .enamel {
+  filter: none;
+}
+.magnet.earned {
+  filter: drop-shadow(0 0.33cqw 0.14cqw #4c321966);
+  cursor: grab;
+}
+.magnet.missingMagnet .enamel {
+  opacity: 0.43;
+  filter: saturate(0.45) brightness(1.08);
+}
+.magnet.missingMagnet.related .enamel {
+  opacity: 0.68;
+  filter: saturate(0.7);
+}
+.magnet[aria-pressed='true']:before,
+.magnet.dropHere:before {
+  content: '';
+  position: absolute;
+  inset: -3%;
+  border-radius: 42%;
+  z-index: -1;
+  background: #ffffed99;
+  box-shadow: 0 0 0 0.19cqw #fffce4, 0 0 0 0.35cqw #b76a46, 0 0.2cqw 0.6cqw #6d38187a;
+}
+.magnet.missingMagnet[aria-pressed='true'] .enamel {
+  opacity: 0.95;
+  filter: none;
+}
+.magnet.earned:after {
+  content: '✓';
+  display: grid;
+  place-content: center;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1.35em;
+  aspect-ratio: 1;
+  background: #468361;
+  color: white;
+  border: 0.12em solid #fffbd9;
+  border-radius: 50%;
+  font: 900 1.02cqw Nunito;
+}
+.fridgeDoor .lifted {
+  pointer-events: none;
+  scale: 1.13;
+  filter: drop-shadow(0 12px 8px #421f2566);
+  z-index: 3;
+}
+.rearrange .magnet[aria-pressed='true'] {
+  animation: wiggleMagnet 0.4s infinite alternate;
+}
+.rearrange .magnet {
+  cursor: pointer;
+}
+@keyframes wiggleMagnet {
+  to {
+    rotate: 8deg;
+    scale: 1.05;
+  }
+}
+@media (hover: hover) {
+  .magnet:hover,
+  .setLine button:hover,
+  .day.done:hover {
+    scale: 1.09;
+  }
+  .magnet.missingMagnet:hover .enamel {
+    opacity: 1;
+    filter: none;
+  }
+}
+.magnetNote {
+  position: absolute;
+  left: 68%;
+  width: 27%;
+  top: 16%;
+  height: 54.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  text-align: center;
+}
+.sample {
+  width: 10.5cqw;
+  filter: drop-shadow(0 0.35cqw 0.15cqw #844b2d44);
+  rotate: -5deg;
+  animation: pop 0.23s ease-out;
+}
+.magnetText {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.4cqw;
+  line-height: 1.18;
+}
+.magnetText h2,
+.journal h2 {
+  font-size: 2.06cqw;
+  color: #913c32;
+  line-height: 1.06;
+}
+.magnetText small,
+.journal small {
+  font: 600 1.28cqw Fredoka;
+  color: #a94259;
+}
+.magnetText p {
+  font-size: 1.22cqw;
+  max-width: 24cqw;
+  line-height: 1.22;
+}
+.setLine,
+.noteActions,
+.journalActions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.58cqw;
+}
+.setLine {
+  margin: 0.25cqw 0;
+}
+.setLine button {
+  width: 3.04cqw;
+  aspect-ratio: 1;
+  border-radius: 35%;
+  position: relative;
+}
+.setLine button:not(.found) {
+  filter: grayscale(0.8);
+  opacity: 0.6;
+}
+.setLine button[aria-pressed='true'] {
+  background: #fff8e6;
+  outline: 0.16cqw solid #cc7764;
+  filter: none;
+  opacity: 1;
+}
+.keepsakes .pill,
+.keepsakes .link {
+  font: 600 1.26cqw/1.15 Fredoka;
+}
+.keepsakes .pill {
+  padding: 0.52em 0.95em;
+  border-radius: 1.5em;
+}
+.noteActions {
+  max-width: 98%;
+}
+.noteActions .pill {
+  max-width: 20cqw;
+}
+
+/* A real spread at the desk. The pin and stickers are individually addressable. */
+.journal {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+.memoryLeaf,
+.stickerLeaf {
+  position: absolute;
+  top: 18%;
+  width: 31%;
+  height: 65%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.42cqw;
+}
+.memoryLeaf {
+  left: 15.35%;
+}
+.stickerLeaf {
+  left: 53.5%;
+}
+.journal h2 {
+  font-size: 2.9cqw;
+}
+.journal small {
+  font-size: 1.42cqw;
+}
+.chapterArt {
+  font-size: 9cqw;
+  line-height: 1;
+  rotate: -8deg;
+  filter: drop-shadow(0 0.3cqw 0.22cqw #90483255);
+}
+.journal p {
+  font-size: 1.48cqw;
+  line-height: 1.4;
+}
+.journal .signature {
+  font: 600 2cqw Fredoka;
+  color: #ba4d5f;
+  rotate: -5deg;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.94cqw;
+}
+.day,
+.pinSpot {
+  display: grid;
+  place-items: center;
+  width: 6.2cqw;
+  aspect-ratio: 1;
+  border-radius: 28%;
+  font: 500 2.1cqw Fredoka;
+  color: #a56443;
+}
+.day:not(.done),
+.pinSpot:not(.pinned) {
+  border: 0.2cqw dashed #d49f69;
+  background: #edb77b30;
+}
+.day.done {
+  background: #fffbed;
+  padding: 0.33cqw;
+  box-shadow: 0 0.2cqw 0.4cqw #8d4d384a;
+  font-size: 5.2cqw;
+}
+.day.done[aria-pressed='true'] {
+  outline: 0.19cqw solid #e67577;
+}
+.pinSpot {
+  border-radius: 50%;
+  color: #d46967;
+}
+.pinSpot.pinned {
+  background: radial-gradient(#fff7cd, #ffc566);
+  box-shadow: inset 0 0 0 0.24cqw #b1783a, 0 0.28cqw 0.48cqw #98623966;
+  font-size: 4.85cqw;
+}
+.journal .dayDetail {
+  font-size: 1.28cqw;
+  min-height: 2.8em;
+  display: grid;
+  align-items: center;
+}
+.bookLinks {
+  bottom: 2%;
+  width: 100%;
+}
+.pageLinks {
+  pointer-events: none;
+  inset: 48% 2% auto;
+  justify-content: space-between;
+}
+.pageLinks button {
+  pointer-events: auto;
+}
+.pageLinks button:last-child:not(:first-child) {
+  margin-left: auto;
+}
+.pageLinks button[data-direction='next'] {
+  margin-left: auto;
+}
+@media (max-aspect-ratio: 5/4) {
+  .keepsakes {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .keepsakes .back {
+    font-size: clamp(13px, 2.8vw, 18px);
+  }
+  .fridgeView .painting {
+    width: min(100vw, 70dvh);
+    aspect-ratio: 1/1.42;
+    background-size: 158% auto;
+    background-position: 0 0;
+    background-color: #ffdbad;
+    box-shadow: 0 8px 30px #52201d66;
+  }
+  .fridgeView .painting:after {
+    content: '';
+    position: absolute;
+    inset: 62% 0 0;
+    background: repeating-linear-gradient(90deg, #e476701c 0 12px, transparent 12px 24px),
+      repeating-linear-gradient(#e476701c 0 12px, transparent 12px 24px), #ffdcaf;
+    z-index: -1;
+  }
+  .fridgeTitle {
+    top: 9.7%;
+    left: 36%;
+    width: 56%;
+  }
+  .fridgeTitle h2 {
+    font-size: 4cqw;
+  }
+  .fridgeTitle b {
+    font-size: 2.4cqw;
+  }
+  .fridgeDoor {
+    top: 17.5%;
+    left: 8.2%;
+    width: 85.6%;
+    height: 43.3%;
+  }
+  .magnet {
+    width: 11.1cqw;
+  }
+  .magnet.earned:after {
+    font-size: 2cqw;
+  }
+  .magnetNote {
+    top: 64.3%;
+    height: 33.4%;
+    left: 4%;
+    width: 92%;
+    background: #fff0c9;
+    border: 2px solid #b9673d;
+    border-radius: 2cqw;
+    box-shadow: 0 3px 6px #86452566;
+    display: grid;
+    grid-template-columns: 29% 71%;
+    grid-template-rows: 72% 28%;
+    padding: 1.7cqw;
+  }
+  .magnetNote:before {
+    content: '';
+    position: absolute;
+    top: -1.9cqw;
+    left: 8%;
+    width: 20%;
+    height: 5cqw;
+    rotate: -4deg;
+    background: repeating-linear-gradient(90deg, #fff6 0 1.5cqw, transparent 1.5cqw 3cqw), #eb8382;
+  }
+  .sample {
+    width: 24cqw;
+  }
+  .magnetText small {
+    font-size: 3.4cqw;
+  }
+  .magnetText h2 {
+    font-size: 4.35cqw;
+  }
+  .magnetText p {
+    font-size: 3.15cqw;
+    max-width: 60cqw;
+  }
+  .setLine {
+    gap: 1.5cqw;
+  }
+  .setLine button {
+    width: 6.8cqw;
+  }
+  .noteActions {
+    grid-column: 1/-1;
+    gap: 3cqw;
+  }
+  .noteActions .pill {
+    max-width: 75cqw;
+  }
+  .keepsakes .pill,
+  .keepsakes .link {
+    font-size: 3.45cqw;
+  }
+  .fridgeLinks {
+    top: 1.2%;
+    right: 2%;
+    bottom: auto;
+  }
+  .fridgeView .exitView {
+    top: 1%;
+  }
+  .journalView .painting {
+    width: min(100vw, 65dvh);
+    aspect-ratio: 1/1.52;
+    background-size: 270% auto;
+    background-position: 20% 50%;
+  }
+  .memoryLeaf,
+  .stickerLeaf {
+    left: 9%;
+    width: 82%;
+    gap: 1.55cqw;
+  }
+  .memoryLeaf {
+    top: 14%;
+    height: 26%;
+  }
+  .stickerLeaf {
+    top: 41%;
+    height: 43%;
+    gap: 1.2cqw;
+  }
+  .journal small {
+    font-size: 3.55cqw;
+  }
+  .journal h2 {
+    font-size: 5.65cqw;
+  }
+  .journal p,
+  .journal .dayDetail {
+    font-size: 3.55cqw;
+    line-height: 1.32;
+  }
+  .chapterArt,
+  .signature {
+    display: none;
+  }
+  .days {
+    gap: 2cqw;
+  }
+  .day,
+  .pinSpot {
+    width: 12.7cqw;
+    font-size: 5cqw;
+  }
+  .day.done,
+  .pinSpot.pinned {
+    font-size: 10cqw;
+  }
+  .pageLinks {
+    inset: 85% 9% auto;
+  }
+  .pageLinks button {
+    padding: 0.24em 0.7em;
+  }
+  .bookLinks {
+    bottom: 1.5%;
+    gap: 1.1cqw;
+  }
+  .bookLinks .back {
+    padding: 0.5em 0.72em;
+  }
+}
+@media (min-aspect-ratio: 5/4) and (max-height: 500px) {
+  .keepsakes .back {
+    padding: 0.38em 0.8em;
+    font-size: 12px;
+  }
+  .magnetText p,
+  .magnetText small,
+  .keepsakes .pill,
+  .keepsakes .link {
+    font-size: 1.55cqw;
+  }
+  .sample {
+    width: 9.4cqw;
+  }
+  .magnetText h2 {
+    font-size: 2.2cqw;
+  }
+  .journal .dayDetail,
+  .journal small {
+    font-size: 1.55cqw;
+  }
+  .journal p {
+    font-size: 1.65cqw;
+  }
+}
+
+/* On tall phones use the width of the screen for the door and put the note below. */
+@media (max-aspect-ratio: 2/3) {
+  .fridgeView .painting {
+    width: 100vw;
+    height: 100dvh;
+    aspect-ratio: auto;
+    background: var(--art) 0 8dvh/158% auto no-repeat,
+      repeating-linear-gradient(90deg, #d9554819 0 14px, transparent 14px 28px),
+      repeating-linear-gradient(#d9554819 0 14px, transparent 14px 28px), #ffe3b3;
+  }
+  .fridgeView .painting:after {
+    display: none;
+  }
+  .fridgeView .exitView,
+  .fridgeLinks {
+    top: 1.45dvh;
+  }
+  .fridgeTitle {
+    top: calc(8dvh + 13.6cqw);
+  }
+  .fridgeTitle h2 {
+    font-size: 4.4cqw;
+  }
+  .fridgeTitle b {
+    font-size: 2.8cqw;
+  }
+  .fridgeDoor {
+    top: calc(8dvh + 24.8cqw);
+    height: 62cqw;
+  }
+  .magnetNote {
+    top: calc(10dvh + 89cqw);
+    height: calc(87dvh - 89cqw);
+    padding: 2.5cqw;
+    grid-template-columns: 30% 70%;
+  }
+  .magnetText {
+    gap: 1.3cqw;
+  }
+  .magnetText h2 {
+    font-size: 5.5cqw;
+  }
+  .magnetText small,
+  .magnetText p {
+    font-size: 3.6cqw;
+  }
+  .setLine button {
+    width: 8cqw;
+  }
+  .sample {
+    width: 26cqw;
+  }
+  .keepsakes .back {
+    font-size: clamp(13px, 3.5vw, 18px);
+  }
+  .keepsakes .pill,
+  .keepsakes .link {
+    font-size: 4cqw;
+  }
+  .journalView .painting {
+    width: 100vw;
+    height: 100dvh;
+    aspect-ratio: auto;
+    background-size: auto 100%;
+    background-position: 23% center;
+  }
+  .journal .memoryLeaf {
+    top: 12%;
+    height: 33%;
+    gap: 2.3cqw;
+  }
+  .journal .stickerLeaf {
+    top: 45%;
+    height: 38%;
+    gap: 2.4cqw;
+  }
+  .journal .memoryLeaf .chapterArt {
+    display: block;
+    font-size: min(16vw, 7.8dvh);
+  }
+  .journal p,
+  .journal .dayDetail {
+    font-size: 3.9cqw;
+  }
+  .journal h2 {
+    font-size: 6.6cqw;
+  }
+  .journal small {
+    font-size: 4cqw;
+  }
+  .day,
+  .pinSpot {
+    width: 15cqw;
+  }
+  .day.done,
+  .pinSpot.pinned {
+    font-size: 12cqw;
+  }
+  .pageLinks {
+    top: 83.6%;
+  }
+  .bookLinks {
+    bottom: 2.5%;
+  }
+}
+@media (max-aspect-ratio: 2/3) and (min-aspect-ratio: 11/20) {
+  .journal .memoryLeaf .chapterArt {
+    display: none;
+  }
+  .journal .memoryLeaf {
+    height: 30%;
+  }
+  .journal .stickerLeaf {
+    top: 42%;
+    height: 40%;
+    gap: 1.25cqw;
+  }
+  .day,
+  .pinSpot {
+    width: 12.4cqw;
+  }
+  .day.done,
+  .pinSpot.pinned {
+    font-size: 10cqw;
+  }
+  .journal .dayDetail {
+    font-size: 3.5cqw;
+    min-height: 2.48em;
+  }
+  .journal .stickerLeaf h2 {
+    font-size: 5.35cqw;
+  }
+  .keepsakes .pill {
+    font-size: 3.6cqw;
+    padding: 0.45em 0.85em;
+  }
+  .journal .pageLinks {
+    top: 84%;
+  }
+  .magnetText {
+    gap: 0.55cqw;
+  }
+  .magnetText h2 {
+    font-size: 4.3cqw;
+  }
+  .magnetText p {
+    font-size: 3.25cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rearrange .magnet[aria-pressed='true'],
+  .sample,
+  .keepsakes .painting {
+    animation: none;
+  }
+}
+
+.indexLeaf {
+  position: absolute;
+  top: 18%;
+  width: 30.5%;
+  height: 65%;
+  left: 16%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8cqw;
+  justify-content: center;
+}
+.indexLeaf:nth-child(2) {
+  left: 53.6%;
+}
+.indexLeaf h2 {
+  font-size: 2.4cqw;
+}
+.indexLeaf p {
+  font-size: 1.18cqw;
+}
+.indexRow {
+  display: flex;
+  align-items: center;
+  gap: 0.85cqw;
+  width: 100%;
+  height: 4.75cqw;
+  border-bottom: 0.12cqw dotted #bd764590;
+  font: 500 1.42cqw/1.15 Fredoka;
+  text-align: left;
+}
+.indexRow:hover,
+.indexRow:focus-visible {
+  background: #ffe7bf;
+}
+.indexRow > .enamel {
+  width: 3.45cqw;
+}
+.indexRow > :is(.special, .icon) {
+  font-size: 3.45cqw;
+}
+.indexRow b {
+  margin-left: auto;
+  color: #ad435c;
+  font-size: 1.3cqw;
+}
+.indexRow small {
+  display: block;
+  font: 800 1.05cqw Nunito;
+  color: #85513b;
+}
+@media (max-aspect-ratio: 5/4) {
+  .indexSpread {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 4%;
+  }
+  .indexLeaf,
+  .indexLeaf:nth-child(2) {
+    position: static;
+    width: 80%;
+    height: auto;
+    gap: 0;
+  }
+  .indexLeaf:nth-child(2) > small,
+  .indexLeaf:nth-child(2) > p {
+    display: none;
+  }
+  .indexLeaf h2 {
+    font-size: 4.4cqw;
+  }
+  .indexRow {
+    height: 7.8cqw;
+    font-size: 3.12cqw;
+    gap: 2cqw;
+  }
+  .indexRow small {
+    font-size: 2.65cqw;
+  }
+  .indexRow b {
+    font-size: 2.8cqw;
+  }
+  .indexRow > .enamel {
+    width: 6cqw;
+  }
+  .indexRow > :is(.special, .icon) {
+    font-size: 6cqw;
+  }
+}
+@media (max-aspect-ratio: 11/20) {
+  .indexRow {
+    height: 9.6cqw;
+    font-size: 3.7cqw;
+  }
+  .indexRow small {
+    font-size: 3.05cqw;
+  }
+}
+
+@media (max-aspect-ratio: 5/4) {
+  .recordsIndex .indexLeaf:nth-child(2) > small,
+  .recordsIndex .indexLeaf:nth-child(2) > p {
+    display: block;
+    font: 600 3cqw/1.25 Fredoka;
+    position: absolute;
+    left: 0;
+    width: 100%;
+    top: 76%;
+  }
+  .recordsIndex .indexLeaf:nth-child(2) > p {
+    top: 79%;
+  }
+  .recordsIndex {
+    padding-bottom: 12%;
+  }
+  .recordsIndex .indexRow {
+    font-size: 3.45cqw;
+    height: 8.3cqw;
+  }
+  .recordsIndex .indexRow small {
+    font-size: 2.9cqw;
+  }
+}
+@media (max-aspect-ratio: 11/20) {
+  .recordsIndex .indexRow {
+    font-size: 3.9cqw;
+    height: 10.3cqw;
+  }
+  .recordsIndex .indexRow small {
+    font-size: 3.2cqw;
+  }
+}

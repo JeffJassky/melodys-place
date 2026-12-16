@@ -13,7 +13,7 @@ const tierOf = (id) =>
     ? 3
     : [16, 18, 21, 23, 72, 73, 74, 75].includes(id)
     ? 2
-    : [5, 9, 13, 19, 20, 25, 31, 68, 69, 70, 71].includes(id)
+    : [5, 9, 13, 19, 20, 25, 31, 68, 69, 70, 71, 80].includes(id)
     ? 1
     : 0
 const price = (id) => tiers[tierOf(id)][2],

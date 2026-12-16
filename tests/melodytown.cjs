@@ -27,8 +27,10 @@ require('./melodytest.cjs')(async (p, c, snap, a) => {
   assert.equal(await p.evaluate(() => reports), 1)
   await c('soft')
   await c('home')
+  await c('bath')
   await c('potty')
-  await c('ask:please')
+  await c('usePotty')
+  await a('fountain')
   await p.evaluate(() => {
     for (let n = 0; n < 20; n++) {
       if (n) actions.fountain()

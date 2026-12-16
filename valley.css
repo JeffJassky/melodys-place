@@ -687,25 +687,6 @@ dialog:has(.reveal):backdrop {
   filter: hue-rotate(var(--hue, 0deg)) brightness(1.04) saturate(0.96);
 }
 
-.yoga .actor {
-  width: 9rem;
-  max-width: 32vw;
-  margin: auto;
-}
-.yoga[data-stretch='0'] .pose {
-  animation: none;
-  background-position: 66.666% 0;
-}
-.yoga[data-stretch='1'] .pose {
-  animation: bound 0.6s ease-out;
-  background-position: 66.666% 100%;
-}
-.yoga[data-stretch='2'] .pose {
-  animation: turnCalf 0.5s steps(1, end);
-}
-.yoga[data-stretch='3'] .pose {
-  animation: sitDown 0.45s steps(1, end) both;
-}
 [data-room='map'] #side {
   display: flex;
   gap: 1em;
@@ -1736,217 +1717,29 @@ dialog:has(.reveal):backdrop {
     display: none;
   }
 }
-/* Daily journal: an open book. Placeholder drawing; art can replace .journal's background. */
-.journal {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-radius: 0.9rem;
-  border: 3px solid #a85f47;
-  background: #a85f47;
-  gap: 3px;
-  box-shadow: 0 5px 0 #7f4534;
-  margin-bottom: 0.7rem;
-  text-align: left;
-}
-.journal .leaf {
-  position: relative;
-  padding: 0.8rem 0.9rem 1rem;
-  background: repeating-linear-gradient(transparent 0 1.55em, #f1d9b4 1.55em calc(1.55em + 1px)), #fffaea;
-}
-.journal .leaf:first-child {
-  border-radius: 0.6rem 0 0 0.6rem;
-}
-.journal .leaf:last-child {
-  border-radius: 0 0.6rem 0.6rem 0;
-}
-.journal h3 {
-  margin: 0.2em 0;
-}
-.journal p {
-  margin: 0;
-}
-.journal .days {
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 0.3rem;
-  font-size: 1.5em;
-  margin-top: 0.5rem;
-}
-.journal .day {
-  display: grid;
-  place-items: center;
-  width: 1.9em;
-  aspect-ratio: 1;
-  border-radius: 0.3em;
-  border: 2px dashed #d9a98b;
-  color: #d9a98b;
-  font: 600 0.55em Fredoka;
-}
-.journal .day.done {
-  border: 2px solid #ea6a84;
-  background: #fff;
-  rotate: -3deg;
-}
-.journal .pinSpot {
-  position: absolute;
-  right: 0.7rem;
-  bottom: 0.6rem;
-  display: grid;
-  place-items: center;
-  width: 2.6rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 2px dashed #d9a98b;
-  color: #d9a98b;
-  font-size: 0.7rem;
-}
-@media (max-width: 560px) {
-  .journal {
-    grid-template-columns: 1fr;
-  }
-  .journal .leaf:first-child {
-    border-radius: 0.6rem 0.6rem 0 0;
-  }
-  .journal .leaf:last-child {
-    border-radius: 0 0 0.6rem 0.6rem;
-  }
-}
-/* The journal sitting on the desk. Placeholder until the room art includes one. */
+/* Painted keepsakes */
 .deskJournal {
   position: absolute;
-  left: 13.5%;
-  top: 47%;
-  width: 4.4%;
-  aspect-ratio: 4 / 3;
-  padding: 0;
-  z-index: 2;
-  rotate: -8deg;
-  border-radius: 0.2em 0.45em 0.45em 0.2em;
-  background: linear-gradient(90deg, #b8455e 0 14%, #f27790 14%);
-  border: 2px solid #8f3148;
-  box-shadow: 0 3px 0 #8f3148, 0 6px 8px #4a1d1d55;
-}
-.deskJournal i {
-  position: absolute;
-  right: 22%;
-  top: -8%;
-  width: 14%;
-  height: 130%;
-  background: #ffe9a8;
-  border-radius: 0 0 2px 2px;
-}
-.deskJournal:hover {
-  filter: brightness(1.12) drop-shadow(0 0 8px #ffe37a);
-}
-/* The fridge door and its magnets. Placeholder drawing; art can replace the door
-   background and each .magnet[data-magnet] picture. */
-.fridgeDoor {
-  position: relative;
-  padding: 0.9rem 2.2rem 0.9rem 0.9rem;
-  border-radius: 1.6rem;
-  border: 3px solid #9aa9b5;
-  background: linear-gradient(100deg, #fdfdf8, #eef3f1 60%, #dfe8e6);
-  box-shadow: inset -10px 0 0 #d3dedc, 0 5px 0 #8797a3;
-  display: grid;
-  gap: 0.6rem;
-  text-align: left;
-  margin-bottom: 0.7rem;
-}
-.fridgeDoor .handle {
-  position: absolute;
-  right: 0.65rem;
-  top: 12%;
-  width: 0.7rem;
-  height: 34%;
-  border-radius: 1rem;
-  background: linear-gradient(90deg, #c9d3d9, #f4f7f8, #aebbc4);
-  border: 2px solid #8797a3;
-}
-.fridgeRow {
-  padding-bottom: 0.5rem;
-  border-bottom: 2px dotted #c3cfd3;
-}
-.fridgeRow:last-child {
-  border-bottom: 0;
-}
-.fridgeRow > small {
-  display: block;
-  color: #7a8a93;
-}
-.fridgePlace {
-  font: 600 1.05rem Fredoka;
-  color: #8a4636;
-  padding: 0;
-  text-align: left;
-}
-.fridgeRow.shut .fridgePlace {
-  color: #8d979c;
-}
-.magnets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.35rem;
-  align-items: flex-end;
-}
-.magnet {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 0.1rem;
-  width: 4.6rem;
-  min-height: 4.6rem;
-  padding: 0.3rem 0.2rem;
-  border-radius: 0.8rem;
-  background: #fff;
-  border: 2px solid #c58158;
-  box-shadow: 0 3px 0 #c58158, 0 6px 7px #33444a44;
-  rotate: var(--tilt, 0deg);
-}
-.magnet .icon {
-  font-size: 2rem;
-}
-.magnet small {
-  font-size: 0.62rem;
-  line-height: 1.1;
-  text-align: center;
-  color: #733c37;
-}
-.magnet.big {
-  width: 5.6rem;
-  min-height: 5.6rem;
-  background: #fff3c4;
-  border-color: #d39a2c;
-  box-shadow: 0 3px 0 #d39a2c, 0 6px 7px #33444a44;
-}
-.magnet.empty {
-  background: transparent;
-  border-style: dashed;
-  border-color: #b9c6cb;
-  box-shadow: none;
-  rotate: 0deg;
-}
-.magnet.empty small {
-  color: #93a1a8;
-}
-/* Dots on the kitchen fridge: one per magnet collected. */
-.doorMagnets {
-  position: absolute;
-  left: 3.5%;
-  top: 25%;
-  width: 9%;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25vw;
-  pointer-events: none;
-}
-.doorMagnets i {
-  width: 1.1vw;
+  left: 13.2%;
+  top: 44%;
+  width: 5%;
   aspect-ratio: 1;
-  border-radius: 28%;
-  background: hsl(var(--hue) 75% 68%);
-  border: 1px solid hsl(var(--hue) 45% 40%);
-  box-shadow: 0 1px 2px #0004;
+  rotate: -10deg;
+  z-index: 2;
+  padding: 0;
+  transform: perspective(170px) rotateX(40deg);
+}
+@media (max-width: 365px) {
+  #welcome article {
+    padding: 0.7rem 1rem;
+  }
+  #welcome h2 {
+    font-size: 1.15rem;
+  }
+  #welcome p {
+    font-size: 0.9rem;
+    margin: 0.2rem 0 0.45rem;
+  }
 }
 /* Trinkets in her room: sized by depth, and dimmed with the room at night. */
 .home .decor {
@@ -1958,17 +1751,543 @@ dialog:has(.reveal):backdrop {
     saturate(calc(1 - 0.3 * var(--dark, 0))) hue-rotate(calc(-12deg * var(--dark, 0)));
   transition: filter 2.6s ease;
 }
-/* Crouch (hold the down arrow in a room). No crouch drawing exists yet, so the sitting
-   frame is pressed low. A painted frame can replace this; see ART.md. */
-/* Squash from the feet, which sit a little above the bottom of the sprite cell. */
-.player .calfSprite {
-  transition: scale 0.12s ease-out;
-  transform-origin: 50% 91%;
+
+:root {
+  --stationery: url(art/stationery.webp);
 }
-[data-motion='crouch'] .pose {
+.paperArt {
+  background-image: var(--stationery);
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+}
+.charms {
+  background-image: url(art/charms.webp);
+}
+.souvenirs,
+.icon.aloe {
+  background-image: url(art/souvenirs.webp);
+}
+.icon.aloe {
+  background-position: 100% 100%;
+}
+.enamel,
+.deskJournal,
+.icon.aloe {
+  background-size: 400% 400%;
+  background-repeat: no-repeat;
+}
+.deskJournal {
+  background-position: 100% 33.333%;
+}
+.enamel {
+  display: block;
+  width: 3.2rem;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 2px 1px #81381b4f);
+  clip-path: inset(1.5%);
+}
+#game #welcome,
+.ritual {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  isolation: isolate;
+}
+.tourSpot {
+  position: absolute;
+  box-shadow: 0 0 0 4px #fff9c1, 0 0 20px 5px #ffb644, 0 0 0 200vmax #3313248a;
+  border-radius: 36px;
+  cursor: pointer;
+}
+#welcome article,
+.lesson,
+.ritual header div,
+.groomGuide {
+  background: #fff7e6;
+  color: #723b2b;
+  border: 3px solid #a75a41;
+  box-shadow: 0 5px #74352977, inset 0 0 0 4px #ffe3bc;
+  border-radius: 1.45rem;
+  text-align: center;
+  padding: 1rem 1.45rem;
+}
+#welcome article {
+  position: absolute;
+  width: min(92vw, 26rem);
+  max-height: 95dvh;
+  overflow: auto;
+  text-align: left;
+}
+#welcome p {
+  margin: 0.55rem 0 0.9rem;
+}
+#welcome .tourBand,
+#welcome footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+#welcome .tourBand {
+  font: 600 0.8rem Fredoka;
+  color: #bd485e;
+  margin-bottom: 0.45rem;
+}
+#welcome footer .primary {
+  margin-left: auto;
+}
+.bath,
+.playtable[data-bg='bath'],
+.salon {
+  --afterdark: url(art/bathnight.webp);
+}
+.bath:after,
+.playtable[data-bg='bath']:before,
+.salon {
+  background-image: url(art/bath.webp);
+}
+#world .scene.bath .walker.player {
+  bottom: 6%;
+  left: 49%;
+  width: min(26dvh, 25vw);
+}
+.station {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 0.42em 0.86em;
+  background: #fffae6;
+  color: #713721;
+  border: 2px solid #9b553d;
+  box-shadow: 0 3px #90402a88;
+  border-radius: 2em;
+  font: 600 clamp(13px, 1.33vw, 23px) Fredoka;
+  z-index: 4;
+  white-space: nowrap;
+}
+.scene.bath {
+  container-type: size;
+}
+.station:before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: var(--area);
+  height: var(--span);
+  border-radius: 45%;
+}
+.station:after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50%;
+  border: 0.4em solid transparent;
+  border-top-color: #9b553d;
+}
+.station:hover,
+.station:focus-visible {
+  background: #ffdc8e;
+  box-shadow: 0 0 16px #fff59a;
+}
+.ritual {
+  background-size: cover;
+  background-position: center;
+}
+.ritual:before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: var(--afterdark) center/cover;
+  opacity: var(--dark, 0);
+  transition: opacity 2.6s;
+  z-index: -1;
+}
+.ritual header {
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  top: 2.2%;
+  left: 2%;
+  right: 2%;
+  z-index: 3;
+}
+.ritual header div {
+  padding: 0.5rem 1.35rem;
+  max-width: 70%;
+}
+.ritual header h2 {
+  font-size: clamp(1.15rem, 3.4dvh, 2.1rem);
+  margin: 0;
+}
+.ritual header span {
+  font-size: 0.95rem;
+}
+.ritual header button {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.ritual header button:last-child {
+  left: auto;
+  right: 0;
+}
+.matRoom {
+  background-image: url(art/home.webp);
+  --afterdark: url(art/homenight.webp);
+}
+.matRoom,
+.matRoom:before {
+  background-size: max(142%, 232dvh) 140%;
+  background-position: 50% 100%;
+}
+.leopard {
+  position: absolute;
+  width: min(76vw, 111dvh);
+  height: 68%;
+  left: 50%;
+  translate: -50%;
+  bottom: 0%;
+  background-position: 0 100%;
+  filter: brightness(calc(1 - 0.25 * var(--dark, 0))) drop-shadow(0 5px 4px #7c3c2d55);
+}
+.matRoom .yoga,
+.mane {
+  position: absolute;
+  bottom: 31%;
+  height: auto;
+  width: min(52dvh, 66vw);
+  aspect-ratio: 1;
+  left: 50%;
+  translate: -50%;
+  display: block;
+  margin: 0;
+  filter: drop-shadow(0 6px 4px #87402340);
+}
+.matRoom .pose,
+.coat,
+[data-motion='crouch'] .pose,
+.game-run .sprinter.ducking .walking .pose {
+  background-image: url(art/moves.webp);
+  background-size: 400% 200%;
+  background-repeat: no-repeat;
   animation: none;
+}
+.matRoom .pose,
+.coat,
+.locks {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.matRoom [data-stretch='4'] .pose,
+[data-motion='crouch'] .pose {
+  background-position: 0 100%;
+}
+.matRoom [data-stretch='0'] .pose {
   background-position: 0 0;
 }
-[data-motion='crouch'] .calfSprite {
-  scale: 1.1 0.66;
+.matRoom [data-stretch='1'] .pose {
+  background-position: 33.333% 0;
+}
+.matRoom [data-stretch='2'] .pose {
+  background-position: 66.666% 0;
+}
+.matRoom [data-stretch='3'] .pose {
+  background-position: 100% 0;
+}
+.game-run .sprinter.ducking .walking .pose {
+  animation: tunnelDuck 0.28s steps(1, end) infinite;
+  translate: 0 8%;
+}
+.game-run .ducking .hound {
+  scale: 1 0.7;
+  transform-origin: bottom;
+}
+@keyframes tunnelDuck {
+  0%,
+  100% {
+    background-position: 33.333% 100%;
+  }
+  50% {
+    background-position: 66.666% 100%;
+  }
+}
+.lesson,
+.groomGuide {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  translate: -50%;
+  width: min(96%, 35rem);
+  padding: 0.6rem 1rem;
+}
+.lesson .poses {
+  margin: 0.45rem auto;
+}
+.lesson .wrap {
+  margin: 0;
+  gap: 1rem;
+}
+.lesson .link {
+  font-size: 0.94rem;
+}
+.lesson #cue,
+.groomGuide strong {
+  font: 600 1.22rem Fredoka;
+}
+.mane {
+  bottom: 16%;
+  width: min(96vw, 68dvh);
+  touch-action: none;
+  user-select: none;
+}
+.salon .coat {
+  background-position: 0 0;
+}
+.washing:not(.gleam) .coat {
+  background-position: 100% 100%;
+}
+.tubEdge {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: 0;
+  height: 19%;
+  background: linear-gradient(#fff7e3, #ffddcd);
+  border-radius: 20% 20% 55% 55%/10% 10% 90% 90%;
+  border: 3px solid #9a563f;
+  box-shadow: inset 0 -6px #edb495;
+}
+.tubEdge:before {
+  content: '';
+  position: absolute;
+  inset: -12% -3% 74%;
+  background: linear-gradient(#fffdf3, #ffe8c8);
+  border-radius: 5em;
+  border: 2px solid #be734b;
+}
+.tubEdge:after {
+  content: '♥';
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  translate: -50%;
+  font: 600 min(7dvh, 8vw) Fredoka;
+  color: #ed7890;
+}
+.tubEdge i {
+  position: absolute;
+  bottom: 98%;
+  width: 22%;
+  height: 80%;
+  background: radial-gradient(ellipse at 50% 12%, white 40%, #bce6ff);
+  border-radius: 50%;
+  box-shadow: inset 0 -2px 0 #75b4d14d;
+}
+.tubEdge i:nth-child(2) {
+  left: 15%;
+  height: 105%;
+  bottom: 91%;
+}
+.tubEdge i:nth-child(3) {
+  left: 32%;
+  width: 32%;
+  height: 69%;
+}
+.tubEdge i:nth-child(4) {
+  right: 16%;
+  height: 107%;
+}
+.tubEdge i:nth-child(5) {
+  right: 0;
+  bottom: 90%;
+}
+.gleam .tubEdge {
+  display: none;
+}
+.salon:after {
+  content: '';
+  position: absolute;
+  bottom: 3%;
+  right: 6%;
+  z-index: -1;
+  width: 26dvh;
+  height: 18dvh;
+  background: var(--stationery) 100% 100%/200% 200%;
+}
+.groomGuide progress {
+  display: block;
+  width: 96%;
+  margin: 0.5rem auto 0.15rem;
+  accent-color: #ea6b89;
+}
+.locks button,
+.shine {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  translate: -50% -50%;
+  width: max(35px, 14%);
+  aspect-ratio: 1;
+  padding: 0;
+  line-height: 1;
+  font-size: clamp(19px, 4dvh, 38px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 18%, white 6%, #ffedffa6 20%, #8cddffad 80%);
+  color: white;
+  border: 2px solid white;
+  box-shadow: 0 2px 5px #6e24274d;
+  text-shadow: 0 1px 4px #93545c;
+  touch-action: none;
+}
+.locks .soapy {
+  background: white;
+  box-shadow: 15px 2px #fff, -8px 16px #f7f8ff;
+  border: 0;
+  scale: 0.7;
+}
+.locks .washed {
+  visibility: hidden;
+}
+.rinse .suds {
+  background: #fff8;
+  font-size: 1.8rem;
+}
+.strand {
+  position: absolute;
+  width: 6%;
+  border-radius: 2rem;
+  transform-origin: 50% 0;
+  translate: -50% 0;
+  background: #fff1a8aa;
+  border: 2px dashed white;
+}
+.strand button {
+  left: 50%;
+  width: max(36px, 260%);
+  background: #f1798a;
+}
+.strand .root.active {
+  background: #56aa8c;
+}
+.strand .tip {
+  top: 100%;
+  background: #ffc053;
+}
+.shine {
+  pointer-events: none;
+  background: none;
+  color: #ffec88;
+  border: 0;
+  box-shadow: none;
+  animation: glint 0.6s alternate infinite;
+}
+@keyframes glint {
+  to {
+    scale: 0.65;
+    rotate: 20deg;
+  }
+}
+.gleam .coat {
+  animation: glintFinish 0.66s ease;
+}
+@keyframes glintFinish {
+  50% {
+    filter: brightness(1.5);
+    translate: 0 -4%;
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  .ritual header div {
+    max-width: 65%;
+    padding: 0.4rem;
+  }
+  .ritual header button {
+    padding: 0.42rem 0.55rem;
+    font-size: 0.86rem;
+  }
+  .ritual header span {
+    font-size: 0.82rem;
+  }
+  .matRoom .yoga {
+    bottom: 31%;
+    width: min(94vw, 49dvh);
+  }
+  .matRoom,
+  .matRoom:before {
+    background-size: 225dvh 136%;
+  }
+  .leopard {
+    width: 101vw;
+    height: 47%;
+    bottom: 12%;
+  }
+  .mane {
+    bottom: 24%;
+  }
+}
+@media (max-height: 610px) {
+  .lesson {
+    padding: 0.32rem 0.7rem;
+  }
+  .lesson .poses {
+    margin: 0.2rem auto;
+    gap: 0.22rem;
+  }
+  .lesson .poses button {
+    padding: 0.2em;
+    font-size: 0.84rem;
+  }
+  .lesson .poses b {
+    display: inline;
+    margin-right: 0.25em;
+    font-size: 1em;
+  }
+  .lesson .link,
+  .ritual header span {
+    font-size: 0.8rem;
+  }
+  .lesson #cue,
+  .groomGuide strong {
+    font-size: 1rem;
+  }
+  .ritual header div {
+    padding: 0.24rem 0.75rem;
+  }
+  .ritual header h2 {
+    font-size: 1rem;
+  }
+  .groomGuide {
+    padding: 0.35rem;
+  }
+  .matRoom .yoga {
+    width: min(50dvh, 74vw);
+  }
+}
+
+/* Biscuit's care panel and bathroom */
+.pottyReading {
+  display: grid;
+  gap: .25rem;
+  background: #fff0d7;
+  border: 2px solid #edc499;
+  border-radius: 1rem;
+  padding: .65rem 1rem;
+}
+.sideBtn.needsBreak::after {
+  content: '';
+  position: absolute;
+  top: -.16rem;
+  right: .12rem;
+  width: .78rem;
+  height: .78rem;
+  border: 2px solid #fff6e1;
+  border-radius: 50%;
+  background: #ec5e7a;
+  box-shadow: 0 1px 3px #9b533f;
 }

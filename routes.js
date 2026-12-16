@@ -404,7 +404,7 @@ actions.says = () => {
       $('#obeyTip').textContent =
         answer === -1
           ? tone === 2
-            ? 'That desperate to obey? Read it again, dummy. I didn’t say “Sir says”.'
+            ? 'That desperate to obey? Read it again, dumb girl. I didn’t say “Sir says”.'
             : 'I didn’t say “' + prefix + '”. Hold still for this one.'
           : tone === 2
           ? 'Five little words and I still have to spell it out for you? Try that order again.'

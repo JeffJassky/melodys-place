@@ -259,7 +259,7 @@ actions.stay = () =>
           [
             'Wait for my word.',
             'Stay, pet. Eyes on me.',
-            'Pretty little idiot. One word. Even you can remember that.',
+            'Pretty, empty-headed thing. One word. Even you can hold on to that.',
           ][tone]
         )
       }
@@ -275,7 +275,7 @@ actions.stay = () =>
         if ((k !== 0 && k !== ' ') || phase === 'rest') return
         if (phase !== 'go')
           return miss(
-            tone === 2 ? 'That eager for praise? Wait until I say “Now”.' : 'Almost! Wait for “Now”.'
+            tone === 2 ? 'Can’t hold still, dumb girl? Wait until I say “Now”.' : 'Almost! Wait for “Now”.'
           )
         let delta = g.t - attempt
         count++
@@ -283,7 +283,7 @@ actions.stay = () =>
         progress()
         fx('star')
         say(
-          ['There you go!', 'That’s my good pet.', 'There’s my obedient little praise slut.'][tone] +
+          ['There you go!', 'That’s my good pet.', 'There’s my obedient little toy.'][tone] +
             '<small>' +
             Math.round(delta * 1000) +
             ' ms</small>',

@@ -184,9 +184,7 @@ function kitchen() {
       )
       .join('') +
       '<div class="doorMagnets" aria-hidden="true">' +
-      range(stampCount())
-        .map((i) => '<i style="--hue:' + ((i * 47) % 360) + '"></i>')
-        .join('') +
+      kitchenMagnets() +
       '</div>' +
       '<div class="counter">' +
       [
@@ -826,6 +824,7 @@ function tidy() {
 }
 function crate() {
   tone = 0
+  pottyUntil = 0
   route = null
   screen(
     'crate',
@@ -839,7 +838,7 @@ function crate() {
       hot(4, 24, 11, 14, 'Clickies', 'click') +
       '<div id="quiet"><h3>Little space</h3><p>Pick a stuffie, my sweatshirt or the blanket.</p>' +
       btn('Wait with me', 'wait', 'link') +
-      btn('Brushies', 'brush', 'link') +
+      btn('Go to bathroom', 'bath', 'link') +
       '</div>'
   )
 }

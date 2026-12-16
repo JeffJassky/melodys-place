@@ -25,7 +25,7 @@ function shuffle(list, r = Math.random) {
   }
   return a
 }
-const icon = (n) =>
+const icon = (n) => n === 80 ? '<i class="icon aloe" aria-hidden="true"></i>' :
   `<i class="icon${
     n >= 64 ? ' curio' : n >= 16 ? ' extra' : ''
   }" aria-hidden="true" style="background-position:${((n % 4) * 100) / 3}% ${
@@ -79,6 +79,9 @@ const names = {
   tuck: 'Tuck in',
   water: 'Fill the Stanley',
   brush: 'Tooth brushies',
+  wash: 'Wash Biscuit’s hair',
+  comb: 'Brush Biscuit’s hair',
+  potty: 'Potty',
   tidy: 'Tidy together',
   click: 'Daily clickies',
   claw: 'Claw machine',
@@ -103,6 +106,8 @@ const games = [
   'brew',
   'bake',
   'shoes',
+  'wash',
+  'comb',
 ]
 const images = {
   ...Object.fromEntries(Object.entries(additions).map(([k, [, id]]) => [k, id])),
@@ -127,6 +132,8 @@ const images = {
   tuck: 22,
   water: 13,
   brush: 10,
+  wash: 66,
+  comb: 72,
   click: 11,
   farm: 7,
 }
@@ -231,6 +238,7 @@ function checkUnlocks() {
   toast('New place open: ' + opened.map(roomName).join(' and ') + '!')
 }
 const fresh = () => ({
+  introduced: false,
   open: [],
   date: day(),
   balance: 0,
@@ -247,7 +255,7 @@ const fresh = () => ({
   garden: [null, null, null],
   food: 3,
   flowers: 0,
-  need: [65, 60, 70],
+  need: [65, 60, 70, 80],
   dirty: true,
   miles: 0,
   album: [],
@@ -283,6 +291,7 @@ actions.pan = (n) => {
 }
 let room = 'home',
   tone = 0,
+  pottyUntil = 0,
   fold = innerWidth < 740,
   hints = false,
   timer = 0,
@@ -307,7 +316,8 @@ function rollover() {
   s.done = {}
   s.order = 0
   tone = 0
-  s.need = s.need.map((n) => Math.max(35, n - 20))
+  pottyUntil = 0
+  s.need = s.need.map((n, i) => Math.max(i === 3 ? 0 : 35, n - 20))
   s.trades = 0
   save()
 }
@@ -355,7 +365,7 @@ function modal(title, body, wide = false) {
     // The table sits in the room you are actually in. Class guesses only cover direct calls.
     let bg = room === 'preserve'
       ? 'park'
-      : ['whimsy', 'kitchen', 'crate', 'garden', 'dogs', 'cafe', 'market', 'ranch', 'studio', 'park'].includes(room)
+      : ['bath', 'whimsy', 'kitchen', 'crate', 'garden', 'dogs', 'cafe', 'market', 'ranch', 'studio', 'park'].includes(room)
       ? room
       : room === 'home' && table.matches('.coloring')
       ? 'home'
@@ -457,7 +467,7 @@ const said = (i, text) => '<div class="msg local">' + face(i) + '<span><b>' + re
 // A shuffled deck covers every featured game before the next deck starts.
 // Avoid a double feature at the boundary without storing a local schedule.
 const featured = (date) => {
-  const pool = games.filter((k) => !['stretch', 'match'].includes(k))
+  const pool = games.filter((k) => !['stretch', 'match', 'wash', 'comb'].includes(k))
   const cycle = Math.floor(date / pool.length)
   const deal = (index) => shuffle(pool, seeded(Math.imul(index, 2654435761)))
   const deck = deal(cycle)
@@ -495,6 +505,11 @@ function addItem(id) {
   s.bag.push(id)
   if (!s.seen.includes(id)) s.seen.push(id)
 }
+// Like the other care meters, higher means Biscuit is more comfortable.
+const pottyLow = () => s.need[3] <= 25
+function spendPottyComfort(amount) {
+  s.need[3] = Math.max(0, s.need[3] - amount)
+}
 function award(k, points = 10, score = 0) {
   rollover()
   const first = !s.done[k]
@@ -505,7 +520,8 @@ function award(k, points = 10, score = 0) {
   const boosted = games.includes(k) ? growCrops() : 0
   if (games.includes(k)) {
     s.need[1] = Math.min(100, s.need[1] + 8)
-  }
+    spendPottyComfort(5)
+  } else if (k === 'water') spendPottyComfort(18)
   let stamp = false
   if (today().every((t) => s.done[t]) && !s.album.some((a) => a.day === day())) {
     s.album.push({ day: day(), task: today()[1] })
@@ -573,9 +589,9 @@ function finish(k, text, opts = {}) {
      (host == null ? text + ' ' : '') +
        [
          'There’s my dumb girl. So much prettier when you stop trying to be clever and do what you’re told.',
-         'All that work just to hear me say two words. What a pathetic little praise slut. Good girl.',
-         'You came running back for approval already? Needy thing. I love that about you.',
-         'Look at you, Melody. An adult woman blushing because I gave you a little gold star. Mine.',
+         'All done, and not one thought in that pretty head the whole time. That’s my brainless little toy. Good girl.',
+         'Back at my feet already? Needy thing. Right where you belong.',
+         'Look at you, Melody. Head empty, collar on, doing exactly what you’re told. Mine.',
          'I point, you obey, and that pretty head goes quiet. Tell me how much you like being my toy.',
        ][Math.floor(s.total / 6) % 5]
  )}
@@ -651,6 +667,7 @@ function renderHUD() {
       {
         map: 'Our places',
         park: 'Secret side quest',
+        bath: 'Bathroom',
         kitchen: 'Our kitchen',
         whimsy: 'Pip’s shop',
         crate: 'Little space',
@@ -712,7 +729,8 @@ function renderHUD() {
         tone ? 'leash' : 'tone',
         'sideBtn' + (tone ? ' active' : '')
       ) +
-      btn('<strong>🚽</strong> Check in', 'potty', 'sideBtn') +
+      btn(icon(66) + ' Bathroom', 'bath', 'sideBtn' + (pottyLow() ? ' needsBreak' : ''),
+        pottyLow() ? 'aria-label="Bathroom · Biscuit could use a potty break"' : '') +
       btn(icon(0) + ' Journal', 'album', 'sideBtn')
     : ''
   $('#dock').innerHTML = home
@@ -744,7 +762,7 @@ function home() {
     sparkle() +
       hot(0, 48, 6, 24, 'Stretchies', 'stretch') +
       hot(6, 54, 6, 13, 'Backpack', 'bag') +
-      hot(10, 66, 8, 8, 'Shoes', 'shoes') +
+      hot(10, 66, 8, 8, 'Shoes → Bathroom', 'bath') +
       hot(11, 37, 9, 13, 'Clickies', 'click') +
       hot(19, 40, 4, 8, 'Stanley', 'water') +
       hot(23, 38, 7, 12, 'Color', 'color') +
@@ -753,7 +771,7 @@ function home() {
       hot(78, 36, 11, 27, 'Little space', 'crate') +
       hot(68, 35, 7, 11, 'Lamp', 'lamp') +
       hot(23, 52, 7, 10, 'Tidy', 'tidy') +
-      btn('<i></i>', 'album', 'deskJournal', 'aria-label="Daily journal" title="Daily journal"') +
+      btn('', 'album', 'deskJournal souvenirs', 'aria-label="Daily journal" title="Daily journal"') +
       hot(46, 37, 10, 9, 'Garden', 'garden') +
       btn(
         `<span class="bubble">${greeting} <em>♥</em></span>${actor()}<span class="tag">Biscuit · You <em>♡</em> Lv. ${
@@ -835,6 +853,8 @@ function everything() {
       'bake',
       'brew',
       'brush',
+      'wash',
+      'comb',
       'tuck',
       'swap',
       'farm',
@@ -868,7 +888,7 @@ function style() {
       tile(
         16,
         'Dumb girl · 18+',
-        'Consensual humiliation, praise slut, pathetic, dumb girl and scripted replies to Sir',
+        'Consensual degradation: dumb girl, owned toy, brain switched off and scripted replies to Sir',
         'choose:2'
       ) +
       '<small>Choose an adult style only if you’re 18+ and want it. Little space returns you to sweet play. Same rewards in every style.</small>'
@@ -888,24 +908,6 @@ function lead() {
       pile(btn('Pick something else', 'everything'), btn('Tease back', 'brat'), btn('Pause', 'soft'))
   )
 }
-function potty() {
-  modal(
-    'Potty check-in',
-    jeff(
-      s.work ? 'Workday. A quick emoji is plenty.' : 'A quick check-in or ask me.',
-      'Just the emoji today, pet? Or make it a special day and ask.',
-      'You remember how to ask, don’t you, my dumb girl?'
-    ) +
-      pile(
-        go('🚽', 'ask:emoji'),
-        btn(
-          tone === 2 ? 'Can your dumb girl go potty?' : tone ? 'Can your pet go potty?' : 'Can I go potty?',
-          'ask:please'
-        )
-      ) +
-      '<small>Go whenever you need to. Come back for Honey’s water puzzle. Only game rewards are saved.</small>'
-  )
-}
 Object.assign(actions, {
   home,
   close: closePanel,
@@ -916,7 +918,6 @@ Object.assign(actions, {
   tasks,
   everything,
   tone: style,
-  potty,
   lead,
   work: (on) => {
     s.work = on == null ? !s.work : !!+on
@@ -926,12 +927,14 @@ Object.assign(actions, {
   },
   choose: (n) => {
     reports = 0
+    pottyUntil = 0
     tone = +n
     renderHUD()
     tone ? dateMenu() : actions.soft()
   },
   soft: () => {
     tone = 0
+    pottyUntil = 0
     route = null
     home()
     modal(
@@ -949,7 +952,6 @@ Object.assign(actions, {
         'So much attitude for a needy pet who just asked me to think for her.'
       ) + pile(go('Okay, you pick', 'lead'), btn('My turn to pick', 'map'), btn('Enough', 'soft'))
     ),
-  ask: (kind) => bathroom(kind),
   jeff: () =>
     modal(
       'From Jeff',
@@ -984,7 +986,7 @@ Object.assign(actions, {
         ) +
         tile(1, 'You choose for me', 'One thing at a time', 'lead') +
         tile(16, 'Daily journal', 'Your days, our dates and your best scores', 'album') +
-        tile(22, 'Wind down', 'Brushies and tuck-in', 'brush')
+        tile(22, 'Wind down', tripLabel('brush'), 'brush')
     ),
   sound: () => {
     s.sound = !s.sound
@@ -1013,6 +1015,7 @@ Object.assign(actions, {
           btn('Sound ' + (s.sound ? 'on' : 'off'), 'toggleSound'),
           btn(hints ? 'Hide clues' : 'Show clues', 'hints')
         ) +
+        tile(72, 'Replay the welcome tour', 'Walk through Biscuit’s room', 'tour') +
         tile(0, 'How to play', 'Find things to tap in every room', 'help') +
         tile(15, 'Play style', 'Change tone or pause', 'tone') +
         tile(3, 'Backpack & room', 'Customize your space', 'bag') +
@@ -1053,6 +1056,7 @@ Object.assign(actions, {
           unlock()
           mix()
           tone = 0
+          pottyUntil = 0
           route = null
           rollover()
           save()
@@ -1078,6 +1082,7 @@ function readSave(raw) {
   }
   check(raw.length < 2000000 && record(v))
   const base = fresh()
+  if (!Object.hasOwn(v, 'introduced')) v.introduced = true
   if (!Object.hasOwn(v, 'legacyFoam')) {
     v.legacyFoam = v.best?.foam ?? 0
     if (v.best) delete v.best.foam
@@ -1111,6 +1116,7 @@ function readSave(raw) {
           'outfit',
           'pals',
           'pick',
+          'magnetOrder',
         ].includes(k)
     )
   )
@@ -1119,11 +1125,12 @@ function readSave(raw) {
   check(!('pick' in v) || (record(v.pick) && nat(v.pick.day) && games.includes(v.pick.k)))
   check(!('night' in v) || typeof v.night === 'boolean')
   for (let k of ['bag', 'seen', 'need', 'clicks', 'owned', 'closet']) check(list(v[k], nat))
-  check(v.need.length === 3 && v.theme <= 5)
+  if (v.need.length === 3) v.need.push(base.need[3])
+  check(v.need.length === 4 && v.need.every(n => n <= 100) && v.theme <= 5)
   check(
     v.garden.length === 3 &&
       v.garden.every(
-        (p) => p === null || (record(p) && [0, 1, 2].includes(p.type) && nat(p.turns) && nat(p.water))
+        (p) => p === null || (record(p) && [0, 1, 2, 3, 4].includes(p.type) && nat(p.turns) && nat(p.water))
       )
   )
   check(v.decor.every((d) => record(d) && [d.id, d.x, d.y].every(nat)))
@@ -1146,6 +1153,10 @@ function readSave(raw) {
         ([id, val]) => Object.hasOwn(names, id) && (k === 'done' ? typeof val === 'boolean' : nat(val))
       )
     )
+  if ('magnetOrder' in v) {
+    const order = v.magnetOrder
+    check(list(order, (n) => nat(n) && n < 30) && order.length === 30 && new Set(order).size === 30)
+  }
   if ('tiles' in v) {
     const b = v.tiles
     check(

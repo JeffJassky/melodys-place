@@ -108,7 +108,7 @@ actions.trick = (name) => {
   $('.scene').trick(name)
 }
 document.addEventListener('keydown', (e) => {
-  if (panel.open || $('#arcade') || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 't', 's'].includes(e.key) || e.repeat)
+  if (panel.open || $('.ritual, #welcome, #keepsakes') || $('#arcade') || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 't', 's'].includes(e.key) || e.repeat)
     return
   let scene = $('.scene'),
     p = $('.player')

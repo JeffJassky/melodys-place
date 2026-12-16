@@ -3,7 +3,7 @@ const assert = require('node:assert/strict')
 require('./melodytest.cjs')(async (p) => {
   await p.waitForTimeout(500)
   const result = await p.evaluate(() => {
-    const keys = [...new Set([...games, 'fountain', 'farm', 'swap', 'roll', 'water', 'brush', 'tuck', 'click', 'tidy'])]
+    const keys = [...new Set([...games, 'fountain', 'farm', 'swap', 'roll', 'water', 'potty', 'brush', 'tuck', 'click', 'tidy'])]
     const leave = () => {
       if (currentRound) run('leaveGame')
       if (panel.open) closePanel()
@@ -24,8 +24,7 @@ require('./melodytest.cjs')(async (p) => {
       leave()
       // The home scene has a button for it. Copycat colors opens from inside the sketchbook.
       if (k === 'match') continue
-      const spot = k === 'brush' ? 'crate' : id
-      open(spot)
+      open(id)
       if (!document.querySelector(`#world [data-do="${k}"], #prompt [data-do="${k}"]`)) out.noButton.push(k)
     }
     // A neighbor met away from their place points there instead of launching games.

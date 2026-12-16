@@ -16,6 +16,8 @@ css = (root / "game.css").read_text() + (root / "journey.css").read_text()
 html=html.replace('<link rel="stylesheet" href="journey.css">','')
 css += (root / "valley.css").read_text()
 html=html.replace('<link rel="stylesheet" href="valley.css">','')
+css += (root / "keepsakes.css").read_text()
+html=html.replace('<link rel="stylesheet" href="keepsakes.css">','')
 css = re.sub(r'art/[a-z]+\.(?:woff2|webp)', lambda m: data(root / m[0]), css)
 html = re.sub(r'<link rel="stylesheet" href="game.css"\s*/?>', lambda _: f"<style>{css}</style>", html)
 html = re.sub(r'<script src="([a-z]+\.js)"></script>',

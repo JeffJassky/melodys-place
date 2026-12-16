@@ -128,73 +128,62 @@ A perfectly matched night lighting pass for this same 16:9 flat illustrated game
 
 Make a perfectly aligned square sprite sheet, four columns by four rows of the same adorable fluffy Highland calf Biscuit from these references, transparent background. Exactly sixteen small, clearly different animation frames. Same art direction, same pink gingham bow and little gold heart necklace, chocolate brown rounded cloven hooves, two cream horns. Match the reference seated pose proportions. Center every COMPLETE calf inside its own equal square grid cell with 10% margin and consistent size. No environment, no floor shadow, effects, no text, no lines, no grid. Row 1 WAVE: four front facing seated poses, front hoof on viewer LEFT raised to shoulder, lifted high beside ear, swinging out to left, and waving beside cheek. Other hoof stays down. Row 2 LOOK UP: four front-facing seated poses lifting her chin and muzzle up to the sky, progressively higher. Pupils looking up, ears lifted, nose tips skyward, mouth open in wonder. Row 3 CLAP: four front-facing seated poses with BOTH front hooves lifted. First open both wide, second a little closer, third pressing both dark brown front hooves TOGETHER at chest, last hooves pressed together tightly at center chest with eyes shut very happy. Row 4 SPIN: FOUR views of standing on four short legs, from front to right three-quarter view, right profile, then facing partly away, then a full back view showing back of head and little tail. All four rows of FOUR characters in a precise evenly spaced 4x4.
 
-## Wanted: journal and fridge magnets
+## Bathroom, Biscuit, journal and magnets
 
-These six assets are drawn in CSS as placeholders. Each note says where the placeholder lives so a painted file can replace it. Match the existing warm cel-shaded cottage style, thick soft brown outlines, pastel strawberry palette. No lettering in any of them; the game adds labels.
+These six files were generated with the built-in image generation tool using the existing game paintings as references. They are packed into the offline build as WebP. The moves and stationery sheets had pale backgrounds after generation. Their exterior margins were cleared for use as transparent sprites. The desk journal, fridge and collected magnets are separate layers so they follow progress and room lighting.
 
-### art/fridge.webp (the fridge door view)
+* `world.js` maps 23 games and seven completed places to the two four-by-four enamel sheets. The closed journal uses the eighth souvenir cell and the aloe uses the last.
+* The stationery sheet supplies the mat and folded towels. The original door and book cells have been superseded by the full paintings below.
+* The first row of moves contains four poses. The second row contains the front crouch, two side crouches for Tunnel dash and the shampoo close-up.
 
-Placeholder: `.fridgeDoor` in `valley.css`. Set this image as its background.
+### art/bath.webp
 
-Portrait 3:4 illustration. Straight-on close view of the door of the mint green rounded retro refrigerator from the kitchen scene, filling the frame edge to edge. Glossy enamel with soft highlights, one chrome pull handle down the right side, a thin seam two thirds of the way down where the freezer drawer begins. The door surface is clean, flat and EMPTY so magnets can be placed on it: no magnets, no notes, no decorations. Even, soft lighting with very gentle shading so small objects read clearly on top. No characters, no text, no UI.
+Reference image `art/kitchen.webp`. Full background.
 
-### art/magnets.webp (23 small magnets)
+New room in the same game. A full-bleed wide 16:9 illustration of an irresistibly cozy strawberry cottage bathroom, with the reference kitchen's exact cheerful warm ink storybook illustration style, rounded proportions, honey wood, mint tiles, blush pinks, fairy lights, delicate patterning and textured paint. Straight-on dollhouse like view. All fixtures separated and visible. Left third, at x=17%, large white ceramic basin on mint vanity with gold faucet and round scalloped mirror, toothbrush cup and hairbrush. Middle at x=44%, distinct clean classic white toilet with closed lid below a small wooden shelf of pink folded towels, toilet paper roll beside it. Right at x=77% a glorious large clawfoot bathtub with white foam bubbles, rubber duck, shampoo bottles, gold shower head above and pulled-aside pink gingham curtain, arched sunny window with plants behind tub. Lower third open pale tile floor with big fluffy strawberry-pink scalloped oval bath rug centered at x=50% y=82%. Lovely morning sunlight. No characters, no lettering, no game UI, no people, no borders.
 
-Placeholder: `.magnet[data-magnet="<key>"]` in `valley.css`; each currently shows a game icon. Draw as a sprite sheet, 6 columns by 4 rows, transparent background, one magnet centred per cell with generous padding, in the order below. The 24th cell is an empty dashed-outline magnet shape used for "not collected yet".
+### art/bathnight.webp
 
-Each is a chunky glossy souvenir fridge magnet, slightly domed like enamelled resin, with a thick cream border and a soft drop shadow below, drawn straight-on. Cute and simple enough to read at 64 pixels. No lettering.
+Reference image `art/bath.webp`. Full background.
 
-1. `run` Tunnel dash: a puppy bursting out of a blue play tunnel
-2. `dog` Bench stories: a park bench with a sleepy dog curled on it
-3. `fetch` Play fetch: a tennis ball with a bone
-4. `pour` Milk & honey: a honey dipper over a glass of milk
-5. `coffee` Drive-through: a mint green little car with a takeaway cup on the roof
-6. `foam` Foam art: a latte seen from above with a foam heart
-7. `park` Secret side quest: a folded treasure map with a red X
-8. `trek` Firefly trail: a glass jar glowing with fireflies
-9. `radar` Cache compass: a brass compass
-10. `duet` Play a duet: an acoustic guitar with two music notes
-11. `loop` Loop lab: a pair of headphones
-12. `says` Jeff says: a pink collar with a gold heart tag
-13. `stay` Wait for it: a small hourglass with a heart
-14. `echo` His sequence: four coloured round buttons in a row
-15. `serve` Dumpling rush: a bamboo steamer with three dumplings
-16. `noodle` Noodle knots: a bowl of ramen with chopsticks
-17. `plates` Plate pairs: two matching patterned plates
-18. `ride` Hayride rally: a little red wagon stacked with hay
-19. `lights` Light the barn: a string of warm fairy lights
-20. `color` Sketchbook: an open sketchbook with crayons
-21. `fountain` Water the garden: a pink watering can
-22. `farm` Grow & harvest: a basket of strawberries
-23. `bloom` Flower rain: three falling daisies
-24. empty slot: a pale dashed rounded-square outline only
+The exact same illustrated bathroom background as the supplied illustration, registered matching nighttime light pass. Keep every object, size, camera, composition, layout, position and illustrated style identical. Only relight the room for night. Through window dark cobalt starry sky, moonlight casts gentle lavender blue shadows onto floor, little lamps and string lights warmly glowing golden, inviting and cozy with clear fixtures. No new objects, no text or characters. Same wide 16:9.
 
-### art/placemagnets.webp (7 big place magnets)
+### art/charms.webp
 
-Placeholder: `.magnet.big[data-magnet="place-<id>"]`. Sprite sheet, 4 columns by 2 rows, transparent background, same magnet treatment as above but larger and more detailed, each a tiny version of the building from the map with a gold rim to mark it as the prize for finishing that place. No lettering. Order: `dogs` the dog park gate and blossom tree; `cafe` the pineapple-roofed Bean Bug stand; `preserve` the mossy boardwalk cabin; `studio` Jeff’s place, a cosy room with a guitar and amp; `market` the red-roofed Miso Moon pagoda with lanterns; `ranch` the red Cloverbell barn with a Highland cow; `garden` the pink-roofed window garden cottage. The 8th cell is empty.
+Reference image `art/icons.webp`. Transparent sheet requested.
 
-### Kitchen fridge with magnets (edit to art/kitchen.webp and art/kitchennight.webp)
+One SQUARE production-quality game asset sheet, exactly 16 separate objects, arranged in a PERFECT 4 by 4 invisible regular grid. TRANSPARENT background. Each object centered in its own square with 10% clear margin all around, no touching or clipped objects. No writing, letters, UI, floor shadows or grid lines. Gorgeous glossy collectible sculpted enamel souvenir fridge magnets, warm toffee outlines, highlights, cream edging, cheerful colors, smooth shading, same cute rounded painted storybook style and quality as reference. Readable at small size. Each described object ONCE in this order left-to-right. Row 1: puppy jumping out of blue tunnel, sleepy dog on a wooden park bench, tennis ball next to a white dog bone, glass of milk with a honey dipper. Row 2: mint little car with takeaway cup on roof, coffee cup showing foam heart from above, folded treasure map with red X, firefly jar. Row 3: brass compass, acoustic guitar with notes, lilac headphones, pink collar with heart tag. Row 4: hourglass with pink sand, four round different colored buttons together on one tiny electronic game, dumplings inside a bamboo steamer, red ramen bowl with chopsticks.
 
-Placeholder: `.doorMagnets` in `valley.css`, a cluster of coloured dots at left 3.5%, top 25% of the scene, one per magnet collected. The painted fridge already has a few decorative magnets and a pink note on it.
+### art/souvenirs.webp
 
-Precise local edit to the kitchen illustration: change ONLY the upper door of the mint green refrigerator at the far left. Remove the existing small magnets and the pink note so the upper door is clean, glossy and empty. Keep the hanging ivy, the handles, the lighting and everything else in the image exactly as it is. Make the same edit to the night version so the two still line up exactly.
+Reference image `art/map.webp`. Transparent sheet requested.
 
-Optional: two more variants of the same edit with about ten and about twenty-three small colourful souvenir magnets scattered on the upper door, for showing progress in the room without the dots.
+One SQUARE production-quality game asset sheet, exactly 16 separate objects, arranged in a PERFECT 4 by 4 invisible regular grid. TRANSPARENT background. Each object centered in its own square with 10% clear margin all around, no touching or clipped objects. No writing, letters, UI, floor shadows or grid lines. Gorgeous glossy collectible sculpted enamel souvenir fridge magnets, warm toffee outlines, highlights, cream edging, cheerful colors, smooth shading, same cute rounded painted storybook style and quality as reference. Readable at small size. Each described object ONCE in this order left-to-right. Row 1: two matching floral plates overlapping, little red wagon piled with hay, strand of Christmas lights, open sketch pad with crayons. Row 2: pink watering can, basket of ripe red strawberries, three daisies, strawberry pink CLOSED diary with a heart embossed on cover and gold ribbon bookmark in three-quarter view lying on desk (book only). Row 3 and row 4 are premium magnets with metallic gold rims. Row 3: dog park arch with a paw and blossom tree, pineapple-roof coffee hut, woodland treehouse with boardwalk, cozy cream couch with green dinosaur cushion and lamp. Row 4: red Asian pagoda restaurant with lanterns, red barn with little Highland cow, pink roofed garden cottage, green aloe vera succulent in a sunny yellow pot.
 
-### Journal on the desk (edit to art/home.webp and art/homenight.webp)
+### art/stationery.webp
 
-Placeholder: `.deskJournal` in `valley.css`, a small pink book at left 13.5%, top 47% of the bedroom scene, on the desk between the laptop and the open colouring book.
+Reference image `art/home.webp`. Transparent sheet requested.
 
-Precise local edit to the bedroom illustration: add ONE small closed journal lying on the desk at that spot. Strawberry pink cloth cover, cream page edges, a gold ribbon bookmark hanging out of the bottom, a tiny heart embossed on the cover. It should sit naturally on the desk surface with a soft contact shadow and be about the size of the laptop’s keyboard. Change nothing else. Make the same edit to the night version so the two line up exactly.
+A game sprite atlas of FOUR very separate beautiful objects on a TRANSPARENT background, precise TWO BY TWO grid of four equal cells. Landscape overall 3:2 aspect ratio. Each object fills its own quadrant with generous clear 5% margin around it. Same cozy storybook illustration style and thick warm ink as the provided bedroom. No writing, no lettering, no characters, no floor or environment. TOP LEFT: flat lay, perfectly straight-on open strawberry pink fabric-bound journal showing two blank pale cream pages side by side, subtle ruled lines, thin gold ribbon bookmark at the center fold, tiny strawberries on outer corners, no writing. TOP RIGHT: one completely flat, empty mint-green retro refrigerator FREEZER DOOR ONLY, front view, rounded corners, chrome handle at far right edge, glossy reflections at edges. Empty uninterrupted flat mint enamel door surface for sticker placement. BOTTOM LEFT: one fully unrolled wide caramel golden YOGA MAT in subtle perspective with slightly flared near edge. Leopard spots with darker outlines and warm brown centers all over, pink piping edge, thin, perfectly flat, long axis horizontal left to right. BOTTOM RIGHT: a stack of two fluffy pink folded towels with a big yellow rubber duck resting on them.
 
-### art/journal.webp (the open journal view)
+### art/moves.webp
 
-Placeholder: `.journal` in `valley.css`, two ruled leaves side by side. Set this image as its background and drop the placeholder border.
+Reference image `art/cow.webp`. Transparent sheet requested.
 
-Landscape 16:10 illustration. Top-down view of the same strawberry pink journal lying open flat, filling the frame. Two cream pages with faint ruled lines, a soft shadow in the gutter, the gold ribbon bookmark lying down the middle, pink cover edges visible all round. The LEFT page is blank for text. The RIGHT page has seven empty rounded-square frames in a row of four above a row of three, like spaces for stickers, and one empty circle in the bottom right corner for a pin. No writing, no stickers, no characters, no UI.
+Production animation sheet for this specific cinnamon Highland cow calf Biscuit, exactly eight separate full-body poses, TWO ROWS, FOUR COLUMNS centered in identical square grid cells. Wide 2:1 canvas, transparent background. No writing, no lines or dividers, no background. Exact same charming character in each cell, pink gingham ear bow, horns, fluffy forelock, heart collar, little dark hoof tips. Whole calf each time, never cut off, bottom aligned feet, clear transparent margin 8 percent on every side inside cells. TOP ROW four different yoga poses: 1. seated reaching both front hooves high up overhead. 2. seated facing forward arms stretching out to both sides like wings, hind hooves together. 3. seated body twisted looking back over one shoulder three-quarter turn. 4. sitting with head bowed down forward curling towards toes and eyes closed. BOTTOM ROW 1. front view crouched low lying on belly with front legs tucked forward and eyes looking up. 2. facing right low ducking run, side view low head legs apart. 3. facing right low ducking run, legs together. 4. happy calf head and shoulders ONLY wearing a crown of white shampoo foam bubbles, closed eyes, blissful smile.
 
-### Crouch frames for Biscuit (addition to art/biscuit.webp)
+## Full-screen keepsakes
 
-Placeholder: `[data-motion='crouch']` in `valley.css` presses the sitting frame flat. In Tunnel dash, `.ducking` in `journey.css` squashes the running frames the same way.
+The built-in image generation tool created the following two paintings using the kitchen and bedroom as references. The game preserves their proportions, overlays interactive objects and crops the scene on small screens. The souvenir artwork was repacked into a four-by-four sheet with 332-pixel square cells to keep adjacent magnets out of enlarged previews.
 
-Two new frames in exactly the same character style, proportions, outline weight and cell size as the existing 4 by 4 sheet, transparent background. Frame A, front view: Biscuit crouched low to the floor, belly down, front hooves tucked forward, head lowered between them, ears out, eyes up and smiling, bow and collar visible. Frame B, side view facing right: Biscuit running in a low crouch, body stretched long and close to the ground, head ducked level with her back, legs mid-stride. A second side-view stride frame would let the duck animate.
+### art/fridge.webp
+
+Reference image `art/kitchen.webp`.
+
+Paint a new close-up background plate for this illustrated cozy game. Exact same warm stylized strawberry cottage art direction as this reference, same sunlit illustrated edges and softly grainy, richly shaded colors, thick cinnamon linework. Wide landscape 16:9 edge to edge composition, straight-on view. We are VERY close up in front of the same glossy mint green retro fridge. Design a practical backdrop for the player to decorate. The large mint fridge facade fills the LEFT TWO THIRDS of the picture, left edge near x=3%, right edge near x=64%, cropped off the top and bottom. Its huge lower door is a beautiful SMOOTH BLANK PALE MINT metal surface, NO magnets, NO text, NO decorations, soft mint highlights along its edges only. This EMPTY glossy lower door covers the large area from 7% to 61% of picture width, from 17% to 97% of picture height. One narrow chrome horizontal handle near upper left just above blank surface. Just a peek of the bottom part of the freezer door across top edge, a couple of tiny red heart magnets and a few ivy leaves just in top left corner. On the RIGHT THIRD is the cozy warm strawberry wallpaper with a beautiful tall rectangular creamy ivory blank paper note held on the wall by a short strip of pink gingham tape. This LARGE blank note should be almost as tall as the picture, extending from x=67% to x=96% and from y=12% to y=83%. The entire page is EMPTY clean warm cream paper. At bottom right under the note there's a sliver of golden kitchen countertop with a cute little hand-painted strawberry jam jar and daisies. Sparkly fairy lights over the top, small pretty accents only at margins. No characters, no hands, no letters, no UI, no grid, no typography anywhere. The focus is on the clean blank door and the blank paper which the game will fill in later.
+
+### art/desk.webp
+
+Reference image `art/home.webp`.
+
+Make a very beautiful new background plate for the same cozy game as this illustration. Match the warm strawberry cottage illustration style, cheerful soft golden illumination, plush painted shading, cinnamon colored outlines, delicate highlights. WIDE LANDSCAPE 16:9. A perfectly top-down flat lay of the golden honey wood writing desk at left in this room. A large, gorgeous open pink leather journal takes up almost the entire picture, centered, open completely flat, two clean blank ivory pages lying side by side with a narrow pink and gold ribbon down the exact middle gutter. Exactly HORIZONTAL, no rotation, no perspective, precisely centered at x50%, y50%. Outer edges at x=9% and x=91%, from y=7% to y=93%. Rounded edges, little gold corner protectors, berry pink stitched padded leather cover edge. A tiny strawberry and leaf design just inside each of the two outer top corners only. Pages are COMPLETELY EMPTY, soft warm pale vanilla, no lines or boxes, no text, no letters, no stamps, no marks on the pages. A cute small heart snap closure tab midway along right edge. The narrow strip of desktop around the outside of the book is full of tiny charming details from this room - a partial pink mug of cocoa, the edges of colored pencils, pink gingham tape, pressed tiny flowers, trailing leaves and a string of fairy lights, warm dappled afternoon light. None of them overlap the writing area. No people or hands, no UI. It is crucial that the two pages are both completely visible, large, blank and unobstructed. This is a game background for writing and placing stickers on top later.

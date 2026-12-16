@@ -35,6 +35,7 @@ const items = {
   77: 'Lagoon crystal',
   78: 'Castle globe',
   79: 'Moon & star',
+  80: 'Sunbeam aloe',
 }
 const collectibles = Object.keys(items).map(Number)
 const chapters = [
@@ -77,6 +78,18 @@ function itemName(id) {
   return items[id] || chapters[id - 40] + ' pin'
 }
 const add = (i, n) => (s.need[i] = Math.min(100, s.need[i] + n))
+const careLabels = ['Snacks', 'Fun', 'Cuddles', 'Potty']
+function careMeter(i) {
+  const value = s.need[i]
+  const description = i === 3 ? 'Biscuit’s potty comfort' : careLabels[i]
+  return `<label class="meter">${careLabels[i]}
+    <meter aria-label="${description}" value="${value}" max="100"${i === 3 ? ' low="26" optimum="100"' : ''}></meter>
+    ${value}</label>`
+}
+function pottyMeter() {
+  return '<div class="pottyReading">' + careMeter(3) +
+    '<small>' + (pottyLow() ? 'Biscuit could use a potty break.' : 'A full bar means Biscuit is comfortable.') + '</small></div>'
+}
 function care() {
   modal(
     'Biscuit',
@@ -86,19 +99,14 @@ function care() {
       '<p>Your character · Biscuit · Level ' +
       (1 + Math.floor(s.total / 100)) +
       '</p>' +
-      ['Snacks', 'Fun', 'Cuddles']
-        .map(
-          (t, i) =>
-            '<label class="meter">' +
-            t +
-            '<meter value="' +
-            s.need[i] +
-            '" max="100"></meter>' +
-            s.need[i] +
-            '</label>'
-        )
-        .join('') +
-      pile(btn('Feed · ' + s.food, 'feed'), btn('Play', 'stretch'), go('Pet Biscuit', 'pet')) +
+      careLabels.map((_, i) => careMeter(i)).join('') +
+      (pottyLow() ? '<small>Biscuit could use a potty break.</small>' : '') +
+      pile(
+        btn('Feed · ' + s.food, 'feed'),
+        btn('Play', 'stretch'),
+        go('Pet Biscuit', 'pet'),
+        btn('Potty break', 'potty', 'pill' + (pottyLow() ? ' mint' : ''))
+      ) +
       pile(
         btn('Jump!', 'trick:jump'),
         btn('Turn around', 'trick:turn'),
@@ -246,50 +254,9 @@ function swap() {
   }
   show()
 }
-function album() {
-  let page = Math.floor(s.album.length / 7),
-    ch = page % 12
-  const filled = s.album.length - page * 7
-  modal(
-    'Daily journal',
-    `<div class="journal"><div class="leaf"><small>Volume ${1 + Math.floor(page / 12)} · Chapter ${
-      ch + 1
-    } of 12</small><h3>${chapters[ch]}</h3><p>${memories[ch]}</p></div><div class="leaf"><small>This chapter · ${filled} of 7 days</small><div class="stamps days">${range(
-      7
-    )
-      .map((i) =>
-        s.album[page * 7 + i]
-          ? '<span class="day done">' + icon(images[s.album[page * 7 + i].task]) + '</span>'
-          : '<span class="day">' + (i + 1) + '</span>'
-      )
-      .join('')}</div><span class="pinSpot" title="Chapter pin">pin</span></div></div>
- <small>Finish all three things on Jeff’s note to add today’s entry. Seven entries finish a chapter and earn its pin. Missed days don’t count against you.</small>` +
-      pile(btn('Jeff’s note', 'tasks'), btn('Past chapters', 'chapters'), btn('Collection', 'collection')) +
-      `<h3>Totals and records</h3><p>${s.album.length} journal entries · ${s.total} points earned · ${
-        s.miles
-      } trail miles · ${s.dateCount || 0} dates</p><div class="records">` +
-      games
-        .map((k) =>
-          btn(
-            names[k] +
-              '<small>Lv. ' +
-              skill(k) +
-              ' · ' +
-              (s.wins[k] || 0) +
-              ' wins · Best ' +
-              (s.best[k] || '—') +
-              (k === 'foam' ? '/60' + (s.legacyFoam ? ' · Old scoring ' + s.legacyFoam : '') : '') +
-              '</small>',
-            k
-          )
-        )
-        .join('') +
-      '</div><small>Every three wins raises a game’s level, up to five.</small>'
-  )
-}
-const crops = ['Strawberries', 'Twin flowers', 'Cookie tree']
-const yields = ['3 snacks for Biscuit', '1 flower trinket', '1 cookie charm']
-const cropIcons = [7, 10, 28]
+const crops = ['Strawberries', 'Twin flowers', 'Cookie tree', 'Petal cactus', 'Sunbeam aloe']
+const yields = ['3 snacks for Biscuit', '1 flower trinket', '1 cookie charm', '1 cactus trinket', '1 aloe trinket']
+const cropIcons = [7, 10, 28, 67, 80]
 function farm() {
   modal(
     'Grow & harvest',
@@ -389,7 +356,6 @@ function plot(i) {
 Object.assign(actions, {
   bag,
   swap,
-  album,
   shop,
   care,
   farm,
@@ -398,6 +364,7 @@ Object.assign(actions, {
   feed: () => {
     if (!s.food) return farm()
     s.food--
+    spendPottyComfort(12)
     pet(0)
   },
   plant: (i, t) => {
@@ -405,14 +372,6 @@ Object.assign(actions, {
     save()
     farm()
   },
-  chapters: () =>
-    modal(
-      'Our story',
-      chapters
-        .slice(0, 1 + Math.floor(s.album.length / 7))
-        .map((t, i) => '<div class="msg"><b>' + t + '</b>' + memories[i] + '</div>')
-        .join('') + btn('Back', 'album')
-    ),
   collection: () =>
     modal(
       'Collection book',
@@ -681,19 +640,20 @@ function stretch() {
     wait
   const labels = ['Reach', 'Butterfly', 'Twist', 'Fold'],
     poses = ['↑', '↔', '↻', '↓']
-  modal(
+  const stage = ritual(
+    'matRoom',
     'Morning stretchies',
-    jeff(
-      'Two mats, side by side. Watch Biscuit, then repeat her moves with the buttons.',
-      'On your mat, pet. Watch the moves, then follow my lead.',
-      'On the mat, dumb girl. Let me pick the moves. Copy them back to me.'
-    ) +
-      '<div class="yoga">' +
-      actor() +
-      '</div><p id="cue"></p><div class="poses">' +
+    '<i class="paperArt leopard"></i><div class="yoga" data-stretch="4"><i class="pose"></i></div>' +
+      '<div class="lesson"><b id="cue" aria-live="polite"></b><div class="poses">' +
       labels.map((t, i) => btn('<b>' + poses[i] + '</b>' + t, 'pose:' + i, 'pill')).join('') +
       '</div>' +
-      pile(btn('Show me again', 'replay', 'link'), btn('I did my own yoga', 'real', 'link'))
+      pile(btn('Show me again', 'replay', 'link'), btn('I did my own yoga', 'real', 'link')) +
+      '</div>',
+    [
+      'Watch Biscuit, then copy her moves.',
+      'On your mat, pet. Follow my lead.',
+      'On the mat, dumb girl. Copy my moves.',
+    ][tone]
   )
   let buttons = $$('.poses button')
   function light(n) {
@@ -706,7 +666,7 @@ function stretch() {
     buttons.forEach((b) => (b.disabled = true))
     let i = 0
     index = 0
-    $('#cue').textContent = 'Watch · round ' + (round + 1) + ' of 3'
+    $('#cue').textContent = 'Watch, then copy · Round ' + (round + 1) + ' of 3'
     function step() {
       if (i === sequence.length) {
         buttons.forEach((b) => (b.disabled = false))
@@ -721,7 +681,7 @@ function stretch() {
     }
     wait = setTimeout(step, 450)
   }
-  cleanup = () => clearTimeout(wait)
+  stage.onExit = () => clearTimeout(wait)
   actions.replay = () => {
     light(4)
     play()
@@ -747,8 +707,12 @@ function stretch() {
         })
       beatBreak('Round ' + round + ' complete!')
       sequence.push(random(4))
-      light(4)
-      play()
+      buttons.forEach((b) => (b.disabled = true))
+      clearTimeout(wait)
+      wait = setTimeout(() => {
+        light(4)
+        play()
+      }, 450)
     }
   }
   sequence = range(2 + Math.floor(level / 2)).map(() => random(4))

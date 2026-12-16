@@ -33,7 +33,7 @@ require('./melodytest.cjs')(async (p, c, snap, a) => {
     }
     return seen.size
   })
-  assert.equal(all, 35)
+  assert.equal(all, 36)
   await c('inspect:79')
   await c('buy:79')
   assert.equal(await p.evaluate(() => s.balance), 50)

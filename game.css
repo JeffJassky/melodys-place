@@ -812,14 +812,12 @@ meter {
 .reward i {
   font-size: 2em;
 }
-.taskgrid,
-.records {
+.taskgrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.45rem;
 }
-.taskgrid button,
-.records button {
+.taskgrid button {
   display: flex;
   align-items: center;
   gap: 0.5em;
@@ -828,11 +826,6 @@ meter {
   border-radius: 0.75em;
   background: #ffedcc;
   font-size: 0.93em;
-}
-.records button {
-  display: grid;
-  gap: 0.12em;
-  background: #fae4d3;
 }
 .meter {
   display: grid;
@@ -960,19 +953,6 @@ meter {
   background: #fff;
   border: 2px solid #954831;
   border-radius: 1em;
-}
-.yoga {
-  background: radial-gradient(ellipse closest-side, #dea875 0 20%, transparent 26%) 0 0/33px 22px, #ffe4bc;
-  border: 3px solid #ba7949;
-  border-radius: 25px;
-  padding: 0.8em;
-  margin-top: 1.3rem;
-}
-.yoga img {
-  transition: transform 0.22s;
-  width: 8rem;
-  margin-top: -2rem;
-  display: inline;
 }
 .poses,
 .dogs {

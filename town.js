@@ -275,7 +275,7 @@ function reveal(id, headline, points) {
   fx('treasure')
 }
 function beatBreak(text) {
-  const area = $('#arcade .arena') || $('.inner') || $('#game')
+  const area = $('#arcade .arena') || $('.ritual') || $('.inner') || $('#game')
   const b = document.createElement('span')
   b.textContent = text
   b.className = 'breakNote'
@@ -300,17 +300,10 @@ function daylight() {
     document.documentElement.style.setProperty('--dark', String(clamp(light, 0, 1)))
   document.documentElement.dataset.warm = h >= 17 && h < 20.5 ? 'dusk' : h >= 6 && h < 10 ? 'dawn' : ''
 }
-function bathroom(kind) {
-  let line = kind === 'please' ? 'Of course. Go ahead, sweetheart.' : 'Got it. Go ahead, sweetheart.'
+function waterPuzzle() {
   modal(
-    kind === 'garden' ? 'Water the garden' : 'Yes, go ahead ♡',
-    (kind === 'garden'
-      ? '<p>Help Honey get water to the greenhouse.</p>'
-      : jeff(
-          line,
-          'Yes, pet. Go ahead. I like how you asked me.',
-          'Yes, Melody. Go ahead. Even my dumb girl knows her manners.'
-        ) + '<p>When you’re back, help Honey get water to the greenhouse.</p>') +
+    'Water the garden',
+    '<p>Help Honey get water to the greenhouse.</p>' +
       '<p>Tap the pipes to turn them. Connect the blue drop to the flower.</p>' +
       '<div class="hydrant"><b>💧</b><div class="plumbing"></div><b>🌷</b></div><small id="pipeStatus"></small>' +
       pile(btn('Hint', 'pipeHint'), btn('Another layout', 'fountain'), go('All done', 'close'))
@@ -412,7 +405,7 @@ function bathroom(kind) {
   }
   flow()
 }
-actions.fountain = () => bathroom('garden')
+actions.fountain = waterPuzzle
 
 // Session-only dialogue for the adult player. Only game progress enters a backup.
 let reports = 0
@@ -420,17 +413,17 @@ const replies = [
   [
     'Who gets to make the decisions when you hand me that leash?',
     'You do, Sir. I’m your dumb girl.',
-    'Good. All that effort pretending to be clever, and look how relieved you are when I take over.',
+    'Good. All that thinking wore you out, and look how relieved you are when I take over.',
   ],
   [
     'Tell me why you keep coming back for instructions.',
-    'I’m a needy little attention slut, Sir.',
-    'There she is. I give you two words of praise and you’re ready to beg for the next order.',
+    'I can’t think without you, Sir.',
+    'There she is. Brain off, waiting for the next order. Exactly how I like my toy.',
   ],
   [
-    'You want me to call you a good girl? Ask properly.',
-    'Please, Sir. Tell me I’m your good girl.',
-    'Good girl. A little praise and that pretty head goes completely blank. Pathetic. Adorable. Mine.',
+    'Whose are you? Say it properly.',
+    'I’m yours, Sir. Your property.',
+    'Good girl. Say it once and that pretty head goes completely blank. Adorable. Mine.',
   ],
   [
     'Tell me what that heart on your collar means.',

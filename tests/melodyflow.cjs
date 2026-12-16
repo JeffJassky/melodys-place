@@ -16,7 +16,7 @@ require('./melodytest.cjs')(async (p, c, snap, a) => {
     await p.evaluate(() => document.querySelector('[data-do=stopMeter]').click())
   }
   await meter()
-  await steps('home tone choose:2 close potty ask:please close kitchen')
+  await steps('home tone choose:2 close bath potty ask:please close home kitchen')
   await snap('kit')
   await steps('bake cook:1')
   await snap('cookie')
@@ -62,7 +62,7 @@ require('./melodytest.cjs')(async (p, c, snap, a) => {
   await c('shoes')
   await snap('shoe')
   while (await p.locator('.dirt').count()) await hit('.dirt')
-  await steps('home bag swap')
+  await steps('close home bag swap')
   await hit('[data-do^="give:"]')
   await steps('bag')
   await hit('[data-do^="place:"]')
